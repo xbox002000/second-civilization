@@ -1,5 +1,7 @@
 # 世界觀與角色 Canon（已確認項目）
 
+> 文件治理與時間線入口：[`docs/SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md)；2022–2026 連續性帳本：[`docs/story-bible/TIMELINE_2022_2026.md`](story-bible/TIMELINE_2022_2026.md)。
+
 本文件只保存創作者已明確確認的設定。未確認內容放在「待決策」，不得由 Agent 自動補成正式設定。
 
 ## 核心設定
