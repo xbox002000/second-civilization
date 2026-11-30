@@ -58,10 +58,11 @@
 - v3 五項冒煙測試仍待執行：SM-LIP-1、SM-SCENE-1、SM-CARD-1、SM-BLOCK-1、SM-H3-PI。
 - `preflight_gate.py` 尚需依 STORYBOARD SPEC v3 §9 增修；未完成前新增硬閘需人工檢查。
 - EP-01 v1 封存；EP-01 v3 重製兼作 v3 試點，須通過 QC-D 才能把 v3 升為正式常規。
-- 本分支目前比 `main` 領先 31 個 commits，未落後 main；整合 PR 建立後仍需檢查 GitHub 合併狀態與 CI。
+- 整合分支 PR #6 已合併回 `main`；本文件所記錄的核心整合已進入主線，後續用語清理由 PR #7 處理。
 
 ## 下一步
 1. 逐檔掃描舊草稿中的轉世／現代青年設定，保留歷史版本但標註過期。
 2. 補齊 2022–2026 時間線聖經。
 3. 執行 v3 五項冒煙測試與 preflight gate v3 patch。
-4. 在 Creator 核准後，將整合分支 PR 合併回 `main`。
+4. **已完成：** PR #6（整合分支 → `main`）於 2026-11-30 成功合併，merge commit `6bc72d98ddff97b3ef92180b4b366607c0c4f4c2`。
+5. 進行後續 Canon 殘留用語清理，並逐檔標註歷史草稿與現行規格的優先關係。
