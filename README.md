@@ -24,6 +24,11 @@
 
 未確認的現代姓名、確切年齡、家庭背景、記憶甦醒方式與配角，不得由 Agent 自行寫成正式 Canon。
 
+## 共同依據（所有 Agent 先讀）
+- [Source of Truth：文件權威順序與變更規則](docs/SOURCE_OF_TRUTH.md)
+- [范蠡現代前史時間線 2022–2026](docs/story-bible/TIMELINE_2022_2026.md)
+- [專案現況總表](docs/PROJECT_STATUS.md)
+
 ## 六層系統
 | 層 | 功能 |
 |---|---|
