@@ -191,6 +191,11 @@
           "role": "first_frame"
         }
       ],
+      "first_frame": {
+        "source": "derived_shot",
+        "ref_shot_id": "S2",
+        "approved": true
+      },
       "scene_id": "LOC-FIXTURE-STUDY",
       "light_card_ref": "LK-FIXTURE-MORNING",
       "gen_mode": "s2v_audio",
@@ -213,10 +218,6 @@
         "is_reverse": true,
         "is_two_shot": false,
         "is_insert": false
-      },
-      "first_frame": {
-        "source": "derived_shot",
-        "ref_shot_id": "S2"
       },
       "image_prompt": "9:16 實拍關鍵幀，MCU。視角 reverse。預留約10%構圖餘量。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。Over Fanli's shoulder, partner looks down at the folder then lifts gaze toward Fanli。色調質感：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD介面框、美顏濾鏡。",
       "video_prompt": "寫實電影實拍，固定機位（MCU，約2.8秒）。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。由平靜表情開始說話，臉部與眼神自然克制。Over Fanli's shoulder, partner looks down at the folder then lifts gaze toward Fanli。色調：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD、美顏濾鏡、塑膠肌。"
@@ -268,6 +269,11 @@
           "role": "first_frame"
         }
       ],
+      "first_frame": {
+        "source": "derived_shot",
+        "ref_shot_id": "S3",
+        "approved": true
+      },
       "scene_id": "LOC-FIXTURE-STUDY",
       "light_card_ref": "LK-FIXTURE-MORNING",
       "outfit_id": "FANLI-OUTFIT-01",
@@ -291,10 +297,6 @@
         "is_reverse": false,
         "is_two_shot": false,
         "is_insert": false
-      },
-      "first_frame": {
-        "source": "derived_shot",
-        "ref_shot_id": "S3"
       },
       "image_prompt": "9:16 實拍關鍵幀，CU。預留約10%構圖餘量。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。范蠡（自然黑長髮後收露額、前額／右鬢留 1-2 縷細軟垂絲、頸後低於耳垂線啞光黑繩低束 5-8cm 短小髮尾）。朝畫面右側，右眉無疤（clean anatomical right brow）。Fanli keeps calm posture, dips his chin slightly, and replies steadily。色調質感：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD介面框、美顏濾鏡。",
       "video_prompt": "寫實電影實拍，固定機位（CU，約3.4秒）。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。由平靜表情開始說話，臉部與眼神自然克制。Fanli keeps calm posture, dips his chin slightly, and replies steadily。微表情：下巴微收半寸（開口反問前壓穩氣場，DEMO-02 S4 簽名）。色調：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD、美顏濾鏡、塑膠肌。"
