@@ -16,7 +16,7 @@ Verify every item inside `~/repos/second-civilization` using **one command per s
 - [ ] **4. Read-only doc sync & hygiene check PASS**:
   - `python3 tools/doc_sync_check.py` exits `0` (`preflight_gate.py` docstring/version aligned, 6/6 smoke reports present, zero banned binaries or `> 500 KB` files, valid YAML in `docs/ASSETS_MANIFEST.yaml` and `bible/`).
 - [ ] **5. In-clone gate selftests PASS**:
-  - `python3 tools/preflight_gate.py --selftest` → PASS (`64/64` on v2.4 main or `79/79` post-PR #24, exit `0`).
+  - `python3 tools/preflight_gate.py --selftest` → PASS (`64/64` on v2.4 main or `103/103`（PR #24 已合併定版）, exit `0`).
   - `python3 tools/diff_sheet_gen.py --selftest` → `15/15 PASS` (exit `0`).
 - [ ] **6. Diff sanity review & topic-batch completeness**:
   - `git status --short` and `git diff --stat` contain ONLY in-scope changes with zero unintended deletions, zero `secrets/`, and zero LOCKED script/Canon violations.

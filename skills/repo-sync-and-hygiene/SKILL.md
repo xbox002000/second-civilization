@@ -110,7 +110,7 @@ Run each step individually inside `~/repos/second-civilization`:
 | **Branch Protection Gate** | `git branch --show-current` | Output matches `^agy/` and is never `main` | `sync_batch1.sh`, `ASSET_PROD_REPORT.md` §1 |
 | **Remote URL Gate** | `git remote -v` | `git@github-sc:xbox002000/second-civilization.git` | Wave 0 OPT-03 (2026-12-01) |
 | **Doc Sync & Hygiene Check** | `python3 tools/doc_sync_check.py` | `0 FAIL` (preflight version sync, 6/6 smoke reports, zero banned binaries or `> 500 KB` files, valid YAML in `ASSETS_MANIFEST.yaml` and `bible/`) | Wave 0 OPT-04 (2026-12-01) |
-| **In-Clone Preflight Selftest** | `python3 tools/preflight_gate.py --selftest` | `64/64 PASS` (v2.4 main) or `79/79 PASS` (v3 post-PR #24), exit `0` | `SYS01_DIRECTION_PATCH_REPORT.md` §3, `PREFLIGHT_V3_REPORT.md` |
+| **In-Clone Preflight Selftest** | `python3 tools/preflight_gate.py --selftest` | `64/64 PASS` (v2.4 main) or `103/103 PASS` (v3 定版，PR #24 已合併，GATE_VERSION 2.4.1+v3.9.8), exit `0` | `SYS01_DIRECTION_PATCH_REPORT.md` §3, `PREFLIGHT_V3_REPORT.md` |
 | **In-Clone Diff-Sheet Selftest** | `python3 tools/diff_sheet_gen.py --selftest` | `15/15 PASS` (exit `0`) | `SYS01_DIRECTION_PATCH_REPORT.md` §3 |
 | **Checklist Sign-off** | Complete [sync_checklist.md](sync_checklist.md) | All items checked before the single batch push | Proven syncs + Wave 0 OPT-03 |
 

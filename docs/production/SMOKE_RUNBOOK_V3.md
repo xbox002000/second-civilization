@@ -1,7 +1,7 @@
 # v3 冒煙執行 Runbook（SMOKE RUNBOOK v3）
 
 - 日期：2026-11-30（現況同步：2026-12-01，PR #23 合併後）；依據：WORKFLOW_V3.md 第七章、STORYBOARD-SPEC-V3.md §10（v3.2）
-- **現況總覽（2026-12-01）**：**六支冒煙已全數結案**，彙總裁決見 `docs/production/SMOKE_V3_REPORT.md`（PR #23 `d7be06c` 已合併），6/6 逐支結案報告與盲測紀錄已齊全收錄於 `docs/production/smoke-reports/`。v3 核心生產鏈成立可轉正（SM-BLOCK-1／SM-LIP-1／SM-CARD-1／SM-SCENE-1／SM-H3-PI 五支通過並附條件／註記／用途限定），唯 **SM-CAM-1 FAIL 不轉正**（試點已整包移除，正片運鏡回固定機位基線）。目前處於**啟動鏈階段**：PR #24（`agy/preflight-v3-20261201`，`preflight_gate.py` v3 §9.3 六項硬閘、自測 79/79）待合併 → Wave 1（OPT-01 方案 A）→ 真實 EP-01 重製分鏡包 Preflight → Gate A3／QC-D。
+- **現況總覽（2026-12-01）**：**六支冒煙已全數結案**，彙總裁決見 `docs/production/SMOKE_V3_REPORT.md`（PR #23 `d7be06c` 已合併），6/6 逐支結案報告與盲測紀錄已齊全收錄於 `docs/production/smoke-reports/`。v3 核心生產鏈成立可轉正（SM-BLOCK-1／SM-LIP-1／SM-CARD-1／SM-SCENE-1／SM-H3-PI 五支通過並附條件／註記／用途限定），唯 **SM-CAM-1 FAIL 不轉正**（試點已整包移除，正片運鏡回固定機位基線）。目前處於**啟動鏈階段**：PR #24（Preflight V3）已合併入 `main`（`f429c984`，定版自測 103/103、GATE_VERSION `2.4.1+v3.9.8`，階段 2 完成）→ PR #25（Wave 0）複審 → Wave 1（OPT-01 方案 A）→ 真實 EP-01 重製分鏡包 Preflight → Gate A3／QC-D。
 - 原則：**六支全過才准開拍重製版第一集**；任一支 FAIL 先修規格或換路線（SM-CAM-1 已採退路回固定機位基線），不帶病開拍。每支冒煙結束產出一頁結案（方法、實測數字、PASS/FAIL、證據檔路徑）。
 - 執行順序與相依：SM-BLOCK-1 是場景母資產基礎；**SM-SCENE-1 可在固定機位下直接使用 BLOCK 場景包，不以 SM-CAM-1 為前置條件**，已完成場景幾何／站位／光線連貫測試。SM-CAM-1 是獨立運鏡控制鏈；SM-CARD-1 獨立完成；SM-H3-PI 最後完成，避免同時動兩個變因。
 
@@ -60,5 +60,5 @@
 
 ## 結案與啟動鏈現況（2026-12-01）
 1. **已完成（PR #23，`d7be06c`）**：六支冒煙全數結案、彙總為 `docs/production/SMOKE_V3_REPORT.md`、`docs/production/smoke-reports/` 6/6 齊全、規格更新併入 `STORYBOARD-SPEC-V3.md`（v3.2）與 `DESIGN-V15-AMENDMENT.md`（v1.5 修訂案定稿）。
-2. **待合併（PR #24，`agy/preflight-v3-20261201`）**：`tools/preflight_gate.py` §9.3 六項硬閘增修與 Wave 0 衛生修補已完成，內建自測 79/79 PASS，待合併入 `main`。
+2. **已合併（PR #24，`f429c984`）**：`tools/preflight_gate.py` §9.3 六項硬閘增修經治理四輪複審定版，內建自測 103/103 PASS（GATE_VERSION `2.4.1+v3.9.8`），已合併入 `main`（啟動鏈階段 2 完成）。
 3. **後續啟動鏈**：PR #24 合併 → Wave 1 實施 OPT-01 方案 A（固定機位 `fixed_staging`／`post_camera_motion`、`internal_event_sec[]`、Wan S2V 路由分支）→ 以 repo 已 LOCKED 的 M1 四集鑄造 EP-01 重製真實分鏡包並通過完整 Preflight（Coverage＋V3 全過）→ 通過 Gate A3 與 QC-D 並獲 Creator 明確確認後，方可進入重製拍攝。

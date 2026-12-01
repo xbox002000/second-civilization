@@ -89,10 +89,22 @@
 ## 5. 未決事項（待 Muse／Creator 推進）
 
 1. **PR 審查與合併**：
-   - **PR #24**（`agy/preflight-v3-20261201` @ `b14f5e0`）：待合併 `main`。
+   - **PR #24**：已合併 `main`（Squash Merge `f429c984`，定版自測 103/103）。
    - **Wave 0**（`agy/wave0-sync-20261201`）：由 Muse／治理線開 PR 並安排合併 `main`。
-2. **Wave 1 派工（OPT-01 方案 A）**：待 PR #24 合併後啟動，修改 `tools/preflight_gate.py` 規則語意並補齊自測，再進入真實 EP-01 重製分鏡包 Preflight 與 Gate A3。
+2. **Wave 1 派工（OPT-01 方案 A）**：PR #24 已合併，待本 PR（#25）合併後由治理線派工，修改 `tools/preflight_gate.py` 規則語意並補齊自測，再進入真實 EP-01 重製分鏡包 Preflight 與 Gate A3。
 3. **舊分支清理授權**：`docs/production/BRANCH_INVENTORY_20261201.md` 已完成唯讀清點（16 支直系合併＋10 支 Squash 併入＋3 支活躍／待決）；實際遠端與本地刪除須待 Creator 授權。
 4. **未合併稽核分支處置**：`origin/agy/workflow-opt-20261201`（`c83f1b1`，含 `WORKFLOW_OPTIMIZATION_AUDIT_20261201.md`）尚未併入 `main`，待決定是否開 PR 或封存；`origin/agy/smoke-card-scene-20261201`（`732e0dc`）在 Wave 0 合併後即完整被涵蓋，屆時可併入清理清單。
 5. **冒煙結案遺留裁示（見 `SMOKE_V3_REPORT.md` §6）**：SM-CAM-1 是否重試及單一變因選擇；`SM-SCENE-1` `key-c` 光向處置；阿嶼右側（痣側）側面檔是否補拍。
 6. **開拍前既有未決項（見 `PROJECT_STATUS.md`）**：正式獨立帳號名稱／ID、`SYS01-VOICE` 試聽拍板、范蠡現代姓名／阿嶼與老漁民正式姓名、獨立 Reviewer 人選。
+
+---
+
+## 6. 合併後同步與嚴格重跑紀錄（2026-12-01，治理複審補記）
+
+PR #24 於 2026-12-01 經治理線 Squash Merge 入 `main`（`f429c984`）後，本分支同步與重跑結果如下（分支 HEAD `3b7cb97`）：
+
+- **同步**：`git merge origin/main`（`776528e`）乾淨合併、無衝突；對 PR #24 定版四檔（`tools/preflight_gate.py`、`STORYBOARD-SPEC-V3.md`、`PREFLIGHT_V3_REPORT.md`、`PREFLIGHT_V3_SELFTEST.log`）與 `main` 的 diff 為空，定版內容零修改。
+- **`doc_sync_check.py` 嚴格模式**：合併後首次實跑 3/4（第 1 項版本比對 FAIL），根因為本工具第 41 行 shebang 正則在 `re.DOTALL` 下跨行貪婪匹配、未擷取頂部 docstring（`main` 內容本身正確）；已修為單行匹配並新增自測 `T9_version_multi_docstring`（`7356837`），自測升至 **9/9**，最終實跑 **4/4 PASS**。
+- **`preflight_gate.py --selftest`**：**103/103 PASS**（GATE_VERSION `2.4.1+v3.9.8`）。
+- **`PROJECT_STATUS.md`**：已更新 7 行至合併後事實（`3b7cb97`：PR #24 已合併、啟動鏈階段 2 完成、下一階段為本 PR 複審與 Wave 1）。
+- 本節之前各節的 79/79 與「PR #24 待合併」等記載為交付當時的歷史證據，保留不改；現況以本節與 `PROJECT_STATUS.md` 為準。
