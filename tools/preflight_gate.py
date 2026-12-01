@@ -829,16 +829,16 @@ def _has_post_camera_motion(shot: Dict[str, Any]) -> bool:
     """True when shot explicitly declares an active post-production camera motion (OPT-01 Option A).
 
     Only whitelisted motion types count (string form or dict ``type`` field).
-    Scale-type motions (push/pull/zoom) additionally require a numeric
-    ``scale_end`` > 0 in dict form.
+    Scale-type motions (push/pull/zoom) count only in dict form with a numeric
+    ``scale_end`` > 0; string form is accepted only for pan/tilt/tracking
+    types, and booleans never count as a motion declaration.
     """
     val = shot.get("post_camera_motion")
-    if val is None or val is False:
+    if val is None or isinstance(val, bool):
         return False
-    if isinstance(val, bool):
-        return val
     if isinstance(val, str):
-        return val.strip().lower() in POST_CAMERA_MOTION_TYPES
+        sval = val.strip().lower()
+        return sval in POST_CAMERA_MOTION_TYPES and sval not in _POST_CAMERA_SCALE_TYPES
     if isinstance(val, dict):
         if val.get("enabled") is False:
             return False
@@ -4360,13 +4360,31 @@ def run_selftest() -> int:
         s["internal_event_sec"] = [1.0, 2.0]
     assert_full("T119_opt01_unknown_post_camera_motion_fail", p119, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_SEGMENT_KINETIC")
 
-    # T120: String-form whitelisted post_camera_motion ('digital_push_in') satisfies like T107 -> PASS
+    # T120: String-form whitelisted non-scale post_camera_motion ('digital_tracking') satisfies like T107 -> PASS
     p120 = _build_v32_s2v_fixed_pack()
     for s in p120["shots"]:
         s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
         s["camera_psychology"] = "cold_observe"
-        s["post_camera_motion"] = "digital_push_in"
+        s["post_camera_motion"] = "digital_tracking"
     assert_full("T120_opt01_string_post_camera_motion_pass", p120, expect_pass=True, durations=v32_durs)
+
+    # T121: Boolean post_camera_motion (true) never counts as a motion declaration -> FAIL [COVERAGE_SEGMENT_KINETIC]
+    p121 = _build_v32_s2v_fixed_pack()
+    for s in p121["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = True
+        s["internal_event_sec"] = [1.0, 2.0]
+    assert_full("T121_opt01_bool_post_camera_motion_fail", p121, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_SEGMENT_KINETIC")
+
+    # T122: String-form scale-type post_camera_motion ('digital_push_in') lacks scale_end -> FAIL [COVERAGE_SEGMENT_KINETIC]
+    p122 = _build_v32_s2v_fixed_pack()
+    for s in p122["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = "digital_push_in"
+        s["internal_event_sec"] = [1.0, 2.0]
+    assert_full("T122_opt01_string_scale_motion_fail", p122, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_SEGMENT_KINETIC")
 
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1
