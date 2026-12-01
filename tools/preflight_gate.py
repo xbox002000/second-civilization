@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.4
+preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.5
 Implements AMD-01/04/05 v3/06/07 + V2.3 increments + V2.4 increments:
   - V14 Coverage & Short-Video Pacing Rule Group (Appendix D: R1a/b/c, R2, R3, R4, R5a/b, R7, R8, R9, Dead-Air)
   - INSERT_ECU_DURATION Advisory (Creator direction 2026-11-28: INSERT/ECU net > 2.0s without justification -> WARN)
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 
-GATE_VERSION = "2.4.1+v3.9.4"
+GATE_VERSION = "2.4.1+v3.9.5"
 
 
 # ---------------------------------------------------------------------------
@@ -2019,7 +2019,10 @@ def _validate_v3_rules(
 
     1. V3_DIALOGUE_DURATION — measured TTS duration must fit the shot
        (each line <= target_net_sec - 0.3; lines + pauses must also fit).
-       Enforced only when measured durations are supplied (--durations).
+       Measured durations are MANDATORY for v3 dialogue shots: the gate
+       FAILs when no durations are supplied at all (--durations omitted),
+       when a line has no measured duration, and when a shot declares
+       voice_mode 'tts' but carries no dialogue entries to measure.
     2. V3_SILENCE_MARKER — non-dialogue shots must carry an explicit
        silence marker (silence_marker field or a prompt phrase), §5.4.
     3. V3_PROP_FIELDS — every shot declares props[]; each entry needs a
@@ -2147,8 +2150,18 @@ def _validate_v3_rules(
                     ))
 
 
-        # --- §9.3-1: dialogue duration gate (§5.3; needs measured durations) ---
-        if durations is not None and dialogue:
+        # --- §9.3-1: dialogue duration gate (§5.3; measured durations mandatory) ---
+        if has_dialogue and not dialogue:
+            findings.append(Finding(
+                level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                message="shot declares voice_mode 'tts' (dialogue intent) but has no dialogue entries; there is nothing to measure, so the duration gate cannot pass (Spec v3.2 §5.3).",
+            ))
+        elif has_dialogue and durations is None:
+            findings.append(Finding(
+                level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                message="no measured TTS durations supplied (--durations omitted); v3 dialogue shots cannot pass the duration gate unmeasured (Spec v3.2 §5.3).",
+            ))
+        elif dialogue:
             try:
                 target = float(shot.get("target_net_sec"))
             except (TypeError, ValueError):
@@ -3616,11 +3629,15 @@ def run_selftest() -> int:
         ]
         return p
 
-    def _v3_fail_rules(pack: Dict[str, Any], durations: Optional[Dict[str, float]] = None) -> set:
+    _UNSET = object()
+
+    def _v3_fail_rules(pack: Dict[str, Any], durations: Any = _UNSET) -> set:
+        if durations is _UNSET:
+            durations = {"L01": 2.0}
         fs, _ = validate_script_pack(pack, durations=durations)
         return {f.rule for f in fs if f.level == "FAIL" and f.rule.startswith("V3_")}
 
-    def assert_v3(name: str, pack: Dict[str, Any], expect_rules: set, durations: Optional[Dict[str, float]] = None) -> None:
+    def assert_v3(name: str, pack: Dict[str, Any], expect_rules: set, durations: Any = _UNSET) -> None:
         nonlocal all_ok
         got = _v3_fail_rules(pack, durations=durations)
         ok = got == set(expect_rules)
@@ -3694,6 +3711,18 @@ def run_selftest() -> int:
     p72 = _v3_pack()
     p72["shots"][0]["video_refs"] = [{"kind": "previs", "frames": 124}]
     assert_v3("T72_v3_video_ref_fps_undeclared", p72, {"V3_VIDEO_REF_FPS"})
+
+    # T73-T74: duration gate bypass closure (governance review of PR #24,
+    # 2026-12-01): omitting --durations entirely, or declaring voice_mode
+    # 'tts' with no dialogue entries, must also FAIL V3_DIALOGUE_DURATION.
+    assert_v3("T73_v3_duration_no_durations_supplied", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations=None)
+
+    p74 = _v3_pack()
+    for s in p74["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue"] = []
+            s["voice_mode"] = "tts"
+    assert_v3("T74_v3_tts_voice_mode_no_dialogue_entries", p74, {"V3_DIALOGUE_DURATION"})
 
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1

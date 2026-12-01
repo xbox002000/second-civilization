@@ -2,15 +2,15 @@
 
 - 日期：2026-12-01；執行：Muse（用戶同日授權「preflight 可並行先做」）
 - 對象：`tools/preflight_gate.py`（repo main 版 SHA 4d1c3d48 為基準，3,372 行 → 增修後 3,756 行，含 §9.3 六項檢查、自測案例與版本標記）
-- 程式版本：`GATE_VERSION = "2.4.1+v3.9.4"`（程式 docstring、自測橫幅與本報告三處一致）
-- 測試證據：`docs/production/PREFLIGHT_V3_SELFTEST.log`（2026-12-01 實跑全錄，79/79 OK、exit 0）
+- 程式版本：`GATE_VERSION = "2.4.1+v3.9.5"`（程式 docstring、自測橫幅與本報告三處一致）
+- 測試證據：`docs/production/PREFLIGHT_V3_SELFTEST.log`（2026-12-01 實跑全錄，81/81 OK、exit 0）
 - 工作副本：`~/workspace/ep001-script/preflight/preflight_gate.py`（尚未入庫；入庫隨 Gate A3 證據包一併推送）
 
 ## 增修內容（六項，皆為硬閘 FAIL）
 
 啟用條件：pack 宣告 `schema_version >= 3.0`，或 CLI 加 `--v3`。2.x pack 行為完全不變（新參數皆有預設值、檢查區塊受版本閘控）。
 
-1. **V3_DIALOGUE_DURATION**（§5.3 對白長度閘）：CLI 新增 `--durations durations.json`（line_id→實測秒數，支援扁平或 per-shot 巢狀）。逐句驗：單句實測 ≤ 該鏡 target_net_sec − 0.3s；全鏡台詞＋pause_after 總和亦須 ≤ 預算；缺實測值＝無法驗證＝FAIL。未提供 durations 時本項不啟用。
+1. **V3_DIALOGUE_DURATION**（§5.3 對白長度閘）：CLI 新增 `--durations durations.json`（line_id→實測秒數，支援扁平或 per-shot 巢狀）。逐句驗：單句實測 ≤ 該鏡 target_net_sec − 0.3s；全鏡台詞＋pause_after 總和亦須 ≤ 預算；缺實測值＝無法驗證＝FAIL。實測時長為強制要求：完全未提供 durations（未帶 `--durations`）、或鏡位宣告 `voice_mode="tts"` 卻無 dialogue entries 可量測，皆 FAIL（2026-12-01 治理審查補遺修正，見下節）。
 2. **V3_SILENCE_MARKER**（§5.4 無對白鏡靜音標記）：無對白鏡須有 `silence_marker: true`，或提示詞含閉口語（中英詞表＋`lips/mouth … closed` 正則，容「lips remain completely closed」等自然寫法）。
 3. **V3_PROP_FIELDS**（§6.2 道具欄位）：每鏡必須宣告 `props`（可為空清單）；每項須有數字 `count` 與非空 `origin`。
 4. **V3_SCENE_LIGHT_CONSISTENCY**（§2.4 場景/光源）：每鏡須能解析 scene_id 與 light_card_ref（鏡位欄位優先、segment 為 fallback；兩者衝突＝FAIL）；同一 scene_id 全集只能有一張 light card。
@@ -19,13 +19,19 @@
 
 ## 自測證據
 
-- **內建 selftest 全過：79/79 OK**（原 64 例零回歸＋新增 T60–T72 共 15 例：v3 基準無 V3 FAIL、靜音標記缺失、道具 origin 缺失、props 欄位缺失、光卡不一致、鏡型缺失、group_frontal 無簽核／裸旗標拒收／完整簽核紀錄通過、時長超限、時長未測、影片參考合規／fps 錯配／幀數離網格／fps 未宣告）。
+- **內建 selftest 全過：81/81 OK**（原 64 例零回歸＋新增 T60–T74 共 17 例：v3 基準無 V3 FAIL、靜音標記缺失、道具 origin 缺失、props 欄位缺失、光卡不一致、鏡型缺失、group_frontal 無簽核／裸旗標拒收／完整簽核紀錄通過、時長超限、時長未測、影片參考合規／fps 錯配／幀數離網格／fps 未宣告、未提供 durations 繞過封堵、tts 無對白條目繞過封堵）。
 - **CLI 實跑（v3 夾具＋durations）**：V3 findings = 0。註：夾具由 2.3 合規包升級，另有 16 項**舊有** v2.4 coverage FAIL（情緒峰值標記、CU 密度、運鏡動機等）——該夾具本非為 coverage 規則而建，與本次增修無關；真實 v3 分鏡包須同時滿足 coverage 與 v3 兩組規則。
 - **CLI 實跑（突變夾具）**：移除 S1 的 silence_marker → 正確觸發 `FAIL V3_SILENCE_MARKER S1`。
 - **回歸實跑（EP-01 v1 的 2.x pack）**：V3 findings = 0，新檢查對舊包完全休眠（其 12 項 FAIL 為 repo 現行閘門既有規則所致，非本次增修引入；增修對 2.x 路徑僅新增受版本閘控的區塊與有預設值的新參數）。
 
+## 補遺修正（2026-12-01，治理審查 PR #24 阻擋意見）
+
+- **缺口**：原實作以 `durations is not None` 為前提——完全不帶 `--durations` 執行時，V3_DIALOGUE_DURATION 整段跳過，未量測的分鏡包可繞過硬閘；`voice_mode="tts"` 但無 dialogue entries 的鏡同樣無從查核。原 T68 僅覆蓋「有提供但為空」的情況，未覆蓋「完全未提供」。
+- **修正**（GATE_VERSION 升 `2.4.1+v3.9.5`）：v3 對白鏡的實測時長改為強制——未提供 durations、任一句未量測、宣告 tts 卻無對白條目，三種情況皆 FAIL；新增自測 T73／T74 鎖定此行為，自測總數 79→81/81。
+- **CLI 實證**：同一 v3 夾具包不帶 `--durations` 時正確觸發 `FAIL V3_DIALOGUE_DURATION`；帶量測檔時為 0。
+
 ## 用戶裁決（2026-12-01）
 
-- **Preflight V3 技術驗證通過、待入庫**；不代表正式開拍條件通過。三者分開看：程式自測通過（79/79）≠ 重製分鏡包通過（真實包未建立；且 coverage FAIL 是階段 3 的阻擋項，不得以「非本次增修造成」為由忽略）≠ 開拍授權（仍須 Gate A3＋Creator 明確確認）。
+- **Preflight V3 技術驗證通過、待入庫**；不代表正式開拍條件通過。三者分開看：程式自測通過（81/81）≠ 重製分鏡包通過（真實包未建立；且 coverage FAIL 是階段 3 的阻擋項，不得以「非本次增修造成」為由忽略）≠ 開拍授權（仍須 Gate A3＋Creator 明確確認）。
 - 2026-12-01 用戶另核准兩項建議並已執行：①24.0fps 死鎖併入本閘門（上列第 6 項，隨 PR #24 補遺提交）；②SM-CAM-1 重試變因第四案（H3 側線框控制）已寫入分鏡規格 §4.5 補遺——屬登記入規格，實際重跑仍須 Creator 另行裁示並先立 runbook 增修。
 - 後續（依用戶啟動鏈）：PR #23 合併 → 本增修＋本報告入庫 → 以真實 EP-01 重製分鏡包產出完整 Preflight 結果（Coverage 與 V3 兩組全過）→ 提交 Gate A3。

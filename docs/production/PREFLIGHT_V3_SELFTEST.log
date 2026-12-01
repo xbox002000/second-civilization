@@ -1,10 +1,4 @@
-Preflight Gate self-test evidence
-Date: 2026-12-01 (Asia/Taipei)
-Program: tools/preflight_gate.py, GATE_VERSION 2.4.1+v3.9.4
-Base: repo main blob 4d1c3d485792098d8f5ca6ad2f0d877f71e4837d (pre-v3 gate)
-Command: python3 preflight_gate.py --selftest
----
-=== RUNNING preflight_gate.py 2.4.1+v3.9.4 SELFTEST ===
+=== RUNNING preflight_gate.py 2.4.1+v3.9.5 SELFTEST ===
   [OK] compliant_pack_v23: fails=[] warns=[] stamps=[]
   [OK] rule_a_routing_lock_mode: fails=['ROUTING_LOCK'] warns=[] stamps=[]
   [OK] rule_a_routing_lock_refs: fails=['ROUTING_LOCK'] warns=[] stamps=[]
@@ -84,6 +78,6 @@ Command: python3 preflight_gate.py --selftest
   [OK] T70_v3_video_ref_fps_mismatch: v3_fails=['V3_VIDEO_REF_FPS'] expected=['V3_VIDEO_REF_FPS']
   [OK] T71_v3_video_ref_frames_off_grid: v3_fails=['V3_VIDEO_REF_FPS'] expected=['V3_VIDEO_REF_FPS']
   [OK] T72_v3_video_ref_fps_undeclared: v3_fails=['V3_VIDEO_REF_FPS'] expected=['V3_VIDEO_REF_FPS']
+  [OK] T73_v3_duration_no_durations_supplied: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
+  [OK] T74_v3_tts_voice_mode_no_dialogue_entries: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
 === SELFTEST PASSED ===
----
-exit_code=0
