@@ -2,8 +2,8 @@
 
 - 日期：2026-12-01；執行：Muse（用戶同日授權「preflight 可並行先做」）
 - 對象：`tools/preflight_gate.py`（repo main 版 SHA 4d1c3d48 為基準，3,372 行 → 增修後 3,756 行，含 §9.3 六項檢查、自測案例與版本標記）
-- 程式版本：`GATE_VERSION = "2.4.1+v3.9.5"`（程式 docstring、自測橫幅與本報告三處一致）
-- 測試證據：`docs/production/PREFLIGHT_V3_SELFTEST.log`（2026-12-01 實跑全錄，81/81 OK、exit 0）
+- 程式版本：`GATE_VERSION = "2.4.1+v3.9.6"`（程式 docstring、自測橫幅與本報告三處一致）
+- 測試證據：`docs/production/PREFLIGHT_V3_SELFTEST.log`（2026-12-01 實跑全錄，87/87 OK、exit 0）
 - 工作副本：`~/workspace/ep001-script/preflight/preflight_gate.py`（尚未入庫；入庫隨 Gate A3 證據包一併推送）
 
 ## 增修內容（六項，皆為硬閘 FAIL）

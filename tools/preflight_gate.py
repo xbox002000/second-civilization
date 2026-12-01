@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.5
+preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.6
 Implements AMD-01/04/05 v3/06/07 + V2.3 increments + V2.4 increments:
   - V14 Coverage & Short-Video Pacing Rule Group (Appendix D: R1a/b/c, R2, R3, R4, R5a/b, R7, R8, R9, Dead-Air)
   - INSERT_ECU_DURATION Advisory (Creator direction 2026-11-28: INSERT/ECU net > 2.0s without justification -> WARN)
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 
-GATE_VERSION = "2.4.1+v3.9.5"
+GATE_VERSION = "2.4.1+v3.9.6"
 
 
 # ---------------------------------------------------------------------------
@@ -1989,7 +1989,10 @@ _V3_DIALOGUE_SHOT_TYPES = {"single", "ots", "group_frontal"}
 
 def _normalize_durations(raw: Any) -> Dict[str, float]:
     """Accept durations.json as a flat {line_id: seconds} map or a nested
-    {shot_id: {line_id: seconds}} map; return the flat map."""
+    {shot_id: {line_id: seconds}} map; return the flat map. Only finite,
+    strictly positive values count as measurements — 0, negatives, NaN and
+    infinities are dropped here (and rejected again at the gate), so an
+    invalid value can never masquerade as a measured duration."""
     out: Dict[str, float] = {}
     if not isinstance(raw, dict):
         return out
@@ -1997,14 +2000,18 @@ def _normalize_durations(raw: Any) -> Dict[str, float]:
         if isinstance(val, dict):
             for lid, sec in val.items():
                 try:
-                    out[_norm_str(lid)] = float(sec)
+                    fsec = float(sec)
                 except (TypeError, ValueError):
-                    pass
+                    continue
+                if math.isfinite(fsec) and fsec > 0:
+                    out[_norm_str(lid)] = fsec
         else:
             try:
-                out[_norm_str(key)] = float(val)
+                fval = float(val)
             except (TypeError, ValueError):
-                pass
+                continue
+            if math.isfinite(fval) and fval > 0:
+                out[_norm_str(key)] = fval
     return out
 
 
@@ -2186,10 +2193,22 @@ def _validate_v3_rules(
                         ))
                         continue
                     dur = float(durations[lid])
+                    if not math.isfinite(dur) or dur <= 0:
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"line {lid}: measured duration {dur}s is not a valid measurement (must be finite and > 0); the duration gate cannot be verified (Spec v3.2 §5.3).",
+                        ))
+                        continue
                     try:
                         pause = float(line.get("pause_after_sec") or 0)
                     except (TypeError, ValueError):
                         pause = 0.0
+                    if not math.isfinite(pause) or pause < 0:
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"line {lid}: pause_after_sec {pause}s is not a valid pause (must be finite and >= 0); the duration gate cannot be verified (Spec v3.2 §5.3).",
+                        ))
+                        continue
                     total += dur + pause
                     if dur > budget:
                         line_overflow = True
@@ -3723,6 +3742,23 @@ def run_selftest() -> int:
             s["dialogue"] = []
             s["voice_mode"] = "tts"
     assert_v3("T74_v3_tts_voice_mode_no_dialogue_entries", p74, {"V3_DIALOGUE_DURATION"})
+
+    # T75-T80: invalid measured values must never pass (governance re-review
+    # of PR #24, 2026-12-01): a duration must be finite and > 0, a pause
+    # finite and >= 0 — 0 / negative / NaN / +-inf all FAIL.
+    assert_v3("T75_v3_duration_zero", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": 0})
+    assert_v3("T76_v3_duration_negative", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": -1.0})
+    assert_v3("T77_v3_duration_nan", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": float("nan")})
+    assert_v3("T78_v3_duration_pos_inf", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": float("inf")})
+    assert_v3("T79_v3_duration_neg_inf", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": float("-inf")})
+
+    p80 = _v3_pack()
+    for s in p80["shots"]:
+        if isinstance(s.get("dialogue"), list):
+            for ln in s["dialogue"]:
+                if isinstance(ln, dict):
+                    ln["pause_after_sec"] = -1.0
+    assert_v3("T80_v3_pause_negative", p80, {"V3_DIALOGUE_DURATION"})
 
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1

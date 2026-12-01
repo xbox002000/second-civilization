@@ -80,4 +80,10 @@
   [OK] T72_v3_video_ref_fps_undeclared: v3_fails=['V3_VIDEO_REF_FPS'] expected=['V3_VIDEO_REF_FPS']
   [OK] T73_v3_duration_no_durations_supplied: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
   [OK] T74_v3_tts_voice_mode_no_dialogue_entries: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
+  [OK] T75_v3_duration_zero: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
+  [OK] T76_v3_duration_negative: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
+  [OK] T77_v3_duration_nan: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
+  [OK] T78_v3_duration_pos_inf: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
+  [OK] T79_v3_duration_neg_inf: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
+  [OK] T80_v3_pause_negative: v3_fails=['V3_DIALOGUE_DURATION'] expected=['V3_DIALOGUE_DURATION']
 === SELFTEST PASSED ===
