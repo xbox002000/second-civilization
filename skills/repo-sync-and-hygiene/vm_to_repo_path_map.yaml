@@ -1,10 +1,16 @@
-# Canonical VM (~/drama-line/) -> GitHub Repo (~/repos/sc-sync/) Path Map
-# Grounded in: sync_batch1.sh, sync_batch2.sh, ASSET_PROD_REPORT.md §4.3, SYS01_DIRECTION_PATCH_REPORT.md §1
-version: 1
-repo_remote: "git@github.com:xbox002000/second-civilization.git"
+# Canonical VM (~/drama-line/) -> GitHub Repo (~/repos/second-civilization/) Path Map
+# Upgraded to v2 in Wave 0 OPT-03 (2026-12-01):
+#   - Unified remote to git@github-sc:xbox002000/second-civilization.git
+#   - Converged local clone to ~/repos/second-civilization
+#   - Added docs/production/* (including smoke-reports/) and scripts/*
+version: 2
+local_clone: "~/repos/second-civilization"
+repo_remote: "git@github-sc:xbox002000/second-civilization.git"
+ssh_host_alias: "github-sc"
 ssh_key: "~/.ssh/github-second-civilization"
 branch_prefix: "agy/"
 never_push_branches: ["main", "master"]
+push_discipline: "topic-batch-single-push"
 
 mappings:
   core_docs:
@@ -24,6 +30,66 @@ mappings:
       repo: "docs/PROP_REGISTRY.md"
     - vm: "docs/LOCATION_REGISTRY.md"
       repo: "docs/LOCATION_REGISTRY.md"
+
+  production_docs:
+    - vm: "docs/production/WORKFLOW_V3.md"
+      repo: "docs/production/WORKFLOW_V3.md"
+    - vm: "docs/production/STORYBOARD-SPEC-V3.md"
+      repo: "docs/production/STORYBOARD-SPEC-V3.md"
+    - vm: "docs/production/DESIGN-V15-AMENDMENT.md"
+      repo: "docs/production/DESIGN-V15-AMENDMENT.md"
+    - vm: "docs/production/SMOKE_RUNBOOK_V3.md"
+      repo: "docs/production/SMOKE_RUNBOOK_V3.md"
+    - vm: "docs/production/SMOKE_V3_REPORT.md"
+      repo: "docs/production/SMOKE_V3_REPORT.md"
+    - vm: "docs/production/CHARACTER_SLATE_v1.md"
+      repo: "docs/production/CHARACTER_SLATE_v1.md"
+    - vm: "docs/production/GATE_REPORT_M1_v1.md"
+      repo: "docs/production/GATE_REPORT_M1_v1.md"
+    - vm: "docs/production/HYBRID_FORMULA_V1.md"
+      repo: "docs/production/HYBRID_FORMULA_V1.md"
+    - vm: "docs/production/SCRIPT_FORMULA_V1.md"
+      repo: "docs/production/SCRIPT_FORMULA_V1.md"
+    - vm: "docs/production/STORY_FRAMEWORK_V1.md"
+      repo: "docs/production/STORY_FRAMEWORK_V1.md"
+    - vm: "docs/production/VIEWPOINT_ENGINE_V1.md"
+      repo: "docs/production/VIEWPOINT_ENGINE_V1.md"
+    - vm: "docs/production/M1_EP01-03_CARDS_v1.md"
+      repo: "docs/production/M1_EP01-03_CARDS_v1.md"
+    - vm: "docs/production/PREFLIGHT_V3_REPORT.md"
+      repo: "docs/production/PREFLIGHT_V3_REPORT.md"
+    - vm: "docs/production/BRANCH_INVENTORY_20261201.md"
+      repo: "docs/production/BRANCH_INVENTORY_20261201.md"
+    - vm: "docs/production/WAVE0_DELIVERY_20261201.md"
+      repo: "docs/production/WAVE0_DELIVERY_20261201.md"
+    - vm: "wave0-supply/SM-CARD-1-REPORT.md"
+      repo: "docs/production/smoke-reports/SM-CARD-1-REPORT.md"
+    - vm: "wave0-supply/SM-CARD-1-BLIND.md"
+      repo: "docs/production/smoke-reports/SM-CARD-1-BLIND.md"
+    - vm: "wave0-supply/SM-SCENE-1-REPORT.md"
+      repo: "docs/production/smoke-reports/SM-SCENE-1-REPORT.md"
+    - vm: "docs/production/smoke-reports/SM-BLOCK-1-REPORT.md"
+      repo: "docs/production/smoke-reports/SM-BLOCK-1-REPORT.md"
+    - vm: "docs/production/smoke-reports/SM-LIP-1-REPORT.md"
+      repo: "docs/production/smoke-reports/SM-LIP-1-REPORT.md"
+    - vm: "docs/production/smoke-reports/SM-CAM-1-REPORT.md"
+      repo: "docs/production/smoke-reports/SM-CAM-1-REPORT.md"
+    - vm: "docs/production/smoke-reports/SM-H3-PI-REPORT.md"
+      repo: "docs/production/smoke-reports/SM-H3-PI-REPORT.md"
+
+  scripts:
+    - vm: "scripts/EP00_PROLOGUE_ARRIVAL_v2.md"
+      repo: "scripts/EP00_PROLOGUE_ARRIVAL_v2.md"
+      note: "LOCKED — never overwrite without Creator unlock authorization"
+    - vm: "scripts/EP01_HYBRID_STYLE_DRAFT_v2.md"
+      repo: "scripts/EP01_HYBRID_STYLE_DRAFT_v2.md"
+      note: "LOCKED — never overwrite without Creator unlock authorization"
+    - vm: "scripts/EP02_SCRIPT_v1.md"
+      repo: "scripts/EP02_SCRIPT_v1.md"
+      note: "LOCKED — never overwrite without Creator unlock authorization"
+    - vm: "scripts/EP03_SCRIPT_v1.md"
+      repo: "scripts/EP03_SCRIPT_v1.md"
+      note: "LOCKED — never overwrite without Creator unlock authorization"
 
   bible:
     - vm: "bible/anchors/FANLI.yaml"
@@ -48,6 +114,8 @@ mappings:
       repo: "tools/run_gflow_helper.py"
     - vm: "tools/make_ep01_audio_lib.py"
       repo: "tools/make_ep01_audio_lib.py"
+    - vm: "tools/doc_sync_check.py"
+      repo: "tools/doc_sync_check.py"
 
   memos_and_records:
     - vm: "SCORECARD-V2-PROPOSAL.md"
