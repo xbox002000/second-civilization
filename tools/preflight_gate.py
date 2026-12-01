@@ -806,22 +806,52 @@ def _has_bound_tts_audio(shot: Dict[str, Any], raw_refs: List[Dict[str, Any]]) -
     return False
 
 
+POST_CAMERA_MOTION_TYPES = {
+    "digital_push_in",
+    "digital_pull_out",
+    "digital_zoom_in",
+    "digital_zoom_out",
+    "digital_pan_left",
+    "digital_pan_right",
+    "digital_tilt_up",
+    "digital_tilt_down",
+    "digital_tracking",
+}
+_POST_CAMERA_SCALE_TYPES = {
+    "digital_push_in",
+    "digital_pull_out",
+    "digital_zoom_in",
+    "digital_zoom_out",
+}
+
+
 def _has_post_camera_motion(shot: Dict[str, Any]) -> bool:
-    """True when shot explicitly declares an active post-production camera motion (OPT-01 Option A)."""
+    """True when shot explicitly declares an active post-production camera motion (OPT-01 Option A).
+
+    Only whitelisted motion types count (string form or dict ``type`` field).
+    Scale-type motions (push/pull/zoom) additionally require a numeric
+    ``scale_end`` > 0 in dict form.
+    """
     val = shot.get("post_camera_motion")
     if val is None or val is False:
         return False
     if isinstance(val, bool):
         return val
     if isinstance(val, str):
-        return val.strip().lower() not in {"", "none", "false", "no", "n/a", "static"}
+        return val.strip().lower() in POST_CAMERA_MOTION_TYPES
     if isinstance(val, dict):
         if val.get("enabled") is False:
             return False
         ptype = _norm_str(val.get("type")).lower()
-        if ptype in {"none", "static"}:
+        if ptype not in POST_CAMERA_MOTION_TYPES:
             return False
-        return len(val) > 0
+        if ptype in _POST_CAMERA_SCALE_TYPES:
+            scale_end = val.get("scale_end")
+            if isinstance(scale_end, bool) or not isinstance(scale_end, (int, float)):
+                return False
+            if not scale_end > 0:
+                return False
+        return True
     return False
 
 
@@ -965,8 +995,10 @@ def validate_script_pack(
         )
         if is_wan_s2v:
             reasons = []
-            if engine not in {"wan_s2v", "wan", ""}:
-                reasons.append(f"engine_route='{engine}' is incompatible with Wan S2V route (expected 'wan_s2v' or 'wan')")
+            if engine not in {"wan_s2v", "wan"}:
+                reasons.append(f"engine_route='{engine or 'missing'}' is incompatible with Wan S2V route (expected 'wan_s2v' or 'wan')")
+            if gen_mode not in {"s2v_audio", ""}:
+                reasons.append(f"gen_mode='{gen_mode}' is incompatible with Wan S2V route (expected 's2v_audio')")
             non_ff_image_refs: List[str] = []
             for ref in raw_refs:
                 r_role = _norm_str(ref.get("role")).lower()
@@ -979,8 +1011,15 @@ def validate_script_pack(
             if len(ff_refs) != 1:
                 reasons.append(f"first_frame keyframe count={len(ff_refs)} (Wan S2V requires exactly 1 approved keyframe)")
             ff_meta = shot.get("first_frame")
+            has_kf_evidence = isinstance(ff_meta, dict) and (
+                ff_meta.get("approved") is True
+                or bool(_norm_str(ff_meta.get("approval_ref")))
+                or bool(_norm_str(ff_meta.get("locked_manifest")))
+            )
             if isinstance(ff_meta, dict) and ff_meta.get("approved") is False:
                 reasons.append("first_frame.approved=false (Wan S2V requires an approved keyframe)")
+            elif not has_kf_evidence:
+                reasons.append("Wan S2V requires approved keyframe evidence: first_frame.approved=true or approval_ref/locked_manifest")
             if non_ff_image_refs:
                 reasons.append(
                     f"stacked extra image refs {non_ff_image_refs} forbidden on Wan S2V (v3.2 §1.2 single-keyframe no-stacking rule)"
@@ -4120,6 +4159,7 @@ def run_selftest() -> int:
         s4["voice_mode"] = "tts"
         s4["s2v_audio_ref"] = "tts/D2_pad04s.wav"
         s4["asset_refs"] = [{"asset_id": "S4-APPROVED-KF", "role": "first_frame"}]
+        s4["first_frame"] = {"source": "derived_shot", "ref_shot_id": "S3a", "approved": True}
         s4["video_prompt"] = (
             "寫實電影實拍，固定機位特寫。冷藍夜巷光與右側淡青反光，由平靜表情開始說話，"
             "范蠡微微收下顎眼神定住、呼吸平穩自然，暗炭色調。避免：文字、美顏濾鏡。"
@@ -4288,6 +4328,45 @@ def run_selftest() -> int:
     p114["shots"][5]["engine_route"] = "h3"
     p114["shots"][5]["gen_mode"] = "s2v_audio"
     assert_full("T114_opt01_h3_s2v_mismatch_fail", p114, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T115: gen_mode='s2v_audio' with engine_route missing -> FAIL [ROUTING_LOCK] (S2V pairing enforced)
+    p115 = _build_v32_s2v_fixed_pack()
+    del p115["shots"][5]["engine_route"]
+    p115["shots"][5]["gen_mode"] = "s2v_audio"
+    assert_full("T115_opt01_s2v_missing_engine_fail", p115, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T116: engine='wan_s2v' with gen_mode='ref2v' -> FAIL [ROUTING_LOCK] (S2V pairing enforced)
+    p116 = _build_v32_s2v_fixed_pack()
+    p116["shots"][5]["engine_route"] = "wan_s2v"
+    p116["shots"][5]["gen_mode"] = "ref2v"
+    assert_full("T116_opt01_s2v_wrong_gen_mode_fail", p116, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T117: Legal Wan S2V shot but first_frame carries no approval evidence -> FAIL [ROUTING_LOCK]
+    p117 = _build_v32_s2v_fixed_pack()
+    p117["shots"][5]["first_frame"] = {"source": "derived_shot", "ref_shot_id": "S3a"}
+    assert_full("T117_opt01_s2v_unapproved_keyframe_fail", p117, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T118: Legal Wan S2V shot with first_frame.approved=true -> PASS (positive control for keyframe-evidence rule)
+    p118 = _build_v32_s2v_fixed_pack()
+    p118["shots"][5]["first_frame"] = {"source": "derived_shot", "ref_shot_id": "S3a", "approved": True}
+    assert_full("T118_opt01_s2v_approved_keyframe_pass", p118, expect_pass=True, durations=v32_durs)
+
+    # T119: Unknown post_camera_motion type ('spin_360') does not satisfy kinetic/motivation -> FAIL [COVERAGE_SEGMENT_KINETIC]
+    p119 = _build_v32_s2v_fixed_pack()
+    for s in p119["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = {"type": "spin_360"}
+        s["internal_event_sec"] = [1.0, 2.0]
+    assert_full("T119_opt01_unknown_post_camera_motion_fail", p119, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_SEGMENT_KINETIC")
+
+    # T120: String-form whitelisted post_camera_motion ('digital_push_in') satisfies like T107 -> PASS
+    p120 = _build_v32_s2v_fixed_pack()
+    for s in p120["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = "digital_push_in"
+    assert_full("T120_opt01_string_post_camera_motion_pass", p120, expect_pass=True, durations=v32_durs)
 
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1
