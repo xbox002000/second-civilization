@@ -1,3 +1,5 @@
+> **STATUS: SUPERSEDED（2026-12-01）**——本修訂案十項變更已併入 VM 主檔升版 v1.5，並隨主檔全文入庫為 `docs/production/DESIGN.md`（唯一真相源）。本案自此僅作歷史變更紀錄，不再作為有效規範；其後修訂一律走 `docs/production/DESIGN.md` 的 PR。
+
 # DESIGN v1.5 修訂案（待併入 VM `~/drama-line/DESIGN.md`）
 
 - 日期：2026-11-30 立案；**2026-12-01 冒煙結案後定稿**（第 3、7 項依六支冒煙裁決改寫，新增第 10 項閘道工程教訓）
