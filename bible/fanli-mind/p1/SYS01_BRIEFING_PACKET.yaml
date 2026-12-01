@@ -1,0 +1,100 @@
+# SYS01_BRIEFING_PACKET — 資訊防火牆輸入模板（母本 §3.3 輸入端）
+# 用途：每集在 FANLI_MIND 插槽 1（破題）與插槽 2（對白）之前，由組包步驟（Phase 3 人工、Phase 5 腳本）
+#       把研究成果打包成這份包，才准餵入 FANLI_MIND。未依本模板組包者不得直接餵原始研究材料。
+# 紀律：每個欄位群組都帶 source_bucket 標籤，標明「哪句是系統唸的、哪段是親眼見的、哪段是春秋親歷的」。
+#       本檔為模板：值一律 null / TODO，組包時逐欄填入；填畢須過 firewall_self_check 才可送出。
+
+packet_meta:
+  packet_id: null                # TODO: 如 EP02-20261201-A
+  episode_id: null               # TODO
+  prepared_by: null              # TODO: 組包者（Phase 3 人工 / Phase 5 腳本）
+  prepared_at: null              # TODO: ISO 8601
+  mind_version: null             # TODO: 對應 FANLI_MIND 版本，如 "FANLI_MIND@v0.1"
+  stage: null                    # TODO: angle（插槽 1）或 dialogue（插槽 2）；兩階段組包內容不同，見 notes
+
+# ── ① 當集事件事實（必須餵入）────────────────────────────────────
+current_event_facts:
+  source_bucket: SYS01_BRIEFING          # SYS-01 中性簡報；范蠡視為「系統剛唸給我聽的」
+  fact_level_required: FACT              # 僅已核實 FACT；L3 傳聞 / UNVERIFIED 推論禁止入包
+  items:
+    - fact_id: null              # TODO: 如 F-01
+      statement: null            # TODO: 誰、事、精準數字與口徑、日期（一句一事實）
+      figures: null              # TODO: 關鍵數字與口徑（如「季增 12%，公司口徑」），無則填 null
+      as_of: null                # TODO: 事實日期
+      source_id: null            # TODO: 查核來源 ID（對應 Research Card）
+
+# ── ② 市場表面說法（限 1 句，僅供反駁破題）──────────────────────
+crowd_surface_claim:
+  source_bucket: SYS01_SURFACE_CLAIM     # SYS-01 轉述之市場表面說法；不得當事實使用
+  statement: null                # TODO: 限 1 句，如「市場都在說這家公司從此高枕無憂」
+  usage: rebuttal_target_only
+
+# ── ③ SYS-01 資料卡（選填；近代史/技術/法條唯一合法入口）────────
+sys01_context_cards:
+  source_bucket: SYS01_CARD              # 對應輸出端 knowledge_audit 桶 SYS01_CARD
+  items:
+    - card_id: null              # TODO: 如 CARD-2008-LEHMAN；范蠡引用時 knowledge_audit 須回指此 id
+      topic: null                # TODO: 如「2008 雷曼事件始末」「8-K 是什麼」
+      content: null              # TODO: 卡片本文（中性事實，不帶評論結論）
+      handed_on_screen: null     # TODO: 必須 true——劇本中 SYS-01 須在場上實際遞出，范蠡才可用
+
+# ── ④ 2022-2026 親歷痕跡（0-2 條）────────────────────────────────
+lived_2022_2026_traces:
+  source_bucket: LIVED_2022_2026         # 范蠡抵台四年親眼見證，視為「我親歷的」
+  items:
+    - trace_id: null             # TODO
+      timeline_bible_ref: null   # TODO: TIMELINE_BIBLE 條目 id
+      verified: null             # TODO: 必須 true（僅 VERIFIED 條目可入包）
+      summary: null              # TODO: 一句話痕跡摘要
+
+# ── ⑤ 春秋 H1 親歷史事索引 ───────────────────────────────────────
+spring_autumn_h1_index:
+  source_bucket: SPRING_AUTUMN_H1        # 范蠡可自發引用
+  items:
+    - ref_id: null               # TODO: 對應 FANLI_MIND.yaml operators[].source 或證據頁條目（如 FL-E10）
+      text: null                 # TODO: 史事/言論要點
+      tier: null                 # TODO: H1 / H1-Borrowed / H2-Parable（H2 僅限 FL-E10 且須標 parable）
+      attribution: null          # TODO: fanli_original / borrowed_jiran_adopted_by_fanli / parable
+      attribution_note: null     # TODO: H1-Borrowed 必填借用框架；其餘可 null
+
+# ── ⑥ SYS-01 反駁事實（A2 交鋒模式用，1-2 條）───────────────────
+sys01_rebuttal_facts:
+  source_bucket: SYS01_BRIEFING
+  items:
+    - fact_id: null              # TODO
+      statement: null            # TODO: 現代數據/技術反駁點（供 SYS-01 在交鋒中戳破范蠡盲點，對應 OP-07）
+      source_id: null            # TODO
+
+# ── 禁餵清單（組包時逐項確認已剝離）──────────────────────────────
+forbidden_inputs:
+  rule: 以下五類一律不得入包；由組包步驟在送入 FANLI_MIND 前直接剝離
+  groups:
+    - id: FB-01
+      content_zh: 現代媒體評論全文、KOL 懶人包、PTT/Threads 輿論定論
+      reason_zh: 餵了只會變相洗稿現代網紅觀點，毀掉高人獨立視角
+    - id: FB-02
+      content_zh: 未經 SYS-01 卡片化的研究員近代史聯想（如「這像 1911 年標準石油分拆」）
+      reason_zh: 防范蠡脫口背出不該知道的春秋後史事；要用的近代史一律先封裝成 sys01_context_cards
+    - id: FB-03
+      content_zh: 原始利益結構卡的商管黑話草稿（僅限 dialogue 階段）
+      reason_zh: 截斷「開關」式詞彙滲漏路徑（EP-01 v0.2 病灶）；angle 階段只餵利害關係事實矩陣
+    - id: FB-04
+      content_zh: 未查核的 L3 傳聞 / UNVERIFIED 推論
+      reason_zh: 事實分層紀律
+    - id: FB-05
+      content_zh: H3 偽託文獻與 H2 錯誤歸屬材料
+      reason_zh: 《陶朱公理財十二則》等為【後世附會】（明清託名偽託），非一手來源；文種九術屬文種，不得歸范蠡
+
+# ── 組包自檢（全 true 才可送出）──────────────────────────────────
+firewall_self_check:
+  all_facts_verified: null       # TODO: current_event_facts 全部為已核實 FACT
+  crowd_claim_single_sentence: null  # TODO: crowd_surface_claim 恰 1 句且標為轉述
+  cards_handed_on_screen: null   # TODO: 每張 sys01_context_cards 皆 handed_on_screen: true 且劇本有遞卡鏡
+  traces_verified_only: null     # TODO: lived_2022_2026_traces 皆 TIMELINE_BIBLE VERIFIED、至多 2 條
+  h1_attribution_tagged: null    # TODO: spring_autumn_h1_index 每條皆有 tier 與 attribution（H1-Borrowed 含借用註記）
+  forbidden_inputs_removed: null # TODO: FB-01 ~ FB-05 皆已剝離
+  jargon_stripped_for_dialogue: null  # TODO: stage=dialogue 時必填；原始利益結構卡黑話已剝離
+
+notes:
+  - 插槽 1（angle）與插槽 2（dialogue）共用本模板；dialogue 階段額外受 FB-03 約束。
+  - 輸出端配套：FANLI_MIND 每次產出須附 knowledge_audit[]，逐詞歸入四桶（SPRING_AUTUMN_H1 / LIVED_2022_2026 / SYS01_CARD:{card_id} / TAIPEI_DAILY_COMMON），歸不了桶即 Gate M 的 M2 FAIL。

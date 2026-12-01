@@ -1,3 +1,6 @@
+> **SUPERSEDED (EP-01 v1 學習件參考)**  
+> 本文件對應已封存之 EP-01 v1（`DRYRUN-EP01-arrival-v0.3.2.md`、v2.4 工作流），僅供歷史學習件參考，不再作為現行重製版生產依據。現行生產基準見 `docs/production/WORKFLOW_V3.md`、`docs/production/STORYBOARD-SPEC-V3.md`（v3.2）與已 LOCKED 之 `scripts/EP01_HYBRID_STYLE_DRAFT_v2.md`。
+
 # EP-01 Production Workflow Runbook（《開關的人》v0.3.2｜討論與設計定案稿）
 
 > **文件狀態**：DISCUSSION & DESIGN DRAFT（2026-11-28，**無開拍、零影片生成、零 TTS 消耗**）  
