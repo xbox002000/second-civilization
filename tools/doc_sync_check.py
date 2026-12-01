@@ -38,7 +38,7 @@ def check_preflight_version_text(text: str) -> Tuple[bool, str]:
     if not m_const:
         return True, "GATE_VERSION constant not defined (pre-PR #24 baseline)"
     const_ver = m_const.group(1)
-    m_doc = re.search(r'^\s*(?:#!.*\n)?\s*"""(.*?)"""', text, re.DOTALL)
+    m_doc = re.search(r'^\s*(?:#![^\n]*\n)?\s*"""(.*?)"""', text, re.DOTALL)
     if not m_doc:
         return False, f"GATE_VERSION={const_ver} set, but top docstring missing"
     if const_ver in m_doc.group(1):
@@ -130,6 +130,7 @@ def run_selftest() -> int:
         ("T6_hygiene_oversized", evaluate_status_entries([("docs/big.md", 600_000)])[0] is False),
         ("T7_yaml_valid", check_yaml_content("ok.yaml", "version: 3\nitems:\n  - a\n")[0] is True),
         ("T8_yaml_invalid", check_yaml_content("bad.yaml", "a: [1, 2\n")[0] is False),
+        ("T9_version_multi_docstring", check_preflight_version_text('#!/usr/bin/env python3\n"""\nGATE_VERSION 2.4.1+v3.9.8\n"""\nGATE_VERSION = "2.4.1+v3.9.8"\ndef f():\n    """later docstring"""\n    pass\n')[0] is True),
     ]
     failed = [name for name, passed in cases if not passed]
     for name, passed in cases:
