@@ -90,7 +90,7 @@
 
 1. **PR 審查與合併**：
    - **PR #24**：已合併 `main`（Squash Merge `f429c984`，定版自測 103/103）。
-   - **PR #25**（Wave 0，`agy/wave0-sync-20261201`）：已開 PR 並完成治理複審，待 Creator 決定合併 `main`。
+   - **PR #25**（Wave 0，`agy/wave0-sync-20261201`）：治理複審已完成；Creator 於 2026-12-01 將本支交由 ChatGPT 全權審核與執行合併，原「待 Creator 逐支決定」狀態已被此授權取代。
 2. **Wave 1 派工（OPT-01 方案 A）**：PR #24 已合併，待本 PR（#25）合併後由治理線派工，修改 `tools/preflight_gate.py` 規則語意並補齊自測，再進入真實 EP-01 重製分鏡包 Preflight 與 Gate A3。
 3. **舊分支清理授權**：`docs/production/BRANCH_INVENTORY_20261201.md` 已完成唯讀清點（16 支直系合併＋10 支 Squash 併入＋3 支活躍／待決）；實際遠端與本地刪除須待 Creator 授權。
 4. **未合併稽核分支處置**：`origin/agy/workflow-opt-20261201`（`c83f1b1`，含 `WORKFLOW_OPTIMIZATION_AUDIT_20261201.md`）尚未併入 `main`，待決定是否開 PR 或封存；`origin/agy/smoke-card-scene-20261201`（`732e0dc`）在 Wave 0 合併後即完整被涵蓋，屆時可併入清理清單。
