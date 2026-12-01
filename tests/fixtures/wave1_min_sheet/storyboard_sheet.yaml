@@ -97,6 +97,10 @@ shots:
     asset_refs:
       - asset_id: S3-KF-APPROVED
         role: first_frame
+    first_frame:
+      source: derived_shot
+      ref_shot_id: S2
+      approved: true
 
   - shot_id: S4
     segment_id: SEG-01
@@ -130,6 +134,10 @@ shots:
     asset_refs:
       - asset_id: S4-KF-APPROVED
         role: first_frame
+    first_frame:
+      source: derived_shot
+      ref_shot_id: S3
+      approved: true
 
   - shot_id: S5
     segment_id: SEG-01
