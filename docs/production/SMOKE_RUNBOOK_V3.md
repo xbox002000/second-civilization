@@ -61,4 +61,4 @@
 ## 結案與啟動鏈現況（2026-12-01）
 1. **已完成（PR #23，`d7be06c`）**：六支冒煙全數結案、彙總為 `docs/production/SMOKE_V3_REPORT.md`、`docs/production/smoke-reports/` 6/6 齊全、規格更新併入 `STORYBOARD-SPEC-V3.md`（v3.2）與 `DESIGN-V15-AMENDMENT.md`（v1.5 修訂案定稿）。
 2. **已合併（PR #24，`f429c984`）**：`tools/preflight_gate.py` §9.3 六項硬閘增修經治理四輪複審定版，內建自測 103/103 PASS（GATE_VERSION `2.4.1+v3.9.8`），已合併入 `main`（啟動鏈階段 2 完成）。
-3. **後續啟動鏈**：PR #24 合併 → Wave 1 實施 OPT-01 方案 A（固定機位 `fixed_staging`／`post_camera_motion`、`internal_event_sec[]`、Wan S2V 路由分支）→ 以 repo 已 LOCKED 的 M1 四集鑄造 EP-01 重製真實分鏡包並通過完整 Preflight（Coverage＋V3 全過）→ 通過 Gate A3 與 QC-D 並獲 Creator 明確確認後，方可進入重製拍攝。
+3. **後續啟動鏈**：PR #25（Wave 0）合併 → Wave 1 實施 OPT-01 方案 A（固定機位 `fixed_staging`／`post_camera_motion`、`internal_event_sec[]`、Wan S2V 路由分支）→ 以 repo 已 LOCKED 的 M1 四集鑄造 EP-01 重製真實分鏡包並通過完整 Preflight（Coverage＋V3 全過）→ 通過 Gate A3 與 QC-D 並獲 Creator 明確確認後，方可進入重製拍攝。
