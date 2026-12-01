@@ -1,6 +1,6 @@
 # 《第二次文明》AI 時事短劇內容轉製產線架構設計（DESIGN.md）
 
-> **文件版本**：v1.5（v1.4.1 基準＋2026-12-01 工作流 v3 與六支冒煙結案修訂，依 Creator 2026-11-30 核准 WORKFLOW_V3 改版案與 2026-12-01 六支冒煙裁決落地；對齊 `STORYBOARD-SPEC-V3.md` v3.2。v1.4.1 沿革：v1.4 基準＋2026-11-28 §2.3–§2.5 複雜場景雙幣別路由與 12-05 退役永久性修訂，依 Creator 2026-11-28 23:03 核准 `COMPLEX_SCENE_ROUTING_AGY_MEMO.md` 落地）  
+> **文件版本**：v1.5（正文織入版，2026-12-01）（v1.4.1 基準＋2026-12-01 工作流 v3 與六支冒煙結案修訂，依 Creator 2026-11-30 核准 WORKFLOW_V3 改版案與 2026-12-01 六支冒煙裁決落地；2026-12-01 已將 v1.5 修訂總綱十項逐項織入正文各節，對齊 `STORYBOARD-SPEC-V3.md` v3.2。v1.4.1 沿革：v1.4 基準＋2026-11-28 §2.3–§2.5 複雜場景雙幣別路由與 12-05 退役永久性修訂，依 Creator 2026-11-28 23:03 核准 `COMPLEX_SCENE_ROUTING_AGY_MEMO.md` 落地）  
 > **設計日期**：2026-11-27（§2.3–§2.5 修訂於 2026-11-28；v1.5 修訂於 2026-12-01）  
 > **v1.4.1 路由與退役修訂摘要（2026-11-28，Creator 23:03 核准）**：(1) **雙幣別配額鐵律（`Equal-Quality CU-First`）**：Flow 點數（1,050 點／月）為唯一稀缺瓶頸、Colab CU（200 CU／月）為充裕算力；對白特寫鎖 H3 4-ref、無臉動作／道具／短過場鎖 Wan 2.2／LTX、複雜運鏡鎖 H3＋L3 白膜（0–2 鏡／集），Flow 點數專留 `SYS-01` 全息、主角露臉多人／群眾與動態環境中景；(2) **2026-12-05 退役永久性禁令**：永久禁止依賴 `omni_flash`（1.1）、`veo_3_1_fast`（**即刻停用**）與 `veo_3_1_quality`（`ref_cap=0`，全系列 0 鏡）；(3) **Flow 端單一型號定案（Creator Q3）**：Flow 影片端永久鎖定 **`omni_1_2_flash`** 單一型號（`3.0 點/s`、`ref_cap=7`），**不進行 `veo_3_1_lite` 畫質探針**；(4) **組裝音訊底床規範**：Stage 6A 混音前對環境音／SFX 底床執行 `loudnorm=I=-16:TP=-1.5:LRA=11`（詳見 `STORYBOARD-SPEC-V2.md` §3.F.1）。  
 > **適用範圍**：上游 `second-civilization` 人工核准劇本包 →【內容轉製】→ 可發布短劇成片＋配套社群素材（止於人工發布前）  
@@ -8,7 +8,7 @@
 > **v1.4 修訂紀錄（2026-11-27，依 Creator 2026-11-27 裁示）**：(1) **V1.4-01 對齊 ADR-002 拆分階段**：將 P0 8 支系統腳本由開拍前拆為「Phase 3 半自動先跑通 EP001／Phase 5 市場驗證後系統化自動化」，並鎖定減法紀律（不導入 Toonflow／LocalMiniDrama、不買 Kling 訂閱、不預訓 LoRA）；(2) **V1.4-02 六層輕量資產銀行**：`bible/` 擴充為身分／服裝／場景／道具／聲音／負參考六目錄，新增 `bible/assets_manifest.yaml` 譜系表、`@ASSET_ID` 顯式引用與「Creator 本人肖像原型資料治理條款」（Phase 3 採 Just-In-Time 僅建 EP001 最小集規格）；(3) **V1.4-03 預演邊界與 H3 降本備案**：明文寫死階段 3.5 LTX 預演不驗口型、同步標記 `LIP_SENSITIVE` 正臉特寫鏡、新增 H3 同引擎降清（`544×960`）挑片→升頻備案與 Phase 5 開源口型節點備案；(4) **V1.4-04 基準校準、H3 合規登錄與觀察門檻**：更新 Flow 1,050 點／ElevenLabs Starter 40,000 字・10 槽實測基準，登錄 H3 地域授權灰區並載明 Creator 2026-11-27 裁示照原設計使用（附事實併記），增訂 12/05 雙重受阻 Kling 按量 API 備援觸發條件，以及 LoRA 與 LTX-2.5 觀察門檻。  
 > **v1.3 變更摘要（聲音策略翻轉，不推翻 v1.2 影像產線）**：(1) **聲音總策略定案翻轉**：全部對白改由 **ElevenLabs（`eleven_v4`）＋ Voice Design 全合成聲線**逐句 TTS 配音（不用真人配音、不用創作者錄音），Veo 3.1／MiniMax H3 原生音訊僅保留環境聲／音效／音樂層、原生人聲於組裝時捨棄，並寫入台灣讀音盲聽實測與口型貼合取捨標準；(2) **新增角色聲線資產規格**：擴充 `bible/voices/{char_id}.yaml`（含 `voice_id`、`model_id`、生成參數、發音修正表、驗收紀錄）與 Voice Design 抽樣＋驗收稿一票否決定版流程（模型升級視同換聲須回歸試聽）；(3) **新增 `tts_batch_runner.py`（P0）與 TTS 成本模型**：VM 直呼 ElevenLabs API 逐句生成並對齊 `shot_id`（API key 存 VM `~/.secrets/` 絕不進 repo），第 8 章併入每集 ≈US$0.056（含重抽 <US$0.5）與訂閱方案費用；(4) **建立 TTS 備援梯隊**：原退回軌改制為「ElevenLabs v4 → 備選 1 Fish Audio（須先過四詞驗收）→ 備選 2 CosyVoice 3 Colab 自架（Apache-2.0）→ 保底 Azure zh-TW」，並載明 MiniMax 0/4 台灣讀音淘汰紀錄；(5) **修訂 5.3 節 MVP 校準、9.1 節未查證風險與 9.2 節決策 3 定案**：新增 EP001 開拍前硬門檻「主角聲線定版驗收」、刪除 Veo/H3 音色落差 A/B 改為「TTS 對白與畫面口型／表演貼合度評分」、於 9.2 節新增創作者前置必辦「ElevenLabs 帳號註冊與 API key 取得」，並將未查證項如實載入風險表。  
 > **v1.2 / v1.1 既有保留**：獨立新帳號通路定案（決策 1）、`gflow-cli` 自動化批次佇列、階段 3.5 低成本動態預演（Animatic）、`yield_log.jsonl` 動態抽卡倍率 $N$、批次啟動前成本護欄、`visual_qc_helper.py` 四維首幀自動比對、Veo 3.1 Lite-only 退役應變（2026-12-05 起）與 H3 Ref2V 補位、9:16 目標解析度與耗時校準、`.ass` 跨鏡與超窗規格。
-> **v1.5 修訂總綱（2026-12-01，工作流 v3 定版＋六支冒煙結案定稿；本節與本文後續條款衝突時以本節為準，分鏡層細節以 `STORYBOARD-SPEC-V3.md` v3.2 為準）**：(1) **工作流升 v3**：核心增補＝場面級連貫層（資產前置、3D 場景資產、關鍵幀先行、QC-S），幀級不變量閘門沿用；(2) **資產銀行增層**：場景資產改 3D 母檔制（blockout `scene.json` 為母資產，環境表／站位圖／構圖幀為渲染衍生物）；角色資產增「全角色卡令」（含客串）與四步鎖卡（根肖像→獨立視角表→場景測試鏡→獨立盲測，身分錨以根肖像實圖落點為準）及根圖不疊傳規則；(3) **引擎路由修訂**：對白特寫 H3 Ref2VA 改「關鍵幀先行」、廢止參考圖直驅；**嘴型主線定案 Wan S2V**（聲音先行：TTS 定版→音訊驅動；閘道 profile `wan-s2v` 禁 `--highvram`；吞吐約每成品秒 7 分鐘、對白鏡夜間批次），**LTX Dub-It 不採用**（不吃外部 TTS 音檔、會重配聲線），H3 原生對白降短句備援；**草稿層 pi-H3 FL2VA 轉正**（草稿挑片與首尾幀銜接，預設 4-step，實測約 3.6–3.7 倍加速；不進對白線；草稿漸亮漂移、光線判讀以全步數版為準）；previs 工具化為 blockout（CLI 驅動、`scene.json` 版控）；**運鏡深度控制鏈（預演→深度→Wan Fun Control）經 SM-CAM-1 判定 FAIL 不轉正**，正片運鏡基線＝固定機位＋首尾幀端點鎖定＋剪輯節奏，重試須 Creator 裁示、一次一變因；(4) **聲音設計修訂**：配樂改整集連續底樂制（單一調性家族、交叉淡化、禁逐段換曲），Lyria 產歌改「整集底樂＋主題碎片」；(5) **證據層修訂**：事實呈現改劇情內螢幕＋真實新聞畫面（來源逐條登記、守短摘界線）；(6) **QC 體系修訂**：新增 **QC-S（場面連貫）** 於 QC-1 與 QC-D 之間（光源連續、地理／站位、全角色身分一致、道具計數與來歷、視線軸線、相鄰鏡因果），QC-S FAIL 必修；AI Studio 預審升級為含電影語法檢查；(7) **開拍前置已結案**：六支冒煙全數結案（SM-BLOCK-1／SM-LIP-1 PASS 附條件、SM-CARD-1 PASS 附註記、SM-SCENE-1 PASS 附 Warn、SM-H3-PI PASS 用途限定、SM-CAM-1 FAIL 處置如 (3)），開拍前置解除，EP-01 重製仍須過 Gate A3 與 QC-D；六支實耗 Flow 30 點＋1 支短片、Colab 約 4.95 CU（彙總見 `SMOKE_V3_REPORT.md`）；(8) **EP-01 處置**：v1 封存為學習件，第一集以 v3 重製兼試點、過 QC-D 後 v3 轉常規；劇本面 M1 四集（EP00–EP03）已於 2026-12-01 LOCKED，為重製內容來源；(9) **未變更**：雙幣原則與零支出原則、混合路由大架構、事實分層、ADR-002 節奏、Creator 硬閘四項、§2.3–§2.5 路由與 12-05 退役禁令；(10) **閘道工程教訓（冒煙實證）**：自建 profile 的 `custom_nodes` 必須宣告於 workflow 條目級（頂層不被 plan 收集）；動態必填欄位（如 BlockSparseAttention 的 `selection.tau`）不見於 object_info 基礎 spec，組裝 API 圖不得僅依 spec 過濾輸入；閘道 job 層會吞 ComfyUI 驗證錯誤，真因以 gate.db `jobs.error_message` 為準；runner 輪詢以 gate DB job 狀態或 `comfy_prompt_id` 為準。
+> **v1.5 修訂總綱（2026-12-01，工作流 v3 定版＋六支冒煙結案定稿；本節十項已於 2026-12-01 織入正文各節，本節保留為修訂索引，分鏡層細節以 `STORYBOARD-SPEC-V3.md` v3.2 為準）**：(1) **工作流升 v3**：核心增補＝場面級連貫層（資產前置、3D 場景資產、關鍵幀先行、QC-S），幀級不變量閘門沿用；(2) **資產銀行增層**：場景資產改 3D 母檔制（blockout `scene.json` 為母資產，環境表／站位圖／構圖幀為渲染衍生物）；角色資產增「全角色卡令」（含客串）與四步鎖卡（根肖像→獨立視角表→場景測試鏡→獨立盲測，身分錨以根肖像實圖落點為準）及根圖不疊傳規則；(3) **引擎路由修訂**：對白特寫 H3 Ref2VA 改「關鍵幀先行」、廢止參考圖直驅；**嘴型主線定案 Wan S2V**（聲音先行：TTS 定版→音訊驅動；閘道 profile `wan-s2v` 禁 `--highvram`；吞吐約每成品秒 7 分鐘、對白鏡夜間批次），**LTX Dub-It 不採用**（不吃外部 TTS 音檔、會重配聲線），H3 原生對白降短句備援；**草稿層 pi-H3 FL2VA 轉正**（草稿挑片與首尾幀銜接，預設 4-step，實測約 3.6–3.7 倍加速；不進對白線；草稿漸亮漂移、光線判讀以全步數版為準）；previs 工具化為 blockout（CLI 驅動、`scene.json` 版控）；**運鏡深度控制鏈（預演→深度→Wan Fun Control）經 SM-CAM-1 判定 FAIL 不轉正**，正片運鏡基線＝固定機位＋首尾幀端點鎖定＋剪輯節奏，重試須 Creator 裁示、一次一變因；(4) **聲音設計修訂**：配樂改整集連續底樂制（單一調性家族、交叉淡化、禁逐段換曲），Lyria 產歌改「整集底樂＋主題碎片」；(5) **證據層修訂**：事實呈現改劇情內螢幕＋真實新聞畫面（來源逐條登記、守短摘界線）；(6) **QC 體系修訂**：新增 **QC-S（場面連貫）** 於 QC-1 與 QC-D 之間（光源連續、地理／站位、全角色身分一致、道具計數與來歷、視線軸線、相鄰鏡因果），QC-S FAIL 必修；AI Studio 預審升級為含電影語法檢查；(7) **開拍前置已結案**：六支冒煙全數結案（SM-BLOCK-1／SM-LIP-1 PASS 附條件、SM-CARD-1 PASS 附註記、SM-SCENE-1 PASS 附 Warn、SM-H3-PI PASS 用途限定、SM-CAM-1 FAIL 處置如 (3)），開拍前置解除，EP-01 重製仍須過 Gate A3 與 QC-D；六支實耗 Flow 30 點＋1 支短片、Colab 約 4.95 CU（彙總見 `SMOKE_V3_REPORT.md`）；(8) **EP-01 處置**：v1 封存為學習件，第一集以 v3 重製兼試點、過 QC-D 後 v3 轉常規；劇本面 M1 四集（EP00–EP03）已於 2026-12-01 LOCKED，為重製內容來源；(9) **未變更**：雙幣原則與零支出原則、混合路由大架構、事實分層、ADR-002 節奏、Creator 硬閘四項、§2.3–§2.5 路由與 12-05 退役禁令；(10) **閘道工程教訓（冒煙實證）**：自建 profile 的 `custom_nodes` 必須宣告於 workflow 條目級（頂層不被 plan 收集）；動態必填欄位（如 BlockSparseAttention 的 `selection.tau`）不見於 object_info 基礎 spec，組裝 API 圖不得僅依 spec 過濾輸入；閘道 job 層會吞 ComfyUI 驗證錯誤，真因以 gate.db `jobs.error_message` 為準；runner 輪詢以 gate DB job 狀態或 `comfy_prompt_id` 為準。
 
 ---
 
@@ -21,6 +21,7 @@
 3. **有效成片率預設 20–40%**：把「批量抽卡＋半自動預篩＋集中挑片」做成一級公民，而非事後補救。
 4. **頭尾各剪 0.5 秒**：所有 AI 生成影片於生成時預留頭尾緩衝，剪輯組裝階段強制頭尾各裁切 0.5 秒（消除 AI 首幀凍結與尾幀形變），成片輸出亦保持乾淨起迄幀。
 5. **人工核准發布鐵律**：任何腳本或自動化流程**嚴禁**執行自動發布（Auto-Publish）；發布前一律須創作者人工審片簽核。
+6. **場面級連貫層（v3 新增，v1.5 織入）**：幀級不變量閘門（定妝鎖定、專屬首幀、頭尾裁切）沿用之外，工作流 v3 新增場面級連貫要求——資產前置（角色卡與場景包先行鎖定才准開拍）、場景採 3D 母檔制、對白鏡關鍵幀先行，並於挑片後、成片終審前過場面連貫門 QC-S（見 §7.1）。
 
 ### 0.2 上游輸入契約（`script_pack` 規範）
 上游 `second-civilization` 經人工核准後，須以單一目錄交付 `script_pack`（建議同步至 Git 專案 `episodes/EP{NNN}/input/`）：
@@ -111,6 +112,8 @@ EP001/input/
 
 > **v1.3 聲音先行欄位說明（銜接並升格 v1.2 規格，向後相容）**：自 v1.3 起，所有含對白鏡頭預設採**「TTS 聲音先行」**主流程（見第 4.1、4.4 節）。`tts_batch_runner.py` 依 `dialogue`、`speaker` 與可選 `tts_emotion_tags` 呼叫 ElevenLabs API 逐句生成正式對白音檔後，自動量測秒數並回寫 `audio_ref`（例：`audio_tts/EP001_REG_S01_tts_v1.wav`）與 `duration_from_audio: true`；`shot_router.py` 與 `drama_assembler.py` 據此以實測對白秒數（加呼吸緩衝）覆寫 `target_net_sec` 並鎖定字幕時間軸。無對白純畫面／B-roll 鏡則維持 `audio_ref: null`、`duration_from_audio: false`、`audio_hint: "native_ambience_only"`。
 
+> **v1.5 證據來源登記補充（織入）**：事實呈現改採劇情內螢幕＋真實新聞畫面（見 §7.2），`event_anchor.sources` 須逐條登記每段引用畫面／截圖之來源、出處連結、存取時間戳與短摘範圍（僅摘必要片段、守短摘界線），未登記者不得入片。
+
 ### 0.3 通路接入架構（已定案：獨立新帳號）
 創作者已正式拍板：**`@chao.and.nao` 帳號定調擱置，本劇採「完全獨立新帳號」運作，不做 IG Collab 聯名借流量**（所有首發聯名、跨帳協作授權接受等步驟全數移除）。本劇定位為**台灣繁體中文受眾**，優先平台為 **IG Reels / Threads / YouTube Shorts**，並以 **Threads 快線爆點** 與 **Personal Lab 證據頁** 雙向互導作為獨立新帳號冷啟動期之主要起量手段，同時保留未來轉製其他語系或平台（含中國平台備案制）的擴充性：
 
@@ -127,7 +130,7 @@ EP001/input/
 
 ## 1. 產線總覽（8 階段流水線＋TTS 聲音先行與階段 3.5 預演）
 
-本產線完整保留 v1.2 的 8 段影像流水線、**`gflow-cli` 自動化批次佇列**與**階段 3.5 低成本動態預演（Animatic）**，並於 v1.3 將**「TTS 逐句生成（聲音先行）」**升格為對白鏡標準前置流程（原可選前置轉正，全面取代原生人聲對白與真人補錄）。角色分工如下：
+本產線完整保留 v1.2 的 8 段影像流水線、**`gflow-cli` 自動化批次佇列**與**階段 3.5 低成本動態預演（Animatic）**，並於 v1.3 將**「TTS 逐句生成（聲音先行）」**升格為對白鏡標準前置流程（原可選前置轉正，全面取代原生人聲對白與真人補錄）。**v1.5（工作流 v3）在此之上新增場面級連貫層**：資產前置（全角色卡與 3D 場景包先行鎖定）、對白鏡關鍵幀先行、嘴型主線改走 Wan S2V 音訊驅動（見 §2.3／§4.4），並於挑片與終審之間新增場面連貫門 QC-S（見 §7.1）；幀級不變量閘門沿用不變。角色分工如下：
 - **`agy`（自動執行）**：腳本與鎖定聲線驗證、**ElevenLabs API 逐句 TTS 生成與鏡長鎖定**（VM 直呼，不需 GPU）、啟動前成本護欄查詢、動態抽卡倍率路由、**雙引擎統一批次排程**（REST 呼叫 `comfy-colab-kit` ＋ `gflow-cli` 驅動 Google Flow）、四維首幀連戲自動比對、低成本動態預演片生成、技術預檢、挑片看板生成、`ffmpeg` 剪輯、TTS 對白對位＋原生環境聲混音與事實分層疊加、社群素材草稿與歸檔打包。
 - **`Muse`（派工與驗收）**：上下游銜接、QC-0 驗收、TTS 單句發音抽檢、QC-1 僅審被標記項、QC-2 挑片初篩、社群文案核對與進度追蹤。
 - **`創作者人工`（決策與紅線，免手動操作 Flow 瀏覽器、免真人錄音）**：EP001 前一次性角色定妝與**聲線定版驗收**、新造型核准、3 分鐘審動態預演節奏（QC-1.5，僅常線）、集中挑片拍板（QC-2）、成片終審簽核與手動發布（QC-3）。
@@ -179,7 +182,7 @@ EP001/input/
 ┌───────────────────────────┐  ┌─────────────────────────────┐
 │ 階段 4A：Colab 批量抽卡    │  │ 階段 4B：gflow 批次佇列      │
 │ 工具：comfy_batch_runner  │  │ 工具：flow_batch_runner     │
-│ (H3 / Wan 2.2 / LTX)      │  │ (gflow-cli → Veo 3.1)       │
+│ (H3／Wan S2V／Wan 2.2／LTX) │  │ (gflow-cli → Omni 1.2 Flash)│
 │ 影片可帶對白提示取口型節奏 │  │ 影片可帶對白提示取口型節奏   │
 │ 產出：clips_raw/*.mp4     │  │ 產出：clips_raw/*_veo_*.mp4 │
 └─────────────┬─────────────┘  │ （備援：人工瀏覽器操作）     │
@@ -219,14 +222,14 @@ EP001/input/
 
 | 階段 | 輸入 | 輸出 | 負責者 | 使用工具 |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. 入口驗證與定妝／聲線鎖定確認** | `script_pack.json`, `approval_upstream.json`, 角色庫與 `bible/voices/*.yaml` | `validated_pack.json`, 缺件清單, 鎖定定妝照與已定版 `voice_id` 檢核結果 | `agy` 自動查核；`Muse` 驗收；`創作者` 核准新角定妝與聲線定版 | `python3`（`pack_validator.py`）、`gflow run` 免費產圖或 `flux-klein` / `minimax-h3-image` |
+| **1. 入口驗證與定妝／聲線鎖定確認** | `script_pack.json`, `approval_upstream.json`, 角色庫與 `bible/voices/*.yaml` | `validated_pack.json`, 缺件清單, 鎖定定妝照與已定版 `voice_id` 檢核結果、**場景包 `scene.json`（3D 母檔）與全角色卡鎖定檢核（v3 資產前置）** | `agy` 自動查核；`Muse` 驗收；`創作者` 核准新角定妝與聲線定版 | `python3`（`pack_validator.py`）、`gflow run` 免費產圖或 `flux-klein` / `minimax-h3-image` |
 | **1.5 TTS 逐句對白生成與鏡長鎖定** | `validated_pack.json`, `bible/voices/*.yaml`（含發音修正表）, VM secrets API key | `audio_tts/*_tts_v{V}.wav`（對齊 `shot_id`）, 回寫 `audio_ref` 與 `duration_from_audio: true`, `tts_usage.jsonl` | `agy` 全自動呼叫 API 逐句生成；`Muse` 抽聽專有名詞發音（單句可重生） | `python3`（`tts_batch_runner.py`）、ElevenLabs v4 HTTPS API（0 GPU）、`ffprobe` |
 | **2. 分鏡企劃、成本護欄與動態路由** | `validated_pack.json`（含 TTS 實測秒數）, 資產索引, `yield_log.jsonl`, 即時餘額快照 | `shot_plan.json`, `comfy_jobs.json`, `gflow_batch.json`, `budget_snapshot.json`（備援 `flow_prompt_sheet.md`） | `agy` 自動查餘額、依 TTS 秒數定鏡長、算動態 $N$ 並路由；`Muse` 審閱派工 | `python3`（`budget_ledger.py`、`shot_router.py`）、`gflow credits` |
-| **3. 專屬首幀圖生成與自動連戲比對** | `shot_plan.json`, 角色定妝三視圖, 場景基準圖 | 候選首幀 → `visual_qc_report.json` → 核准 `frames_approved/S{NN}.png` | `agy` 雙引擎自動產圖＋四維自動比對；`Muse` 僅審被標記項（新造型交創作者） | `comfy-colab-kit`、`gflow run`（免費產圖）、`visual_qc_helper.py` |
+| **3. 專屬首幀圖生成與自動連戲比對（v3：關鍵幀先行）** | `shot_plan.json`, 角色定妝三視圖, 場景包衍生構圖幀 | 候選首幀 → `visual_qc_report.json` → 核准 `frames_approved/S{NN}.png`（對白鏡首幀即關鍵幀，後續由關鍵幀驅動生成，廢止參考圖直驅） | `agy` 雙引擎自動產圖＋四維自動比對；`Muse` 僅審被標記項（新造型交創作者） | `comfy-colab-kit`、`gflow run`（免費產圖）、`visual_qc_helper.py` |
 | **3.5 低成本動態分鏡預演（常線強制；快線跳過）** | `frames_approved/*.png`, `shot_plan.json`, `audio_tts/*.wav`（正式 TTS 對白） | `EP{NNN}_animatic.mp4`（含正式 TTS 對白之低解析預演片）與節奏通過簽核 | `agy` 自動跑 LTX 低解析（$N=1$）並拼接 TTS 對白；`創作者` 3 分鐘內審節奏與語速 | `comfy-colab-kit`（`wan-ltx-video` LTX）、`drama_assembler.py --mode animatic` |
-| **4. 雙引擎統一批量影片抽卡** | `frames_approved/*.png`, `comfy_jobs.json`, `gflow_batch.json`, 角色參考圖 | 每鏡依動態 $N$ 產出候選片（帶對白提示以取得口型與表演節奏），統一命名進 `clips_raw/`（多抽 1 秒供頭尾裁切） | `agy` 自動雙軌排程（`comfy_batch_runner` ∥ `flow_batch_runner`）；備援為人工瀏覽器操作 | `comfy-colab-kit`（H3 / Wan 2.2 / LTX）、`gflow-cli`（`gflow video i2v/r2v`） |
-| **5. 預篩與集中挑片** | 雙引擎全部候選影片、`audio_tts/*.wav`、逐鏡 QC 清單、`budget_snapshot.json` | `tech_qc.json`, `review.html`（頂部顯示餘額）, `selected_takes.json`, 回寫 `yield_log.jsonl` | `agy` 自動淘汰廢片並建看板；`Muse` 初篩；`創作者` 拍板英雄鏡與口型節奏 | `python3`、`ffmpeg`/`ffprobe`、本機 HTML 挑片頁 |
-| **6. 剪輯、TTS 對白對位、環境聲混音與事實疊加** | `selected_takes.json`, `audio_tts/*.wav`, BGM／音效庫, `beats` 事實分層資料 | `master_clean.mp4`, `master_9x16_rc{N}.mp4`, `subtitles.ass`, `edl.json` | `agy` 全自動執行（以 TTS 對白為準對位、原生音訊僅保留環境聲／音效層、捨棄原生人聲；字幕採 TTS 音訊時間軸） | `python3`、`ffmpeg`（頭尾各剪 0.5s、-14 LUFS、Ducking、字幕、角標、片尾卡） |
+| **4. 雙引擎統一批量影片抽卡** | `frames_approved/*.png`, `comfy_jobs.json`, `gflow_batch.json`, 角色參考圖, `audio_tts/*.wav` | 每鏡依動態 $N$ 產出候選片（對白鏡以 Wan S2V 音訊驅動取口型、餘鏡帶對白提示取得表演節奏），統一命名進 `clips_raw/`（多抽 1 秒供頭尾裁切） | `agy` 自動雙軌排程（`comfy_batch_runner` ∥ `flow_batch_runner`）；備援為人工瀏覽器操作 | `comfy-colab-kit`（H3 / Wan 2.2 / LTX）、`gflow-cli`（`gflow video i2v/r2v`） |
+| **5. 預篩與集中挑片（＋ QC-S 場面連貫檢核）** | 雙引擎全部候選影片、`audio_tts/*.wav`、逐鏡 QC 清單、`budget_snapshot.json` | `tech_qc.json`, `review.html`（頂部顯示餘額）, `selected_takes.json`, 回寫 `yield_log.jsonl`、**QC-S 場面連貫檢核結果（光源／站位／身分／道具／軸線／因果，FAIL 必修，見 §7.1）** | `agy` 自動淘汰廢片並建看板；`Muse` 初篩；`創作者` 拍板英雄鏡與口型節奏 | `python3`、`ffmpeg`/`ffprobe`、本機 HTML 挑片頁 |
+| **6. 剪輯、TTS 對白對位、環境聲混音與事實疊加** | `selected_takes.json`, `audio_tts/*.wav`, 整集連續底樂（Lyria 整集底樂＋主題碎片）／音效庫, `beats` 事實分層資料 | `master_clean.mp4`, `master_9x16_rc{N}.mp4`, `subtitles.ass`, `edl.json` | `agy` 全自動執行（以 TTS 對白為準對位、原生音訊僅保留環境聲／音效層、捨棄原生人聲；字幕採 TTS 音訊時間軸） | `python3`、`ffmpeg`（頭尾各剪 0.5s、-14 LUFS、Ducking、字幕、角標、片尾卡） |
 | **7. 社群素材轉製** | `master_9x16_rc{N}.mp4`, `script_pack.json`, 高分劇照 | 獨立帳號 IG 封面、Threads 15s Cutdown＋貼文串、YT Shorts 文案、Personal Lab `.md` 互導證據文草稿 | `agy` 自動生成；`Muse` 潤稿核對 | `python3`、`ffmpeg`、`Pillow` |
 | **8. 終審、成本回報、歸檔與發布交接** | RC 成片、社群包、`qc_report.json`、`budget_snapshot.json` | `approval_final.json`、`cost_report.md`（含 TTS 實耗）、Drive 歸檔＋SHA256 清單、待發布資料夾 | `創作者` 終審簽核並**手動發布**；`agy` 歸檔與清理廢片 | `git`、`python3`、Google Drive 同步工具 |
 
@@ -235,6 +238,8 @@ EP001/input/
 - **引擎與解析度設定**：預設全面採用 `wan-ltx-video`（**LTX**），解析度鎖定 **`384×672`（優先）或 `512×896`（9:16 對齊 32 倍數）**；僅極少數需確認大幅度物理位移之動作鏡可選用 Wan 2.2 降載檔（`480×832`）。2.5D 證據卡由 CPU 直接輸出草稿（0 GPU）。
 - **抽卡與拼接設定**：固定抽卡數 **$N = 1$**，每鏡依 TTS 實測秒數生成目標長度後，由 `drama_assembler.py --mode animatic`（Phase 3 半自動以單次 `ffmpeg` 命令執行）加上鏡號浮水印、**正式 TTS 對白音軌（`audio_tts/*.wav`）**與簡易字幕卡，串接為單一 `EP{NNN}_animatic.mp4`。
 - **明確邊界（v1.4 寫死，V1.4-03）**：**階段 3.5（LTX 預演）僅驗全集節奏、景別切換與正式 TTS 對白語速／發音，嚴禁當作口型驗收依據**。原因為 LTX 無原生對白且保臉低，且階段 4 正式抽卡將跨引擎切換至 Veo 3.1 或 MiniMax H3，換引擎重算後嘴部動作 100% 重置，並不存在「跨引擎低清驗口型再升清」之技術鏈路。
+- **場面預演工具化（v1.5 織入）：blockout**：場景包母檔 `scene.json` 以 blockout 工具（CLI 驅動、納入版控）產出灰盒預演幀，驗場面構圖、站位與物件守恆關係（場面級連貫預演），與本節 LTX 動態預演分工——blockout 驗場面結構、LTX 驗節奏與 TTS 語速；灰盒幀僅作守恆證據，不作質感標準。
+- **運鏡深度控制鏈結案（v1.5 織入）**：運鏡控制鏈（blockout 預演→深度序列→Wan Fun Control）經 SM-CAM-1 判定 **FAIL 不轉正**（運鏡軌跡軸過、保真軸敗），正片運鏡基線改為**固定機位＋首尾幀端點鎖定（關鍵幀 I2V）＋剪輯節奏**；重試須 Creator 裁示、一次只改一個變因。
 - **創作者審核規則（QC-1.5）與 `LIP_SENSITIVE` 標記**：創作者於 **3 分鐘內**一口氣看完預演片，僅確認五件事——① 前 3 秒 Hook 夠不夠抓人 ② 鏡頭景別切換有無跳軸或單調 ③ **正式 TTS 對白語氣／發音與畫面停留秒數是否合拍** ④ 需刪減或調換順序的鏡頭 ⑤ **同步標註所有正臉特寫開口鏡為 `LIP_SENSITIVE`**，凡單句過長者當場改拆為「開口 2 秒＋切合約／白板／反應鏡／證據卡＋回切收尾」，從剪輯結構根治口型風險。通過即簽核啟動正式抽卡；不通過則當場改分鏡、單句重抽 TTS 或調秒數，**零浪費正式抽卡預算**。
 - **單集成本估算**：常線 19 鏡 GPU 鏡頭以 LTX 低解析度 $N=1$ 估算約 `0.5 分鐘／鏡` ≈ **9.5 分鐘 L4 算力**（加冷啟動緩衝合計 ~15 分鐘 ≈ **0.43–0.6 CU／集**、**0 Flow 點**，已併入第 8 章總表）。
 - **快線取捨（明確寫死）**：**快線預設完全跳過階段 3.5 GPU 動態預演段**，改由 `drama_assembler.py --mode storyboard-still` 於 10 秒內將核准首幀＋字幕＋正式 TTS 對白合成「0 GPU 靜態動態板（Still Animatic）」供 1 分鐘快檢，確認無誤即直通正式抽卡。
@@ -260,9 +265,9 @@ EP001/input/
 ### 2.1 一致性技術棧與六層輕量資產銀行（v1.4 升級，V1.4-02／V1.4-04）
 所有鏡頭嚴格依序套用四層一致性防線，並以「**Git 規格層（<1MB YAML/Markdown）＋ 本地／Google Drive 媒體層**」構成之**六層輕量資產銀行**作為底座：
 1. **底座層（六層輕量資產銀行＋`@ASSET_ID` 顯式引用）**：
-   - **① 身分層（`bible/characters/`）**：對接 `MASTER_FACE_DECISION.md`，鎖定主角唯一基準臉（Creator 本人肖像原型 `fanli-master-B-userface.png`）、解剖方位防錯規則、現代三視圖（正／45°／背）與跨年齡型態；配角採輕量角色卡（正＋45° 兩視圖即可，不做到主角級全套）。
+   - **① 身分層（`bible/characters/`）**：對接 `MASTER_FACE_DECISION.md`，鎖定主角唯一基準臉（Creator 本人肖像原型 `fanli-master-B-userface.png`）、解剖方位防錯規則、現代三視圖（正／45°／背）與跨年齡型態。**v1.5 全角色卡令（織入）**：凡有台詞或有特寫之角色（含單集客串）一律先鎖角色卡才准開拍，不再有「配角輕量免鎖」待遇；鎖卡採**四步鎖卡**——① 根肖像 → ② 獨立視角表 → ③ 場景測試鏡 → ④ 獨立盲測，通過後始得入鏡。**身分錨以根肖像實圖落點為準**（痣、疤之左右側以實圖為準，提示詞從之），且**根圖不疊傳**（禁止以生成圖再作下一代參考圖層層轉傳，避免身分漂移）。
    - **② 服裝層（`bible/costumes/`）**：對接 `COSTUME_REGISTRY.md`，採「一卡一 ID」鎖定各套造型（如 `FANLI-OUTFIT-01` 現代丁案、`02` 春秋布衣、`03` 春秋上大夫朝服、`04` 陶朱公鉅賈佔位）。
-   - **③ 場景層（`bible/locations/`）**：定義光線色溫錨點、機位清單、禁則與基準多機位空鏡圖（`casting/locations/`），避免換鏡色溫／家具漂移。
+   - **③ 場景層（`bible/locations/`）**：**v1.5 改採 3D 場景資產母檔制（織入）**——以 blockout 產出之 `scene.json` 為場景母資產，環境表、站位圖與構圖幀皆為其渲染衍生物（不再各自獨立維護）；母檔內定義光線色溫錨點、機位清單、禁則與物件守恆關係，避免換鏡色溫／家具漂移，衍生物一律自母檔重渲。
    - **④ 英雄道具層（`bible/props/`）**：定義特寫道具尺寸、材質、無可讀字規範與特寫基準圖（避免特寫翻合約、捏方孔錢變形亂碼）。
    - **⑤ 聲音層（`bible/voices/`）**：`voice_id`、`model_id: eleven_v4`、生成參數、發音修正表與驗收 SHA256（詳見第 4.2 節）。
    - **⑥ 負參考與譜系層（`bible/negative_pack/` ＋ `bible/assets_manifest.yaml`）**：按時代（現代／春秋布衣／朝服）拆分 Negative Prompt 模板，並於本地 `casting/negative_examples/`（不進 Git）歸檔典型失敗反例圖（傷痕跑側、多指、漢式大袖）供 QC 視覺比對；所有核准資產統一登錄於 **`bible/assets_manifest.yaml`**（欄位：`asset_id`、`layer`、`parent_ref`、`engine/model`、`seed`、`prompt_hash`、`sha256`、`drive_path`、`status`）。*技術註記：seed 僅於「同模型版本＋同參考圖＋同提示詞」下具重現與局部微調可追溯性，無法跨引擎（Flow→H3→Wan）鎖臉。*
@@ -287,10 +292,13 @@ EP001/input/
 | 影片引擎 / Profile | 適用鏡頭類型 | 對白與音訊（v1.3 翻轉） | 動作強度 | 保臉等級 | 單鏡淨時長（生成時長） | 成本特性與抽卡數 $N$ |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Google Flow（`omni_1_2_flash` 單一型號，由 `gflow-cli` 驅動）** | ① `SYS-01` 原生體積光全息鏡（AMD-05 v3 ＋ v2.4.1）<br>② 主角露臉之多人／群眾中景與反打（`MS`/`2S`/`OTS`）<br>③ 主角露臉且帶動態環境／細微肢體表演的非口型中景 | **對白全由 TTS 配音**；原生音訊僅於 `voice_mode=none` 且驗淨時選配保留，對白鏡一律使用段級 `library_roomtone` | 中（多人互動、火光水霧、微動作自然） | **高**（`nano2` 0 點鎖首幀 `i2v_first`，或獨立 `r2v` `ref_cap=7`；兩者互斥） | `3–15s` 逐秒計費（V1 產線穩態上限生成 `7.5s`，頭尾各剪 0.5s） | 吃月配額 1,050 Flow 點（實測 **`3.0 點／生成秒`**）；**永久禁用 `omni_flash`/`veo_3_1_fast`/`veo_3_1_quality`（`veo_3_1_fast` 即刻停用）**；依 Creator Q3 **不測 `veo_3_1_lite`**；靠雙幣別重平衡控量（EP-01 僅 11 鏡、~272–294 點） |
-| **`minimax-h3-video`**（SM-7A 原生 4 槽 Ref2VA 主力 ＋ L3 白膜） | ① **全部 `lip_sensitive` 正臉對白特寫／近景**（SM-7A 4 槽 `max` `544×960` 防錯邊疤與口型節奏）<br>② 嚴格保臉閉唇反應 CU<br>③ 超 L1 複雜運鏡走位弧線（**L3 白膜 Ref2VA**，限 0–2 鏡／集，`≤5.0s`） | **對白全由 TTS 配音**；H3 提示詞須帶 `<d>[Chinese]…</d>` 取得自然口型節奏，**音景欄必採正面描述、嚴禁負面音頻詞**；組裝時捨棄原生人聲 | 中（常規對話肢體、L3 精準軌跡 `3–8%` 貼合） | **極高**（4 槽 Ref2VA `0/5` 錯邊疤實證） | 最短生成 **`≥4.0s (107f)`**、按 `5+17k` 網格實算（L4 4-ref 穩態 `≤5.8s/141f`，L3 硬鎖 `≤5.0s`） | 吃充裕 Colab L4（200 CU／月；4-ref 實測 `~0.16 CU/take`、`~4.5–5.5m`；L3 `~0.24 CU/take`）；不吃 Flow 點；地域授權灰區已登錄 §9.1，依 Creator 2026-11-27 裁示照原設計使用 |
+| **`minimax-h3-video`**（關鍵幀先行 ＋ L3 白膜；SM-7A 4 槽 Ref2VA 降備援） | ① **對白特寫備援與短句鏡**（v1.5：改**關鍵幀先行**——先鎖定核准關鍵幀再驅動生成，**廢止參考圖直驅**；嘴型主線已移交 Wan S2V，H3 原生對白僅留短句備援）<br>② 嚴格保臉閉唇反應 CU<br>③ 超 L1 複雜運鏡走位弧線（**L3 白膜 Ref2VA**，限 0–2 鏡／集，`≤5.0s`）<br>④ **草稿層 pi-H3 FL2VA（v1.5 轉正）**：草稿挑片與首尾幀銜接，預設 4-step，不進對白線 | **對白全由 TTS 配音**；H3 提示詞須帶 `<d>[Chinese]…</d>` 取得自然口型節奏，**音景欄必採正面描述、嚴禁負面音頻詞**；組裝時捨棄原生人聲 | 中（常規對話肢體、L3 精準軌跡 `3–8%` 貼合） | **極高**（4 槽 Ref2VA `0/5` 錯邊疤實證） | 最短生成 **`≥4.0s (107f)`**、按 `5+17k` 網格實算（L4 4-ref 穩態 `≤5.8s/141f`，L3 硬鎖 `≤5.0s`） | 吃充裕 Colab L4（200 CU／月；4-ref 實測 `~0.16 CU/take`、`~4.5–5.5m`；L3 `~0.24 CU/take`）；不吃 Flow 點；地域授權灰區已登錄 §9.1，依 Creator 2026-11-27 裁示照原設計使用 |
+| **`wan-s2v`（Wan 2.2 S2V，閘道 profile `wan-s2v`）** | ① **對白鏡嘴型主線（v1.5 定案）**：緊特寫／近景與半身對白鏡（聲音先行：以鎖定 TTS 音檔直接音訊驅動口型）<br>② 中景對白為高風險區，須逐句人工 QC | **對白全由 TTS 配音並直接驅動口型**（音訊驅動，非提示詞取節奏）；閘道 profile **禁用 `--highvram`**（雙模型常駐會 OOM）；套首幀安定協議（0.4s 墊音靜音、提示起勢、QC 抽幀） | 中（對白表演） | **高**（緊特寫＋短句為最佳條件） | 依 TTS 實測秒數 | 吃 Colab L4（吞吐約每成品秒 7 分鐘，**對白鏡夜間批次**）；不吃 Flow 點 |
 | **`wan-ltx-video`（Wan 2.2）** | ① **高動作 B-roll**（奔跑、車流、人群抗議、翻找文件、滑手機、物品互動）<br>② 無須正面對口型的過肩／背影／大遠景 | 無原生對白（搭 TTS 旁白／畫外音＋環境聲／BGM） | **最強**（物理慣性與複雜運鏡佳） | 低–中（避免正面特寫） | 淨 3–5 秒（生成 4–6 秒，頭尾各剪 0.5s） | 吃 Colab L4（~4 分鐘/次）；常線 3–5 鏡；EP001 基準 $N=2\text{–}3$（EP002 起動態調整） |
 | **`wan-ltx-video`（LTX）** | ① **階段 3.5 低成本動態預演（Animatic）主力**<br>② **快線急件過場**、1.5–2.5 秒快切蒙太奇<br>③ 抽象數據流／光影轉場 | 無原生對白（預演掛正式 TTS 對白，**不驗口型**；正片搭 TTS／BGM） | 中（時間拉長易漂移） | **低（禁用於主角正臉）** | 正式鏡 **嚴限淨 1.5–2.5 秒**（預演鏡依 TTS 鏡長跑低解析） | 極省算力（正式 ~1.5 分鐘/次、低解析預演 ~0.5 分鐘/次）；正式 $N=2$、預演固定 $N=1$ |
 | **`ffmpeg` 2.5D 動態圖卡（CPU）** | ① 財報／新聞截圖／時間軸證據展示<br>② 利益結構關係圖解說<br>③ 快線 FACT 段落畫面 | 搭 TTS 對白／旁白或現場音效 | 緩慢推拉縮放（Ken Burns） | 不適用（100% 資訊保真） | 淨 2–4 秒（或依對應 TTS 秒數鎖定） | **0 GPU、0 Flow 點**，100% 一次成片（固定 $N=1$ 不抽卡），文字絕不亂碼 |
+
+> **v1.5 對嘴路線定案補充（織入）**：**LTX Dub-It 不採用**——其實測不吃外部 TTS 音檔、會以自有聲線重配，牴觸「TTS 定版聲線唯一」原則，故對嘴主線定案 **Wan S2V 音訊驅動**（見上表 `wan-s2v` 列與 §4.4），H3 原生對白降為短句備援。草稿層 **pi-H3 FL2VA 轉正**（H3 低步數草稿，實測約 3.6–3.7 倍加速）：僅供草稿挑片與 FL2VA 首尾幀銜接，**不進對白線**；草稿有整體漸亮漂移，光線判讀以全步數版為準。
 
 > **Phase 5+ 影片引擎觀察名單：LTX-2.5（v1.4 增列，V1.4-04）**：Lightricks 發布之 22B 模型 **LTX-2.5** 支援原生同步音訊與多鏡頭生成，採 **LTX Community License（年營收 US$10M 以下免費商用）**。列入 **Phase 5 觀察名單**，不於 Phase 3–4 導入；日後評估須先實測兩項未查證門檻：① 現有 `comfy-colab-kit` 之 `wan-ltx-video` profile 內裝版本是否相容；② 22B 權重於 Colab L4（24GB VRAM）能否不 OOM 實跑且單鏡耗時達標。
 
@@ -305,12 +313,17 @@ budget = query_budget_guard()  # gflow credits user --json + gpu_usage.jsonl
 # 1) 階段 3.5 動態預演（僅常線）
 IF mode == "animatic":
     → 證據卡走 CPU 草稿；其餘鏡頭走 wan-ltx-video (LTX, 384x672/512x896, N=1)
+IF mode == "draft":
+    # v1.5 草稿層轉正：pi-H3 FL2VA（預設 4-step）供草稿挑片與首尾幀銜接，不進對白線
+    → Colab L4: minimax-h3-video pi-H3 FL2VA 草稿（光線判讀以全步數版為準）
 
 # 2) 正式抽卡引擎路由（對齊 Spec v2.4.2 硬鎖與雙幣別最大化）
 IF shot.type == "evidence_card" OR shot.requires_exact_chart:
     → CPU ffmpeg 2.5D 動態圖卡（0 點 / 0 CU，N=1）
-ELSE IF shot.lip_sensitive == True OR (shot.face_lock_level == "strict" AND shot.shot_size IN ["CU", "MCU"] AND NOT shot.sys01_solo):
-    → Colab L4: minimax-h3-video 原生 4 槽 Ref2VA（544x960 max，最小生成 4.0s/107f；花充裕 CU，Demo 不豁免）
+ELSE IF shot.has_dialogue == True:
+    # v1.5 嘴型主線定案：Wan S2V 音訊驅動（TTS 定版音檔直接驅動口型；profile wan-s2v 禁 --highvram；對白鏡夜間批次）
+    → Colab L4: wan-s2v（核准關鍵幀 1 張＋鎖定 TTS 音檔；緊特寫/半身優先，中景逐句人工 QC）
+    # 備援（短句鏡或 S2V 不可用時）：minimax-h3-video 關鍵幀先行（廢止參考圖直驅；4 槽 Ref2VA 544x960 max，最小生成 4.0s/107f；花充裕 CU）
 ELSE IF shot.control_method == "L3_clay_ref2v":
     → Colab L4: minimax-h3-video L3 白膜 Ref2VA（≤5.0s, match, ≤0.35MP；每集限 0–2 鏡；花充裕 CU）
 ELSE IF shot.face_visible == False AND NOT shot.sys01_in_frame:
@@ -326,6 +339,8 @@ ELSE IF budget.flow_allows(track, shot.priority):
 ELSE:
     # Flow 警戒降級補位（黃／橘／紅燈）
     → Colab L4: minimax-h3-video (Ref2VA) 或 wan-ltx-video (Wan 2.2)
+
+# 2.5) 正片運鏡基線（v1.5）：固定機位＋首尾幀端點鎖定＋剪輯節奏；運鏡深度控制鏈（深度→Wan Fun Control）經 SM-CAM-1 FAIL 不轉正，重試須 Creator 裁示、一次一變因
 
 # 3) 動態抽卡倍率查表
 N = resolve_dynamic_n(episode_id, shot.shot_type, engine, track, yield_log)
@@ -352,6 +367,8 @@ N = resolve_dynamic_n(episode_id, shot.shot_type, engine, track, yield_log)
 | **正常過稿率（$25\% \le Y \le 60\%$）** | **維持**：$N = N_{\text{prev}}$ | 落在業界預期成片率區間，維持穩定 |
 | **低過稿率（$Y < 25\%$）** | **升檔**：$N = \min(N_{\max},\, N_{\text{prev}} + 1)$ | 上限：常線 $N_{\max}=4$、快線 $N_{\max}=3$；**同步於 `shot_plan.json` 發出 `SUGGEST_ENGINE_SWITCH` 建議（換引擎或強化首幀／調整解析度）**；若連續 2 集低於 25%，由 Muse 與創作者檢討修改 `routing_rules.yaml` |
 | **2.5D 證據圖卡／階段 3.5 預演** | 固定 $N = 1$ | 不受動態倍率表影響 |
+
+> **閘道工程教訓（v1.5 冒煙實證，織入）**：① 自建 profile 的 `custom_nodes` 必須宣告於 **workflow 條目級**，頂層宣告不被 plan 收集（未宣告即不納入安裝）；② **動態必填欄位**（如 BlockSparseAttention 的 `selection.tau`）不見於 object_info 基礎 spec，組裝 API 圖不得僅依 spec 過濾輸入，必填欄位須明文補入；③ 閘道 job 層會吞 ComfyUI 驗證錯誤，**真因以 gate.db `jobs.error_message` 為準**，不以 API 回應表面訊息判讀；④ runner 輪詢以 **gate DB job 狀態或 `comfy_prompt_id`** 為準，不以 HTTP 回應推測完成。
 
 ### 2.5 Flow 模型退役後常態架構（2026-12-05 起：`Omni 1.2 Flash` 單一型號主力｜三款退役模型永久封殺）
 
@@ -457,6 +474,8 @@ N = resolve_dynamic_n(episode_id, shot.shot_type, engine, track, yield_log)
         │    loudnorm=I=-16:TP=-1.5:LRA=11（配首尾 0.04–0.06s 淡入淡出）；
         │    TTS 靜音修剪＋固定 EQ，四軌混音母帶響度正規化至 -14 LUFS（True Peak -1.5 dBTP）；
         │    BGM 與環境聲／音效層透過 sidechaincompress 自動閃避（Ducking -12 dB）
+        │  • 配樂採**整集連續底樂制**（v1.5）：單一調性家族貫穿全集、段落間交叉淡化、
+        │    **禁止逐段換曲**；Lyria 產歌改「整集底樂＋主題碎片」雙件交付
         │  • 字幕（.ass）：直接以 TTS 音檔實測時間軸為基準生成
 ```
 
@@ -568,7 +587,7 @@ acceptance_record:
 > - **Edge-TTS**：非官方逆向管道、無商用授權且曾遭封鎖，**正式產線禁用**（由 Azure F0 免費層完全取代）。
 > - **OpenAI TTS**：無自訂固定聲線設計機制且 `tts-1` 系列預計 2027-01-06 停服，**淘汰**。
 > - **Google Gemini 3.8 Flash TTS**：台灣讀音有實測背書，但 voice replication 仍屬 Preview 且已公布 2027-01-01 價格翻倍，**列觀察名單、不列主力／備選**。
-> - **BGM 與音效庫（零版權風險）**：維持預建 4 類免版稅／CC0 情緒音庫於 Drive（`01_Suspense_Investigation`、`02_Data_Tension`、`03_Historical_Echo`、`04_FastTrack_Pulse`）＋場景環境底噪庫（Room Tone），快線直接指派標籤自動混音。
+> - **BGM 與音效庫（零版權風險）**：**v1.5 配樂改整集連續底樂制**——以 Lyria 生成之「整集底樂＋主題碎片」為主（單一調性家族、交叉淡化、禁逐段換曲）；預建 4 類免版稅／CC0 情緒音庫於 Drive（`01_Suspense_Investigation`、`02_Data_Tension`、`03_Historical_Echo`、`04_FastTrack_Pulse`）降為備援與補充素材，另加場景環境底噪庫（Room Tone），快線直接指派標籤自動混音。
 
 ---
 
@@ -577,6 +596,7 @@ acceptance_record:
 1. **逐句量測與鏡長計算**：`tts_batch_runner.py` 完成全集對白生成後，對每句正式音檔執行去頭尾過長靜音並以 `ffprobe` 精準量測實際秒數 $D_{\text{tts}, i}$，加上自然呼吸緩衝（預設 `+0.4s`，可於鏡設定 `0.3s–0.5s`）即得精準淨時長 $D_{\text{net}, i} = D_{\text{tts}, i} + 0.4\text{s}$，自動回寫 `validated_pack.json`（或 `shot_plan.json`）之 `audio_ref` 與 `duration_from_audio: true`。
 2. **與生成時長緩衝之銜接**：`shot_router.py` 依家規將影片生成目標時長設為 $D_{\text{net}, i} + 1.0\text{s}$（供階段 6 頭尾各裁切 0.5 秒），並對齊各引擎支援檔位（如 Veo 4/6/8s 向上取整），根除過去手估秒數造成句尾截斷或字幕超窗問題。
 3. **跨階段零重工複用**：階段 1.5 產出的 `audio_tts/*.wav` 同時直接掛載於**階段 3.5 動態預演（Animatic）**、**快線靜態動態板**與**階段 6 最終成片混音**，對白只需生成一次（單句不滿意可隨時單獨重抽覆寫版本號）。
+4. **嘴型主線銜接（v1.5 定案，織入）**：聲音先行產出之鎖定 TTS 音檔即為 **Wan S2V 音訊驅動**之輸入——對白鏡於階段 4 以該音檔直接驅動口型（閘道 profile `wan-s2v`，禁 `--highvram`，對白鏡夜間批次，吞吐約每成品秒 7 分鐘），鏡長即以本節淨時長為準。**LTX Dub-It 不採用**（不吃外部 TTS 音檔、會重配聲線，牴觸聲線唯一原則）；H3 原生對白僅留短句備援。
 
 ---
 
@@ -651,6 +671,7 @@ acceptance_record:
      - **重度超窗（$D_{\text{read}} > 1.15 \times D_{\text{net}, i}$ 且下一鏡有對白，或實測 TTS 音長已超過入選片裁切淨長）**：字幕仍鎖定於該鏡窗內不侵占他鏡，同時輸出 `ERROR_SUB_OVERFLOW` **阻斷標記定版（`FINAL`）**，強制於 QC-3 由創作者二選一處置：① 於設定寫入精簡字幕版（`subtitle_override`）或調整該句 TTS 語速重抽；② 退回階段 5 改選較長淨時長候選片或調整該鏡裁切。
 
 ### 5.2 第一個 MVP 切片定義（v1.4 拆分 Phase 3 半自動／Phase 5 自動化，V1.4-01）
+- **EP-01 處置（v1.5 定案，織入）**：EP-01 v1 成片（104.93 秒）經 Creator QC-D 判不合格，**封存為學習件**（五根因：場景只有一張圖、配角無身分資產、道具無計數來歷檢查、嘴型結構性錯誤、音樂逐段換曲——已全數轉化為 v3 場面級連貫層、QC-S 與連續底樂制之設計輸入）；第一集以**工作流 v3 重製兼試點**，過 QC-D 後 v3 轉常規。重製內容來源為 **M1 四集 LOCKED 劇本（EP00 序章／EP01／EP02／EP03，2026-12-01 鎖定）**，不任意修改；未審核之新集候選內容不得混入重製來源。
 - **開拍前置硬門檻（啟動 EP001 前必過）**：創作者須先完成 **ElevenLabs 帳號註冊與 API key 取得（存 VM `~/.secrets/`）**，並完成 **5.3 節前置作業「主角范蠡聲線定版驗收」**，將鎖定 `voice_id` 與驗收紀錄寫入 `bible/voices/FANLI.yaml`（`status: LOCKED`）；同時於 48 小時內補齊 EP001 最小資產集（`LOC-01` 新創辦公室基準圖、核心道具卡、阿呈／小夏兩視圖，採 Just-In-Time 原則，實際生成由資產輪執行）。**未定版不得開拍。**
 - **兩階段切片定義（對齊 ADR-002 與 Creator 2026-11-27 裁示）**：
   - **Phase 3（EP001 人工／半自動跑通，立即開拍）**：**不先開發 8 支系統化 P0 框架腳本**（省下 3–5 天前置開發工時），直接以既有單命令與極簡單檔腳本端到端跑通試播集 `EP001`（規模鎖定：60–75 秒、7–12 鏡、主角「范蠡」＋EP001 最小資產集＋1 則真實時事事件）。人工銜接預估使單集人工工時略增 30–60 分鐘，強制以 **§6.3 命名規則＋Muse 逐階段驗收表**控管檔名與缺件風險。
@@ -666,6 +687,19 @@ acceptance_record:
 - **Phase 3–4 刻意不做（鎖定減法紀律）**：8 支 P0 框架腳本與 P1 自動化套件（延至 Phase 5）、Toonflow／LocalMiniDrama 等重型工作台（不導入）、Kling 付費訂閱（不開通）、角色 LoRA（Phase 5+ 達門檻始評估）。
 
 ### 5.3 MVP 實測校準清單（含 EP001 開拍前硬門檻；銜接 EP002 動態倍率表）
+
+#### 開拍前置冒煙結案（v1.5，2026-12-01；六支全數結案）
+
+| 冒煙 | 結案判定 | 備註 |
+| :--- | :--- | :--- |
+| SM-BLOCK-1（blockout 場景包） | **PASS 附條件** | `scene.json` 為場景母資產；灰盒幀只作守恆證據 |
+| SM-LIP-1（Wan S2V 嘴型） | **PASS 附條件** | 嘴型主線定案；緊特寫＋短句最佳、逐句 1.0x 人工 QC、夜間批次 |
+| SM-CARD-1（阿嶼角色卡） | **PASS 附註記** | 身分錨以根圖實圖為準；痣側側面檔待補拍（未決） |
+| SM-SCENE-1（溇港場景包） | **PASS 附 Warn** | key-c 光向與晨光錨略有出入（未決） |
+| SM-H3-PI（pi-H3 草稿） | **PASS（用途限定）** | 草稿挑片＋首尾幀銜接，不進對白線 |
+| SM-CAM-1（運鏡深度控制鏈） | **FAIL（本輪組態）** | 不轉正；正片運鏡回固定機位＋關鍵幀 I2V＋剪輯基線 |
+
+六支實耗合計：**Flow 30 點＋1 支短片、Colab 約 4.95 CU**（彙總見 `SMOKE_V3_REPORT.md`）。**開拍前置解除**——惟 EP-01 重製仍須依序過真實分鏡包 Preflight（Coverage＋V3 兩組全過）與 **Gate A3**，經 Creator 確認啟動後才准生成正片；產線冒煙通過不等於開拍授權。EP-01 處置（v1 封存、v3 重製兼試點、M1 四集 LOCKED 為重製來源）見 §5.2。
 
 #### 前置硬門檻（EP001 啟動前必須完成，未定版不得開拍）
 
@@ -714,9 +748,9 @@ drama-line/
 │   └── env.example               # COMFY_URL、DRIVE_ROOT、FONT_PATH、ELEVENLABS_API_KEY_FILE=~/.secrets/elevenlabs.key（API key 存 VM secrets 絕不進 repo）
 ├── bible/                        # 六層輕量資產銀行規格層（純文字 YAML/MD，<1MB 進 Git，V1.4-02）
 │   ├── assets_manifest.yaml      # 資產譜系總表（asset_id, layer, parent_ref, engine/model, seed, prompt_hash, sha256, drive_path, status）
-│   ├── characters/               # ① 身分層（FANLI.yaml 對接 MASTER_FACE_DECISION.md；配角 ACHENG-01、XIA-01）
+│   ├── characters/               # ① 身分層（全角色卡令＋四步鎖卡；FANLI.yaml 對接 MASTER_FACE_DECISION.md；配角 ACHENG-01、XIA-01）
 │   ├── costumes/                 # ② 服裝層（一卡一 ID，對接 COSTUME_REGISTRY.md：FANLI-OUTFIT-01～04）
-│   ├── locations/                # ③ 場景層（LOC-01 新創辦公室、LOC-02 范蠡工作室 6 機位）
+│   ├── locations/                # ③ 場景層（場景包 scene.json 3D 母檔＋衍生環境表／站位圖／構圖幀；LOC-01 新創辦公室、LOC-02 范蠡工作室 6 機位）
 │   ├── props/                    # ④ 英雄道具層（PROP-01 方孔錢、PROP-02 舊銅腕錶、PROP-05 合約附件）
 │   ├── voices/                   # ⑤ 聲音層（FANLI.yaml：voice_id、model_id、參數、發音修正表、驗收紀錄）
 │   └── negative_pack/            # ⑥ 負參考層（按現代／春秋布衣／朝服拆分 Negative Prompt 模板）
@@ -792,7 +826,7 @@ SecondCivilization_Studio/
 
 ## 7. QC 門設計與「事實分層」成片落地
 
-### 7.1 QC 門規格表（含 QC-1 自動比對與 QC-1.5 預演門）
+### 7.1 QC 門規格表（含 QC-1 自動比對、QC-1.5 預演門與 QC-S 場面連貫門）
 
 | QC 門 | 時機 | 檢查項目 | 通過標準（Pass Criteria） | 執行與簽核 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -800,7 +834,8 @@ SecondCivilization_Studio/
 | **QC-1 首幀連戲門** | 階段 3 | **自動比對（Phase 5 `visual_qc_helper.py`；Phase 3 人工對照定妝與 `casting/negative_examples/` 反例圖）**：將新首幀與定稿定妝／首幀基準庫比對四維——① **臉部相似度** ② **髮型輪廓** ③ **服裝主色** ④ **場景光線色溫**，僅標記低於門檻項與新造型。<br>**人工聚焦複核**：只審被標記項（`FLAGGED`）＋新造型首次登場，並兼查 9:16 UI 安全區與中文字亂碼 | 100% 鏡頭各有 1 張核准專屬首幀圖；所有 `FLAGGED` 項皆完成人工覆核（重畫或確認誤報放行） | `visual_qc_helper`（Phase 5）自動標記 → **`Muse` 審標記項**（新角色／新造型須 **`創作者` 簽核**） |
 | **QC-1.5 動態預演門** | 階段 3.5（**常線強制；快線跳過**） | 創作者於 **3 分鐘內**檢視低成本動態預演片（`animatic.mp4`，已掛載正式 TTS 對白）：片頭 3 秒抓力、全集節奏與呼吸、鏡頭景別銜接無跳軸、**TTS 對白語氣／發音與畫面秒數合拍度**；**明文不驗口型**，並同步標註正臉特寫長句為 `LIP_SENSITIVE` 當場改拆切鏡結構 | 創作者簽核通過並完成 `LIP_SENSITIVE` 標記拆鏡，始得啟動階段 4 正式抽卡；快線依 1.3 節跳過此 GPU 門，僅做 1 分鐘 CPU 靜態首幀＋TTS 快檢 | `agy` 產片 → **`創作者` 3 分鐘拍板** |
 | **QC-2 抽卡挑片門** | 階段 5 | **第一段（自動技術初篩）**：無黑幀/凍結幀、淨時長達標（含頭尾各 0.5s 緩衝）。<br>**第二段（逐鏡連戲與口型節奏清單）**：臉部全程不崩、手指與道具不穿幫、服裝/背景不突變、**人物開口節奏與表情推進可貼合 TTS 對白（不因原生人聲讀音報廢好畫面）**（挑片頁頂部同步顯示餘額燈號） | 每鏡鎖定 1 支合格片段並自動回寫 `yield_log.jsonl`；若單鏡正面近景口型貼合不佳，改選他條、微調 `audio_offset_ms` 或以證據卡／B-roll 切鏡化解，**嚴禁退回原生人聲** | `agy` 自動預篩 → `Muse` 初篩 → **`創作者` 拍板英雄鏡** |
-| **QC-3 成片終審門（鐵律）** | 階段 8 | ① 全片流暢播放、頭尾各剪 0.5 秒無殘幀 ② 繁體中文字幕零錯字、台灣用語無陸詞穿幫 ③ **TTS 對白發音正確（含「范蠡」ㄌㄧˇ）、無原生人聲殘留重音、口型體感自然且音量平順** ④ **事實分層角標與片尾聲明卡 100% 與劇本包一致** ⑤ 無名譽誹謗或未揭露之虛構誤導 | 全部檢核項為 Pass，寫入含版本 SHA256 之 `approval_final.json` | **`創作者本人強制人工簽核`**（通過後方可手動發布） |
+| **QC-S 場面連貫門（v1.5 新增，位於 QC-1 與 QC-D 成片終審之間）** | 階段 5 挑片後、階段 6 組裝前（逐場面檢核） | **場面級連貫六項**：① 光源連續（同場面光向／色溫一致）② 地理／站位（場景包母檔守恆、人物站位不跳）③ 全角色身分一致（跨鏡同臉同裝，含客串）④ 道具計數與來歷（數量、持有人、去向可追）⑤ 視線軸線（對話軸線不跳軸）⑥ 相鄰鏡因果（動作與事件承接成立）。執行升級：**AI Studio 預審納入電影語法檢查**（景別覆蓋、鏡頭語言與節奏）後送人工複核 | 六項全過；**QC-S FAIL 必修**，修畢複驗通過始得進組裝與 QC-D 終審 | AI Studio 預審（含電影語法）→ `Muse` 複核 → 重大場面 `創作者` 抽核 |
+| **QC-3 成片終審門（鐵律，即 v3 工作流之 QC-D）** | 階段 8 | ① 全片流暢播放、頭尾各剪 0.5 秒無殘幀 ② 繁體中文字幕零錯字、台灣用語無陸詞穿幫 ③ **TTS 對白發音正確（含「范蠡」ㄌㄧˇ）、無原生人聲殘留重音、口型體感自然且音量平順** ④ **事實分層角標與片尾聲明卡 100% 與劇本包一致** ⑤ 無名譽誹謗或未揭露之虛構誤導 | 全部檢核項為 Pass，寫入含版本 SHA256 之 `approval_final.json` | **`創作者本人強制人工簽核`**（通過後方可手動發布） |
 
 #### QC-1 自動連戲比對維度與誤報處理原則（`visual_qc_helper.py`）
 1. **四維自動比對基準與門檻**：
@@ -816,19 +851,20 @@ SecondCivilization_Studio/
 ### 7.2 「事實分層在成片中的呈現」具體落地規範
 把《第二次文明》的 `FACT / INFERENCE / HYPOTHESIS / FICTION` 轉化為**高辨識度、不破壞戲劇沉浸感**的視覺系統（全程由 `drama_assembler.py` 讀取 `script_pack.json` 自動渲染，人工不需逐鏡手貼）：
 
-1. **片中動態角標（HUD Badge，固定於左上角安全區 `x=54, y=140`，避開 IG/Shorts 頂部與右側 UI）**：
+1. **證據呈現主形態（v1.5 修訂，織入）：劇情內螢幕＋真實新聞畫面**：事實證據優先以「劇中角色在螢幕上看到／調閱」之劇情內螢幕呈現，並直接引用**真實新聞畫面**入鏡（取代舊制以 2.5D 證據卡為主形態；證據卡降為輔助圖解）。每段引用畫面須於 `script_pack.json` 之 `event_anchor.sources` **逐條登記**來源、出處連結、存取時間戳與短摘範圍，並**守短摘界線**：僅摘呈現該事實所需之必要片段，不整段搬運、不改寫原畫面資訊。
+2. **片中動態角標（HUD Badge，固定於左上角安全區 `x=54, y=140`，避開 IG/Shorts 頂部與右側 UI）**：
    - 依每個 `beat` 的時間碼自動切換，採半透明深色毛玻璃底框（透明度 65%）＋色點識別：
      - **`FACT`**（青綠色 `#2DD4BF`）：`● 事實 | {hud_label}`（例如 `● 事實 | 2026.11 公開財報`）
      - **`INFERENCE`**（琥珀黃 `#FBBF24`）：`◐ 推論 | {hud_label}`（例如 `◐ 推論 | 成本結構分析`）
      - **`HYPOTHESIS`**（靛紫色 `#818CF8`）：`◎ 假說 | {hud_label}`（例如 `◎ 假說 | 博弈推演`）
      - **`FICTION`**（暖霧灰 `#94A3B8`）：`◇ 戲劇演繹`
    - 呈現節奏：層級切換時淡入顯示 **3 秒後自動降為極簡色點縮略標**（或由創作者拍板是否全段低調常駐），兼顧資訊透明與電影觀感。
-2. **片尾 3.5 秒「事實分層聲明卡（Truth Ledger Card）」**：
+3. **片尾 3.5 秒「事實分層聲明卡（Truth Ledger Card）」**：
    - 成片最後強制接 3.5 秒結構化資訊卡（可搭配片尾餘韻音樂），由程式自動從 `script_pack.json` 填入：
      - **【本集真實事件錨點】**：條列 1–2 筆核心 `FACT` 摘要與發生日期。
      - **【分層聲明】**：「本片角色『范蠡』與人物對話屬世界觀戲劇演繹（FICTION）；結構與利益分析屬推論／假說（INFERENCE / HYPOTHESIS），不構成投資或法律建議。」
      - **【查核來源】**：「完整來源連結與時間戳 → 見置頂留言／Personal Lab（附簡短網址）」。
-3. **通路證據閉環**：發布時同步於置頂留言貼上核心來源摘要，並連結至 Personal Lab 單集檔案頁，讓觀眾可追溯每一個 `FACT` 的原始出處。
+4. **通路證據閉環**：發布時同步於置頂留言貼上核心來源摘要，並連結至 Personal Lab 單集檔案頁，讓觀眾可追溯每一個 `FACT` 的原始出處。
 
 ---
 
@@ -954,6 +990,8 @@ SecondCivilization_Studio/
 ### 9.2 創作者決策清單與 MVP 啟動前必辦事項（2 題已定案，餘 5 題分級＋2 項前置必辦）
 
 7 道設計決策中，**決策 1（通路架構，v1.2）與決策 3（聲音總策略與 TTS 備援梯隊，v1.3）已正式拍板定案**；其餘 5 道未決項目分為**【A 組：MVP 啟動前必須拍板／辦理】**（含 2 道待拍板決策＋2 項 EP001 開拍前必辦作業）與**【B 組：可延後決定】**（皆提供暫行預設值，EP001 MVP 可先行啟動跑通）：
+
+> **v1.5 狀態更新（2026-12-01，織入）**：開拍前置六支冒煙已全數結案（判定與實耗見 §5.3），**開拍前置解除**；EP-01 v1 封存為學習件，第一集以 v3 重製兼試點，重製來源為 M1 四集 LOCKED 劇本（見 §5.2）。重製啟動仍屬 Creator 硬閘：須先過真實分鏡包 Preflight 與 **Gate A3** 並經 Creator 確認，冒煙通過不等於開拍授權。
 
 | 分級／狀態 | 編號與主題 | 結論／建議選項／辦理責任 | 暫行預設值／備註 |
 | :--- | :--- | :--- | :--- |
