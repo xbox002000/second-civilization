@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """
-preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0)
+preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.8
 Implements AMD-01/04/05 v3/06/07 + V2.3 increments + V2.4 increments:
   - V14 Coverage & Short-Video Pacing Rule Group (Appendix D: R1a/b/c, R2, R3, R4, R5a/b, R7, R8, R9, Dead-Air)
   - INSERT_ECU_DURATION Advisory (Creator direction 2026-11-28: INSERT/ECU net > 2.0s without justification -> WARN)
   - AMD-05 v3 SYS-01 Gates: SYS01_TEXT_PANEL_BAN + SYS01_PROJECTION_ANCHOR_REQ (retires legacy SYS01_BAN on v2.4+)
   - H3 Official Spec Reconcile: H3_MODE_EXCLUSION, H3_MIN_DURATION (>=4.0s pad rule), 17-frame grid (5+17k) real-length check
+  - Workflow v3 §9.3 additions (STORYBOARD-SPEC-V3 v3.2; schema >= 3.0 packs or --v3):
+    V3_DIALOGUE_DURATION (--durations), V3_SILENCE_MARKER, V3_PROP_FIELDS,
+    V3_SCENE_LIGHT_CONSISTENCY, V3_DIALOGUE_SHOT_TYPE (traceable director_waiver),
+    V3_VIDEO_REF_FPS (video refs locked to 24.0 fps on the 17k+5 frame grid)
 
 Usage:
-  python3 preflight_gate.py <script_pack.json> [--mode normal|demo] [--coverage-strict] [--json]
+  python3 preflight_gate.py <script_pack.json> [--mode normal|demo] [--coverage-strict] [--v3] [--durations durations.json] [--json]
   python3 preflight_gate.py --selftest
 """
 
@@ -24,6 +28,9 @@ import sys
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
+
+
+GATE_VERSION = "2.4.1+v3.9.8"
 
 
 # ---------------------------------------------------------------------------
@@ -390,7 +397,12 @@ def _parse_schema_version(pack: Dict[str, Any]) -> Tuple[int, int]:
 
 
 def _h3_grid_frames_sec(gen_sec: float) -> Tuple[int, float]:
-    """Compute actual H3 17-frame grid length (5 + 17k frames at 24 fps)."""
+    """Compute actual H3 17-frame grid length (5 + 17k frames at 24 fps).
+    Non-finite input degrades to the grid minimum: this helper must never
+    crash on a malformed pack — whether the declared seconds are valid is
+    judged by the validation rules (e.g. V3_DIALOGUE_DURATION), not here."""
+    if not math.isfinite(gen_sec):
+        gen_sec = 0.0
     raw_f = max(5, int(round(gen_sec * 24.0)))
     k = max(0, int(math.ceil((raw_f - 5) / 17.0)))
     grid_f = 5 + 17 * k
@@ -714,6 +726,8 @@ def validate_script_pack(
     pack: Dict[str, Any],
     mode_override: Optional[str] = None,
     coverage_strict: bool = False,
+    durations: Optional[Dict[str, float]] = None,
+    v3_mode: bool = False,
 ) -> Tuple[List[Finding], List[str]]:
     """
     Validate a Schema 2.0–2.4 script_pack dict against AMD-01/04/05 v3/06/07 + v2.3 + v2.4 rules.
@@ -1733,9 +1747,8 @@ def validate_script_pack(
         # 17-frame grid (5+17k) real-length check, and INSERT_ECU_DURATION Advisory
         # ------------------------------------------------------------------
         if not is_cpu_card and shot.get("target_net_sec") is not None:
-            try:
-                net_sec = float(shot["target_net_sec"])
-            except (TypeError, ValueError):
+            net_sec = _as_finite_float(shot["target_net_sec"])
+            if net_sec is None:
                 net_sec = 0.0
             trim_policy = _norm_str(shot.get("trim_policy") or "standard_0.5s").lower()
             trim_buf = 1.0 if trim_policy == "standard_0.5s" else (0.5 if trim_policy == "tail_only" else 0.0)
@@ -1945,6 +1958,13 @@ def validate_script_pack(
                 )
 
     # ------------------------------------------------------------------
+    # Workflow v3 (STORYBOARD-SPEC-V3 v3.2 §9.3): five preflight additions.
+    # Active when the pack declares schema_version >= 3.0 or v3_mode is set.
+    # ------------------------------------------------------------------
+    if v3_mode or schema_ver[0] >= 3:
+        _validate_v3_rules(pack, seg_map, shots, durations, findings)
+
+    # ------------------------------------------------------------------
     # v2.4 Appendix D: V14 Coverage & Short-Video Pacing Rule Group (12 rules)
     # ------------------------------------------------------------------
     if is_v24 or coverage_strict:
@@ -1957,6 +1977,313 @@ def validate_script_pack(
 
     return findings, stamps
 
+
+_V3_SILENCE_PHRASES = (
+    "閉口", "無對白", "无对白", "無旁白", "无旁白", "嘴唇緊閉", "嘴唇紧闭",
+    "嘴巴閉", "不開口", "不开口",
+    "lips remain closed", "lips closed", "mouth closed", "mouth remains closed",
+    "no dialogue", "no speech", "does not speak", "not speaking",
+)
+
+# Allows natural variants such as "his lips remain completely closed".
+_V3_SILENCE_RE = re.compile(r"(lips?|mouth)\b[^.!?\n]{0,40}?\bclosed\b")
+
+_V3_DIALOGUE_SHOT_TYPES = {"single", "ots", "group_frontal"}
+
+
+def _as_finite_float(value: Any) -> Optional[float]:
+    """Coerce a JSON-supplied numeric input to a finite float, else None.
+    Booleans are not numbers here; unconvertible values and OverflowError
+    (huge ints) also yield None. Callers decide whether None means FAIL
+    (gate inputs) or a safe degradation to 0 (derived seconds)."""
+    if isinstance(value, bool):
+        return None
+    try:
+        f = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return f if math.isfinite(f) else None
+
+
+def _normalize_durations(raw: Any) -> Dict[str, float]:
+    """Accept durations.json as a flat {line_id: seconds} map or a nested
+    {shot_id: {line_id: seconds}} map; return the flat map. Only finite,
+    strictly positive values count as measurements — 0, negatives, NaN and
+    infinities are dropped here (and rejected again at the gate), so an
+    invalid value can never masquerade as a measured duration."""
+    out: Dict[str, float] = {}
+    if not isinstance(raw, dict):
+        return out
+    for key, val in raw.items():
+        if isinstance(val, dict):
+            for lid, sec in val.items():
+                fsec = _as_finite_float(sec)
+                if fsec is not None and fsec > 0:
+                    out[_norm_str(lid)] = fsec
+        else:
+            fval = _as_finite_float(val)
+            if fval is not None and fval > 0:
+                out[_norm_str(key)] = fval
+    return out
+
+
+def _validate_v3_rules(
+    pack: Dict[str, Any],
+    seg_map: Dict[str, Dict[str, Any]],
+    shots: List[Any],
+    durations: Optional[Dict[str, float]],
+    findings: List[Finding],
+) -> None:
+    """Workflow v3 preflight additions (STORYBOARD-SPEC-V3 v3.2 §9.3).
+
+    1. V3_DIALOGUE_DURATION — measured TTS duration must fit the shot
+       (each line <= target_net_sec - 0.3; lines + pauses must also fit).
+       Measured durations are MANDATORY for v3 dialogue shots: the gate
+       FAILs when no durations are supplied at all (--durations omitted),
+       when a line has no measured duration, and when a shot declares
+       voice_mode 'tts' but carries no dialogue entries to measure.
+    2. V3_SILENCE_MARKER — non-dialogue shots must carry an explicit
+       silence marker (silence_marker field or a prompt phrase), §5.4.
+    3. V3_PROP_FIELDS — every shot declares props[]; each entry needs a
+       numeric count and a non-empty origin, §6.2.
+    4. V3_SCENE_LIGHT_CONSISTENCY — every shot resolves scene_id and
+       light_card_ref (shot field, else its segment's); one scene keeps
+       one light card across the episode, §2.4.
+    5. V3_DIALOGUE_SHOT_TYPE — dialogue shots declare dialogue_shot_type
+       in {single, ots, group_frontal}; group_frontal requires a
+       traceable director_waiver record {signed_by, date, staging_ref
+       or note} (a bare boolean is not a sign-off), §4.2.
+    6. V3_VIDEO_REF_FPS — video_refs entries {kind, fps, frames} must be
+       locked to 24.0 fps with frames on the 17k+5 grid (§9.3 addendum,
+       Creator-approved 2026-12-01; fps mismatch destroys native-audio
+       pitch, external bench data in the H3 watchlist §8).
+    """
+    scene_light: Dict[str, str] = {}
+    for shot in shots:
+        if not isinstance(shot, dict):
+            continue
+        sid = _norm_str(shot.get("shot_id")) or "?"
+        seg = seg_map.get(_norm_str(shot.get("segment_id")), {})
+        dialogue = shot.get("dialogue") if isinstance(shot.get("dialogue"), list) else []
+        voice_mode = _norm_str(shot.get("voice_mode")).lower()
+        has_dialogue = len(dialogue) > 0 or voice_mode == "tts"
+
+        # --- §9.3-3: props[] existence + count/origin (§6.2) ---
+        if "props" not in shot:
+            findings.append(Finding(
+                level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                message="v3 pack: shot must declare 'props' (may be an empty list); each entry needs count + origin (Spec v3.2 §6.2).",
+            ))
+        elif not isinstance(shot.get("props"), list):
+            findings.append(Finding(
+                level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                message="'props' must be a list of {prop_id, count, origin} objects.",
+            ))
+        else:
+            for prop in shot["props"]:
+                if not isinstance(prop, dict):
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                        message="props entry must be an object {prop_id, count, origin}.",
+                    ))
+                    continue
+                pid = _norm_str(prop.get("prop_id")) or "?"
+                cnt = prop.get("count")
+                if not isinstance(cnt, (int, float)) or isinstance(cnt, bool):
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                        message=f"prop {pid}: 'count' must be a number (pieces visible on screen).",
+                    ))
+                if not _norm_str(prop.get("origin")):
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                        message=f"prop {pid}: 'origin' is required (where the prop comes from / previous shot state).",
+                    ))
+
+        # --- §9.3-4: scene_id / light_card_ref consistency (§2.4) ---
+        scene_id = _norm_str(shot.get("scene_id")) or _norm_str(seg.get("scene_id"))
+        light_ref = _norm_str(shot.get("light_card_ref")) or _norm_str(seg.get("light_lock_id"))
+        if not scene_id:
+            findings.append(Finding(
+                level="FAIL", rule="V3_SCENE_LIGHT_CONSISTENCY", shot_id=sid,
+                message="shot resolves no scene_id (shot 'scene_id' or its segment's scene_id is required).",
+            ))
+        if not light_ref:
+            findings.append(Finding(
+                level="FAIL", rule="V3_SCENE_LIGHT_CONSISTENCY", shot_id=sid,
+                message="shot resolves no light_card_ref (shot 'light_card_ref' or its segment's light_lock_id is required).",
+            ))
+        shot_scene = _norm_str(shot.get("scene_id"))
+        seg_scene = _norm_str(seg.get("scene_id"))
+        if shot_scene and seg_scene and shot_scene != seg_scene:
+            findings.append(Finding(
+                level="FAIL", rule="V3_SCENE_LIGHT_CONSISTENCY", shot_id=sid,
+                message=f"shot scene_id '{shot_scene}' conflicts with segment scene_id '{seg_scene}'.",
+            ))
+        if scene_id and light_ref:
+            prev = scene_light.setdefault(scene_id, light_ref)
+            if prev != light_ref:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_SCENE_LIGHT_CONSISTENCY", shot_id=sid,
+                    message=f"scene '{scene_id}' light card changes across shots: '{prev}' vs '{light_ref}' here; one scene keeps one light card (Spec v3.2 §2.4).",
+                ))
+
+        # --- §9.3-2: silence marker on non-dialogue shots (§5.4) ---
+        if not has_dialogue:
+            prompt_text = " ".join(
+                _norm_str(shot.get(k)) for k in ("video_prompt", "image_prompt", "action")
+            ).lower()
+            has_phrase = any(p in prompt_text for p in _V3_SILENCE_PHRASES) or bool(
+                _V3_SILENCE_RE.search(prompt_text)
+            )
+            if not shot.get("silence_marker") and not has_phrase:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_SILENCE_MARKER", shot_id=sid,
+                    message="non-dialogue shot lacks a silence marker: set silence_marker=true or state closed lips / no dialogue in the prompt (Spec v3.2 §5.4).",
+                ))
+
+        # --- §9.3-5: dialogue shot type (§4.2) ---
+        if has_dialogue:
+            dst = _norm_str(shot.get("dialogue_shot_type")).lower()
+            if dst not in _V3_DIALOGUE_SHOT_TYPES:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_DIALOGUE_SHOT_TYPE", shot_id=sid,
+                    message="dialogue shot must declare dialogue_shot_type in {single, ots, group_frontal} (Spec v3.2 §4.2).",
+                ))
+            elif dst == "group_frontal":
+                waiver = shot.get("director_waiver")
+                problems = []
+                if not isinstance(waiver, dict):
+                    problems.append("must be a sign-off record {signed_by, date, staging_ref|note}, not a bare flag")
+                else:
+                    if not _norm_str(waiver.get("signed_by")):
+                        problems.append("missing signed_by")
+                    if not _norm_str(waiver.get("date")):
+                        problems.append("missing date")
+                    if not (_norm_str(waiver.get("staging_ref")) or _norm_str(waiver.get("note"))):
+                        problems.append("missing staging_ref or note (traceable basis)")
+                if problems:
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_DIALOGUE_SHOT_TYPE", shot_id=sid,
+                        message=f"group_frontal dialogue shot requires a traceable director_waiver: {'; '.join(problems)} (Spec v3.2 §4.2).",
+                    ))
+
+
+        # --- §9.3-1: dialogue duration gate (§5.3; measured durations mandatory) ---
+        if has_dialogue and not dialogue:
+            findings.append(Finding(
+                level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                message="shot declares voice_mode 'tts' (dialogue intent) but has no dialogue entries; there is nothing to measure, so the duration gate cannot pass (Spec v3.2 §5.3).",
+            ))
+        elif has_dialogue and durations is None:
+            findings.append(Finding(
+                level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                message="no measured TTS durations supplied (--durations omitted); v3 dialogue shots cannot pass the duration gate unmeasured (Spec v3.2 §5.3).",
+            ))
+        elif dialogue:
+            target = _as_finite_float(shot.get("target_net_sec"))
+            if target is None or target <= 0:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                    message=f"dialogue shot target_net_sec {shot.get('target_net_sec')!r} is not a valid shot length (must be finite and > 0); the duration gate cannot be verified.",
+                ))
+            else:
+                budget = target - 0.3
+                total = 0.0
+                line_overflow = False
+                for line in dialogue:
+                    if not isinstance(line, dict):
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"dialogue entry {line!r} is not an object {{line_id, ...}}; malformed entries fail explicitly, they are never skipped (Spec v3.2 §5.3).",
+                        ))
+                        continue
+                    lid = _norm_str(line.get("line_id")) or "?"
+                    if lid not in durations:
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"line {lid}: no measured TTS duration supplied; the duration gate cannot be verified (Spec v3.2 §5.3).",
+                        ))
+                        continue
+                    dur = _as_finite_float(durations[lid])
+                    if dur is None or dur <= 0:
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"line {lid}: measured duration {durations[lid]!r} is not a valid measurement (a finite number > 0 is required); the duration gate cannot be verified (Spec v3.2 §5.3).",
+                        ))
+                        continue
+                    if "pause_after_sec" not in line:
+                        pause = 0.0
+                    else:
+                        pause = _as_finite_float(line.get("pause_after_sec"))
+                        if pause is None:
+                            findings.append(Finding(
+                                level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                                message=f"line {lid}: pause_after_sec {line.get('pause_after_sec')!r} is not a valid pause (a finite number >= 0 is required; only a missing field defaults to 0, an explicit null does not); the duration gate cannot be verified (Spec v3.2 §5.3).",
+                            ))
+                            continue
+                        if pause < 0:
+                            findings.append(Finding(
+                                level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                                message=f"line {lid}: pause_after_sec {pause}s is not a valid pause (must be finite and >= 0); the duration gate cannot be verified (Spec v3.2 §5.3).",
+                            ))
+                            continue
+                    total += dur + pause
+                    if dur > budget:
+                        line_overflow = True
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"line {lid}: measured {dur:.2f}s exceeds shot budget {budget:.2f}s (target_net_sec {target:.2f}s - 0.3s); shorten the line or extend/split the shot (Spec v3.2 §5.3).",
+                        ))
+                if not line_overflow and total > budget:
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                        message=f"dialogue total {total:.2f}s (lines + pauses) exceeds shot budget {budget:.2f}s; split the shot or trim lines (Spec v3.2 §5.3).",
+                    ))
+
+
+    # --- Rule 6: video reference fps lock (§9.3 addendum, Creator-approved 2026-12-01) ---
+    # Any video fed into an engine (previs / control / mask / reference) must be
+    # locked to 24.0 fps with its frame count on the 17k+5 grid; an fps mismatch
+    # destroys H3 native-audio pitch (external bench data, watchlist §8).
+    for shot in shots:
+        if not isinstance(shot, dict):
+            continue
+        sid = _norm_str(shot.get("shot_id")) or "?"
+        for vref in shot.get("video_refs") or []:
+            if not isinstance(vref, dict):
+                findings.append(Finding(
+                    level="FAIL", rule="V3_VIDEO_REF_FPS", shot_id=sid,
+                    message="video_refs entries must be objects {kind, fps, frames} with measured fps/frames.",
+                ))
+                continue
+            kind = _norm_str(vref.get("kind")) or "video"
+            problems: List[str] = []
+            fps = vref.get("fps")
+            if fps is None:
+                problems.append("fps undeclared (measure with ffprobe and declare it)")
+            else:
+                ffps = _as_finite_float(fps)
+                if ffps is None:
+                    problems.append(f"fps {fps!r} is not a finite number")
+                elif abs(ffps - 24.0) > 0.01:
+                    problems.append(f"fps {fps} != 24.0 (fps mismatch destroys native-audio pitch)")
+            frames = vref.get("frames")
+            if frames is None:
+                problems.append("frames undeclared")
+            else:
+                fframes = _as_finite_float(frames)
+                if fframes is None or fframes != int(fframes):
+                    problems.append(f"frames {frames!r} is not an integer")
+                else:
+                    fi = int(fframes)
+                    if fi < 5 or (fi - 5) % 17 != 0:
+                        problems.append(f"frames {fi} is not on the 17k+5 grid")
+            if problems:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_VIDEO_REF_FPS", shot_id=sid,
+                    message=f"video_ref kind={kind}: {'; '.join(problems)} (Spec v3.2 §9.3 addendum).",
+                ))
 
 def _validate_coverage_rules(
     pack: Dict[str, Any],
@@ -1999,9 +2326,8 @@ def _validate_coverage_rules(
             nsz, fflags = _normalize_shot_size_v24(s)
             if nsz == "CARD":
                 continue
-            try:
-                dur = float(s.get("target_net_sec") or 0.0)
-            except (TypeError, ValueError):
+            dur = _as_finite_float(s.get("target_net_sec"))
+            if dur is None:
                 dur = 0.0
             non_cards.append((s, nsz, fflags, dur))
             if dur > 0:
@@ -2729,7 +3055,7 @@ def _build_compliant_pack() -> Dict[str, Any]:
 
 
 def run_selftest() -> int:
-    print("=== RUNNING preflight_gate.py v2.4.1 SELFTEST ===")
+    print(f"=== RUNNING preflight_gate.py {GATE_VERSION} SELFTEST ===")
     base = _build_compliant_pack()
     all_ok = True
 
@@ -3322,17 +3648,216 @@ def run_selftest() -> int:
         all_ok = False
     print(f"  [{'OK' if ok59 else 'ASSERT_FAIL'}] T59_sys01_eye_level_cut_in_clean_no_warn: warns={t59_warns}")
 
+    # T60-T68: Workflow v3 §9.3 preflight additions (STORYBOARD-SPEC-V3 v3.2)
+    def _v3_pack() -> Dict[str, Any]:
+        p = copy.deepcopy(base)
+        p["schema_version"] = "3.0"
+        for i, s in enumerate(p["shots"]):
+            s["scene_id"] = "LOC-ALLEY-NIGHT"
+            s["light_card_ref"] = "LK-ALLEY-NIGHT"
+            s["props"] = []
+            # shots[1] (S2) carries the silence phrase in its video_prompt
+            # ("lips remain completely closed"); other silent shots use the field.
+            if _norm_str(s.get("voice_mode")).lower() == "none" and i != 1:
+                s["silence_marker"] = True
+            if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+                s["dialogue_shot_type"] = "single"
+        p["shots"][0]["props"] = [
+            {"prop_id": "PROP-PHONE-01", "count": 1, "origin": "witness carries it from episode start"}
+        ]
+        return p
+
+    _UNSET = object()
+
+    def _v3_fail_rules(pack: Dict[str, Any], durations: Any = _UNSET) -> set:
+        if durations is _UNSET:
+            durations = {"L01": 2.0}
+        fs, _ = validate_script_pack(pack, durations=durations)
+        return {f.rule for f in fs if f.level == "FAIL" and f.rule.startswith("V3_")}
+
+    def assert_v3(name: str, pack: Dict[str, Any], expect_rules: set, durations: Any = _UNSET) -> None:
+        nonlocal all_ok
+        got = _v3_fail_rules(pack, durations=durations)
+        ok = got == set(expect_rules)
+        if not ok:
+            all_ok = False
+        print(f"  [{'OK' if ok else 'ASSERT_FAIL'}] {name}: v3_fails={sorted(got)} expected={sorted(expect_rules)}")
+
+    assert_v3("T60_v3_base_no_v3_fails", _v3_pack(), set(), durations={"L01": 2.0})
+
+    p61 = _v3_pack()
+    del p61["shots"][0]["silence_marker"]
+    assert_v3("T61_v3_silence_marker_missing", p61, {"V3_SILENCE_MARKER"})
+
+    p62 = _v3_pack()
+    del p62["shots"][0]["props"][0]["origin"]
+    assert_v3("T62_v3_prop_origin_missing", p62, {"V3_PROP_FIELDS"})
+
+    p62b = _v3_pack()
+    del p62b["shots"][1]["props"]
+    assert_v3("T62b_v3_props_field_missing", p62b, {"V3_PROP_FIELDS"})
+
+    p63 = _v3_pack()
+    p63["shots"][1]["light_card_ref"] = "LK-OTHER-SCENE"
+    assert_v3("T63_v3_light_card_inconsistent", p63, {"V3_SCENE_LIGHT_CONSISTENCY"})
+
+    p64 = _v3_pack()
+    for s in p64["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            del s["dialogue_shot_type"]
+    assert_v3("T64_v3_dialogue_shot_type_missing", p64, {"V3_DIALOGUE_SHOT_TYPE"})
+
+    p65 = _v3_pack()
+    for s in p65["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue_shot_type"] = "group_frontal"
+    assert_v3("T65_v3_group_frontal_no_waiver", p65, {"V3_DIALOGUE_SHOT_TYPE"})
+
+    p66 = _v3_pack()
+    for s in p66["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue_shot_type"] = "group_frontal"
+            s["director_waiver"] = True
+    assert_v3("T66_v3_group_frontal_bare_flag_rejected", p66, {"V3_DIALOGUE_SHOT_TYPE"})
+
+    p66b = _v3_pack()
+    for s in p66b["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue_shot_type"] = "group_frontal"
+            s["director_waiver"] = {
+                "signed_by": "Creator",
+                "date": "2026-12-01",
+                "staging_ref": "LOC-ALLEY-NIGHT staging map v1",
+            }
+    assert_v3("T66b_v3_group_frontal_traceable_waiver", p66b, set())
+
+    assert_v3("T67_v3_duration_overflow", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": 3.9})
+    assert_v3("T68_v3_duration_unmeasured", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={})
+
+    p69 = _v3_pack()
+    p69["shots"][0]["video_refs"] = [{"kind": "previs", "fps": 24.0, "frames": 124}]
+    assert_v3("T69_v3_video_ref_locked", p69, set())
+
+    p70 = _v3_pack()
+    p70["shots"][0]["video_refs"] = [{"kind": "control", "fps": 30.0, "frames": 124}]
+    assert_v3("T70_v3_video_ref_fps_mismatch", p70, {"V3_VIDEO_REF_FPS"})
+
+    p71 = _v3_pack()
+    p71["shots"][0]["video_refs"] = [{"kind": "mask", "fps": 24.0, "frames": 100}]
+    assert_v3("T71_v3_video_ref_frames_off_grid", p71, {"V3_VIDEO_REF_FPS"})
+
+    p72 = _v3_pack()
+    p72["shots"][0]["video_refs"] = [{"kind": "previs", "frames": 124}]
+    assert_v3("T72_v3_video_ref_fps_undeclared", p72, {"V3_VIDEO_REF_FPS"})
+
+    # T73-T74: duration gate bypass closure (governance review of PR #24,
+    # 2026-12-01): omitting --durations entirely, or declaring voice_mode
+    # 'tts' with no dialogue entries, must also FAIL V3_DIALOGUE_DURATION.
+    assert_v3("T73_v3_duration_no_durations_supplied", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations=None)
+
+    p74 = _v3_pack()
+    for s in p74["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue"] = []
+            s["voice_mode"] = "tts"
+    assert_v3("T74_v3_tts_voice_mode_no_dialogue_entries", p74, {"V3_DIALOGUE_DURATION"})
+
+    # T75-T80: invalid measured values must never pass (governance re-review
+    # of PR #24, 2026-12-01): a duration must be finite and > 0, a pause
+    # finite and >= 0 — 0 / negative / NaN / +-inf all FAIL.
+    assert_v3("T75_v3_duration_zero", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": 0})
+    assert_v3("T76_v3_duration_negative", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": -1.0})
+    assert_v3("T77_v3_duration_nan", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": float("nan")})
+    assert_v3("T78_v3_duration_pos_inf", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": float("inf")})
+    assert_v3("T79_v3_duration_neg_inf", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": float("-inf")})
+
+    p80 = _v3_pack()
+    for s in p80["shots"]:
+        if isinstance(s.get("dialogue"), list):
+            for ln in s["dialogue"]:
+                if isinstance(ln, dict):
+                    ln["pause_after_sec"] = -1.0
+    assert_v3("T80_v3_pause_negative", p80, {"V3_DIALOGUE_DURATION"})
+
+    # T81-T88: remaining numeric input paths (governance review round 3 of
+    # PR #24, 2026-12-01): target_net_sec must be finite and > 0; duration
+    # values passed directly as a dict must FAIL, never crash; a present but
+    # non-numeric pause_after_sec must FAIL, never silently default to 0.
+    def _pack_with_target(value: Any) -> Dict[str, Any]:
+        p = _v3_pack()
+        for s in p["shots"]:
+            if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+                s["target_net_sec"] = value
+        return p
+
+    assert_v3("T81_v3_target_nan", _pack_with_target(float("nan")), {"V3_DIALOGUE_DURATION"})
+    assert_v3("T82_v3_target_pos_inf", _pack_with_target(float("inf")), {"V3_DIALOGUE_DURATION"})
+    assert_v3("T83_v3_target_neg_inf", _pack_with_target(float("-inf")), {"V3_DIALOGUE_DURATION"})
+    assert_v3("T84_v3_target_zero", _pack_with_target(0), {"V3_DIALOGUE_DURATION"})
+    assert_v3("T85_v3_target_negative", _pack_with_target(-5), {"V3_DIALOGUE_DURATION"})
+    assert_v3("T86_v3_duration_unconvertible_str", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": "abc"})
+    assert_v3("T87_v3_duration_none_value", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": None})
+
+    p88 = _v3_pack()
+    for s in p88["shots"]:
+        if isinstance(s.get("dialogue"), list):
+            for ln in s["dialogue"]:
+                if isinstance(ln, dict):
+                    ln["pause_after_sec"] = "abc"
+    assert_v3("T88_v3_pause_unconvertible", p88, {"V3_DIALOGUE_DURATION"})
+
+    # T89-T96: type-level malformed inputs (governance review round 4 of
+    # PR #24, 2026-12-01): huge ints (OverflowError), booleans masquerading
+    # as numbers, explicit null pause, non-dict dialogue entries, NaN fps,
+    # and non-integer frames must all FAIL explicitly — never crash, never
+    # be defaulted, truncated, or silently skipped.
+    assert_v3("T89_v3_duration_overflow_int", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": 10 ** 400})
+    assert_v3("T90_v3_duration_bool", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": True})
+    assert_v3("T95_v3_target_bool", _pack_with_target(True), {"V3_DIALOGUE_DURATION"})
+
+    p91 = _v3_pack()
+    for s in p91["shots"]:
+        if isinstance(s.get("dialogue"), list):
+            for ln in s["dialogue"]:
+                if isinstance(ln, dict):
+                    ln["pause_after_sec"] = None
+    assert_v3("T91_v3_pause_explicit_null", p91, {"V3_DIALOGUE_DURATION"})
+
+    p92 = _v3_pack()
+    for s in p92["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue"] = ["orphan-line-not-an-object"]
+    assert_v3("T92_v3_dialogue_entry_not_object", p92, {"V3_DIALOGUE_DURATION"})
+
+    p93 = _v3_pack()
+    p93["shots"][0]["video_refs"] = [{"kind": "previs", "fps": float("nan"), "frames": 124}]
+    assert_v3("T93_v3_video_ref_fps_nan", p93, {"V3_VIDEO_REF_FPS"})
+
+    p94 = _v3_pack()
+    p94["shots"][0]["video_refs"] = [{"kind": "previs", "fps": 24.0, "frames": 124.5}]
+    assert_v3("T94_v3_video_ref_frames_fractional", p94, {"V3_VIDEO_REF_FPS"})
+
+    p96 = _v3_pack()
+    for s in p96["shots"]:
+        if isinstance(s.get("dialogue"), list):
+            for ln in s["dialogue"]:
+                if isinstance(ln, dict):
+                    ln["pause_after_sec"] = True
+    assert_v3("T96_v3_pause_bool", p96, {"V3_DIALOGUE_DURATION"})
+
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Workflow V2.4.1 Preflight Validation Gate (QC-0)"
+        description=f"Preflight Validation Gate (QC-0) {GATE_VERSION}"
     )
     parser.add_argument("script_pack", nargs="?", help="Path to script_pack.json (schema 2.0–2.4)")
     parser.add_argument("--mode", choices=["normal", "demo"], default=None, help="Override production_mode")
     parser.add_argument("--coverage-strict", action="store_true", help="Enforce V14 coverage rules as FAIL even on schema < 2.4")
+    parser.add_argument("--v3", action="store_true", help="Enforce Workflow v3 §9.3 checks even when the pack does not declare schema_version >= 3.0")
+    parser.add_argument("--durations", default=None, help="Path to durations.json: measured TTS seconds per line_id (flat map or nested per-shot map)")
     parser.add_argument("--json", action="store_true", help="Emit JSON report")
     parser.add_argument("--selftest", action="store_true", help="Run built-in self-test suite")
     args = parser.parse_args()
@@ -3351,7 +3876,16 @@ def main() -> int:
     with path.open("r", encoding="utf-8") as fh:
         pack = json.load(fh)
 
-    findings, stamps = validate_script_pack(pack, mode_override=args.mode, coverage_strict=args.coverage_strict)
+    durations = None
+    if args.durations:
+        dpath = Path(args.durations)
+        if not dpath.is_file():
+            print(f"FAIL [IO_ERROR] durations file not found: {dpath}", file=sys.stderr)
+            return 2
+        with dpath.open("r", encoding="utf-8") as fh:
+            durations = _normalize_durations(json.load(fh))
+
+    findings, stamps = validate_script_pack(pack, mode_override=args.mode, coverage_strict=args.coverage_strict, durations=durations, v3_mode=args.v3)
     if args.json:
         fails = [f for f in findings if f.level == "FAIL"]
         payload = {
