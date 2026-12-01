@@ -87,7 +87,9 @@
 | 范蠡人格 | `docs/FAN_LI_PERSONA.md` |
 | AI／SYS-01 | `docs/AI_SYSTEM_DESIGN.md` |
 | 第一季故事提案 | `docs/SEASON_1_STORY_ENGINE.md` |
-| 劇本公式（草案） | `docs/production/SCRIPT_FORMULA_V1.md` |
+| 智識爽點／能力邊界與校正鉤基礎契約 | `docs/production/SCRIPT_FORMULA_V1.md` |
+| 混合短視頻節拍公式（ACCEPTED） | `docs/production/HYBRID_FORMULA_V1.md` |
+| 第一季劇情框架（ACCEPTED，不等於 Canon） | `docs/production/STORY_FRAMEWORK_V1.md` |
 | 製作工作流 | `docs/production/WORKFLOW_V3.md` |
 | 冒煙測試 | `docs/production/SMOKE_RUNBOOK_V3.md` |
 
