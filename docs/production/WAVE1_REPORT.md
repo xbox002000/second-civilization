@@ -33,9 +33,10 @@
 
 ### 1.3 自測增減與實跑結果
 - **既有自測**：103 例（`compliant_pack_v23`–`T96`）**103/103 PASS，零修改**。
-- **新增自測（T97–T114，共 18 例正反測試）**：
+- **新增自測（T97–T122，共 26 例正反測試）**：
   - Wan S2V 路由與對白（9 例）：`T97`（ZH 平靜起勢＋單關鍵幀＋墊音檔 PASS）、`T98`（`wan`+`s2v_audio`＋EN 起勢語＋dialogue 級音檔 PASS）、`T99`（缺關鍵幀 FAIL `ROUTING_LOCK`）、`T100`（疊傳角色圖 FAIL `ROUTING_LOCK`）、`T101`（雙關鍵幀 FAIL `ROUTING_LOCK`）、`T102`（缺綁定音檔 FAIL `ROUTING_LOCK`）、`T103`（缺平靜起勢語 FAIL `LIP_SENSITIVE_DIALOGUE`）、`T104`（起勢語僅在 `避免：` 子句 FAIL `LIP_SENSITIVE_DIALOGUE`）、`T105`（H3 Ref2VA 備援漏內嵌台詞仍 FAIL `LIP_SENSITIVE_DIALOGUE`）。
   - 固定機位方案 A（9 例）：`T106`（全固定機位 `fixed_staging`＋`internal_event_sec[]` PASS）、`T107`（顯式 `post_camera_motion` 滿足 motivation＋kinetic＋dead_air PASS）、`T108`（無效 `post_camera_motion: {"type":"none"}` 仍 FAIL）、`T109`（`fixed_staging`＋`handheld_anxiety` 觸發 WARN）、`T110`（數值 `internal_event_sec` 正面滿足 Dead-Air PASS）、`T111`（結構化表演節點 `internal_event_sec` PASS）、`T112`（`fixed_staging` 漏填 `internal_event_sec` 仍 FAIL `COVERAGE_DEAD_AIR`）、`T113`（布林值 `[True]` 冒充節點拒收 FAIL `COVERAGE_DEAD_AIR`）、`T114`（`h3` 混用 `s2v_audio` FAIL `ROUTING_LOCK`）。
+  - 治理退修補強（8 例，T115–T122）：`T115`（S2V 缺 `engine_route` FAIL `ROUTING_LOCK`）、`T116`（`wan_s2v`＋`gen_mode=ref2v` 錯誤組合 FAIL `ROUTING_LOCK`）、`T117`（首幀無核准證據 FAIL `ROUTING_LOCK`）、`T118`（首幀 `approved=true` PASS）、`T119`（未知運鏡類型 `spin_360` FAIL `COVERAGE_SEGMENT_KINETIC`）、`T120`（字串型非 scale 運鏡 `digital_tracking` PASS）、`T121`（布林值 `post_camera_motion=true` 不算運鏡 FAIL `COVERAGE_SEGMENT_KINETIC`）、`T122`（字串型 scale 運鏡 `digital_push_in` 缺 `scale_end` FAIL `COVERAGE_SEGMENT_KINETIC`）。
 - **實跑總數**：**129/129 PASS**（exit `0`）。
 
 ```text
@@ -59,6 +60,14 @@
   [OK] T112_opt01_dead_air_fixed_staging_no_events_fail: fails=['COVERAGE_DEAD_AIR'] warns=[] stamps=[]
   [OK] T113_opt01_dead_air_bool_event_rejected_fail: fails=['COVERAGE_DEAD_AIR'] warns=[] stamps=[]
   [OK] T114_opt01_h3_s2v_mismatch_fail: fails=['PROMPT_HYGIENE_DIALECT', 'ROUTING_LOCK'] warns=[] stamps=[]
+  [OK] T115_opt01_s2v_missing_engine_fail: fails=['ROUTING_LOCK'] warns=[] stamps=[]
+  [OK] T116_opt01_s2v_wrong_gen_mode_fail: fails=['ROUTING_LOCK'] warns=[] stamps=[]
+  [OK] T117_opt01_s2v_unapproved_keyframe_fail: fails=['ROUTING_LOCK'] warns=[] stamps=[]
+  [OK] T118_opt01_s2v_approved_keyframe_pass: fails=[] warns=[] stamps=[]
+  [OK] T119_opt01_unknown_post_camera_motion_fail: fails=['COVERAGE_MOVE_MOTIVATION', 'COVERAGE_SEGMENT_KINETIC'] warns=[] stamps=[]
+  [OK] T120_opt01_string_post_camera_motion_pass: fails=[] warns=[] stamps=[]
+  [OK] T121_opt01_bool_post_camera_motion_fail: fails=['COVERAGE_MOVE_MOTIVATION', 'COVERAGE_SEGMENT_KINETIC'] warns=[] stamps=[]
+  [OK] T122_opt01_string_scale_motion_fail: fails=['COVERAGE_MOVE_MOTIVATION', 'COVERAGE_SEGMENT_KINETIC'] warns=[] stamps=[]
 === SELFTEST PASSED ===
 ```
 
