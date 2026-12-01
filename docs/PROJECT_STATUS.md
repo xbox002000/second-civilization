@@ -4,7 +4,7 @@
 
 ## 一句話現況
 
-DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**v3.1 工作流已更新；六項冒煙測試中，SM-LIP-1 與 SM-BLOCK-1 為 PASS 附條件（報告已入 repo），其餘四項未完成或待放行；M1 四集劇本已入庫但仍待 Creator 鎖稿，其中 EP01 修正版尚待獨立盲讀複核；未發布任何內容**。不得把 v2 demo 的通過視為 v3 全鏈已驗證。
+DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**v3.1 工作流已更新；六項冒煙測試中，SM-LIP-1 與 SM-BLOCK-1 為 PASS 附條件（報告已入 repo）；M1 四集劇本已於 2026-12-01 全數 LOCKED，EP01 修正版獨立盲讀複核 PASS（Warn ×2）；SM-CARD-1 與 SM-SCENE-1 已放行、待執行；未發布任何內容**。不得把個別冒煙通過視為 v3 全鏈已驗證，也不得把劇本鎖稿視為全線開拍許可。
 
 ## 已鎖定（不再重議）
 
@@ -28,12 +28,11 @@ DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**v3.1 工�
 - v2 已實測規格：分鏡規格 **v2.4 FINAL**（`docs/STORYBOARD_SPEC_V2.md`）；`preflight_gate.py` 舊版自測 59/59 PASS、`diff_sheet_gen.py` 自測 15/15 PASS。這些數字不代表 v3 規格已落地。
 - 已補齊缺口（2026-11-28）：`diff_sheet_gen.py` 多角色 `--anchors-dir` 與 `SYS01.yaml` 已接通；`casting/master/` 8 項暫存／禁用殘留已 move-only 歸檔；共用 48kHz `audio_lib/`（6 條 roomtone＋S00 出鞘 Foley）已就位；`docs/PROP_REGISTRY.md` 與 `docs/LOCATION_REGISTRY.md` 已建立。
 
-## 待 Creator 拍板（發布迴路與劇本鎖稿）
+## 待 Creator 拍板（發布迴路與其他製作硬閘）
 
-1. **M1 四集最終鎖稿**：EP00 五關通過、待 Creator 鎖稿；EP01 R1 已修，但原始獨立冷讀為 FAIL，修正版仍須補一次盲讀複核；EP02 R2／R5、EP03 R3 已修，四集均待 Creator 終裁。未鎖稿前不得進入素材線。
-2. **正式帳號名稱／ID**（新帳號建立）。
-3. **EP-01 開拍放行**：除劇本終裁外，仍須完成專屬聲線等開拍前 Gate。
-4. 其他未決：范蠡現代姓名與公開身份；第一接觸者姓名及角色卡；2023 身分登記的具體行政程序；2022–2026 前史細節；獨立 Reviewer 人選；OUTFIT-03 正面圖傷痕偏淡是否補修正版。
+1. **正式帳號名稱／ID**（新帳號建立）。
+2. **EP01 正式開拍放行**：M1 劇本已 LOCKED，但仍須完成專屬聲線等獨立開拍前 Gate、v3 preflight 與 QC-D；不可因劇本鎖稿直接跳過。
+3. 其他未決：范蠡現代姓名與公開身份；阿嶼與老漁民正式姓名及完整角色資料；2023 身分登記的具體行政程序；2022–2026 前史細節；獨立 Reviewer 人選；OUTFIT-03 正面圖傷痕偏淡是否補修正版。
 
 ## 資產位置
 
@@ -42,7 +41,7 @@ DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**v3.1 工�
 
 ## 下一步（進行中）
 
-落點決策已同步至 Canon／時間線／ADR-016 → M3 範圍已統一至 EP13–18，M4 為 EP19–20，EP21 保留轉場待定 → M1 四集已入 repo，下一步為 EP01 修正版獨立盲讀複核與 Creator 鎖稿 → 鎖稿後才啟動角色卡、場景包與素材線；另持續補齊 2022–2026 前史。
+落點決策已同步至 Canon／時間線／ADR-016 → M3 範圍統一至 EP13–18，M4 為 EP19–20，EP21 轉場待定 → M1 四集已 LOCKED、EP01 複核 PASS（Warn ×2）→ SM-CARD-1（阿嶼跨時期角色卡）與 SM-SCENE-1（湖州溇港蟹塘／船棚場景包）已放行待執行；本兩項測試完成後依證據更新狀態，另持續補齊 2022–2026 前史。
 
 
 ## v3 工作流狀態（2026-12-01）
@@ -51,12 +50,13 @@ DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**v3.1 工�
 - 六項冒煙測試：SM-LIP-1、SM-CAM-1、SM-SCENE-1、SM-CARD-1、SM-BLOCK-1、SM-H3-PI。
 - **SM-LIP-1**：Wan S2V 主路線 PASS 附條件；結案報告已入 `docs/production/smoke-reports/SM-LIP-1-REPORT.md`。實際影片與部分二進位證據仍存生產工作區。
 - **SM-BLOCK-1**：3D blockout 場景資產制 PASS 附條件；結案報告已入 `docs/production/smoke-reports/SM-BLOCK-1-REPORT.md`。灰盒幀不得直餵影片引擎，須先合成寫實關鍵幀並 QC。
-- **SM-CAM-1**：待 Creator 放行與執行；**SM-SCENE-1、SM-CARD-1、SM-H3-PI**：待執行／驗證。
+- **SM-CARD-1**：READY／已放行待執行——阿嶼 2022 青年與 2026 成年同一人物角色卡。**SM-SCENE-1**：READY／已放行待執行——湖州溇港蟹塘／船棚場景包，採固定機位，不代替 SM-CAM-1。兩項均尚未實跑，不能標 PASS。
+- **SM-CAM-1**：仍待 Creator 另行放行與執行；**SM-H3-PI**：待執行／驗證。
 - `preflight_gate.py` 尚需依 v3 §9 增修；完成前新增硬閘以人工檢查執行。
 - **混合公式**：`docs/production/HYBRID_FORMULA_V1.md` 已由 Creator 核准（ACCEPTED），規範 105 秒節拍與每集規則；`SCRIPT_FORMULA_V1.md` 原有智識爽點、能力邊界與校正鉤契約仍按文件層級使用。
 - **第一季劇情框架**：`docs/production/STORY_FRAMEWORK_V1.md` 為 ACCEPTED 劇情基準，但不等於 Canon；第一季 24 集，M3＝EP13–18、M4＝EP19–20、M5＝EP22–24，EP21 功能待定。
-- **M1 入庫狀態**：PR #11 已合併，四集劇本、人物表、分集卡、冷讀紀錄、閘門報告與版本化紀律均在 repo。入庫不等於定稿；EP00 待 Creator 鎖稿，EP01 修正版待獨立盲讀複核與 Creator 終裁，EP02／EP03 待 Creator 終裁。
-- EP01 v1 封存為學習件；目前 v2 是工作稿，不得視為已通過全部修訂後的獨立冷讀或已核准開拍稿。
+- **M1 入庫與鎖稿狀態**：四集正稿已在 `scripts/`，最終閘門紀錄見 `docs/production/GATE_REPORT_M1_v1.md`；四份現行版本均標示 LOCKED。鎖稿批次來源 commit：`12a48bdacb7097d650504358c3d73d822110a770`；EP01 v2 修正版獨立盲讀複核 PASS（Warn ×2）。素材線只准引用 main 上、閘門報告列出的四份鎖定版本。
+- EP01 v1 封存為學習件；EP01 v2 是現行 LOCKED 正稿。**LOCKED 僅代表劇本版本鎖定，不代表全季開拍、發布或其他技術 Gate 通過。**
 
 ## Canon 修訂（2026-12-01）
 
