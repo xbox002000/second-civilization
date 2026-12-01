@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """
-preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0)
+preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.3
 Implements AMD-01/04/05 v3/06/07 + V2.3 increments + V2.4 increments:
   - V14 Coverage & Short-Video Pacing Rule Group (Appendix D: R1a/b/c, R2, R3, R4, R5a/b, R7, R8, R9, Dead-Air)
   - INSERT_ECU_DURATION Advisory (Creator direction 2026-11-28: INSERT/ECU net > 2.0s without justification -> WARN)
   - AMD-05 v3 SYS-01 Gates: SYS01_TEXT_PANEL_BAN + SYS01_PROJECTION_ANCHOR_REQ (retires legacy SYS01_BAN on v2.4+)
   - H3 Official Spec Reconcile: H3_MODE_EXCLUSION, H3_MIN_DURATION (>=4.0s pad rule), 17-frame grid (5+17k) real-length check
+  - Workflow v3 §9.3 additions (STORYBOARD-SPEC-V3 v3.2; schema >= 3.0 packs or --v3):
+    V3_DIALOGUE_DURATION (--durations), V3_SILENCE_MARKER, V3_PROP_FIELDS,
+    V3_SCENE_LIGHT_CONSISTENCY, V3_DIALOGUE_SHOT_TYPE (traceable director_waiver)
 
 Usage:
-  python3 preflight_gate.py <script_pack.json> [--mode normal|demo] [--coverage-strict] [--json]
+  python3 preflight_gate.py <script_pack.json> [--mode normal|demo] [--coverage-strict] [--v3] [--durations durations.json] [--json]
   python3 preflight_gate.py --selftest
 """
 
@@ -24,6 +27,9 @@ import sys
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
+
+
+GATE_VERSION = "2.4.1+v3.9.3"
 
 
 # ---------------------------------------------------------------------------
@@ -714,6 +720,8 @@ def validate_script_pack(
     pack: Dict[str, Any],
     mode_override: Optional[str] = None,
     coverage_strict: bool = False,
+    durations: Optional[Dict[str, float]] = None,
+    v3_mode: bool = False,
 ) -> Tuple[List[Finding], List[str]]:
     """
     Validate a Schema 2.0–2.4 script_pack dict against AMD-01/04/05 v3/06/07 + v2.3 + v2.4 rules.
@@ -1945,6 +1953,13 @@ def validate_script_pack(
                 )
 
     # ------------------------------------------------------------------
+    # Workflow v3 (STORYBOARD-SPEC-V3 v3.2 §9.3): five preflight additions.
+    # Active when the pack declares schema_version >= 3.0 or v3_mode is set.
+    # ------------------------------------------------------------------
+    if v3_mode or schema_ver[0] >= 3:
+        _validate_v3_rules(pack, seg_map, shots, durations, findings)
+
+    # ------------------------------------------------------------------
     # v2.4 Appendix D: V14 Coverage & Short-Video Pacing Rule Group (12 rules)
     # ------------------------------------------------------------------
     if is_v24 or coverage_strict:
@@ -1956,6 +1971,218 @@ def validate_script_pack(
         _validate_coverage_rules(pack, seg_map, shots, findings, hard_level="WARN")
 
     return findings, stamps
+
+
+_V3_SILENCE_PHRASES = (
+    "閉口", "無對白", "无对白", "無旁白", "无旁白", "嘴唇緊閉", "嘴唇紧闭",
+    "嘴巴閉", "不開口", "不开口",
+    "lips remain closed", "lips closed", "mouth closed", "mouth remains closed",
+    "no dialogue", "no speech", "does not speak", "not speaking",
+)
+
+# Allows natural variants such as "his lips remain completely closed".
+_V3_SILENCE_RE = re.compile(r"(lips?|mouth)\b[^.!?\n]{0,40}?\bclosed\b")
+
+_V3_DIALOGUE_SHOT_TYPES = {"single", "ots", "group_frontal"}
+
+
+def _normalize_durations(raw: Any) -> Dict[str, float]:
+    """Accept durations.json as a flat {line_id: seconds} map or a nested
+    {shot_id: {line_id: seconds}} map; return the flat map."""
+    out: Dict[str, float] = {}
+    if not isinstance(raw, dict):
+        return out
+    for key, val in raw.items():
+        if isinstance(val, dict):
+            for lid, sec in val.items():
+                try:
+                    out[_norm_str(lid)] = float(sec)
+                except (TypeError, ValueError):
+                    pass
+        else:
+            try:
+                out[_norm_str(key)] = float(val)
+            except (TypeError, ValueError):
+                pass
+    return out
+
+
+def _validate_v3_rules(
+    pack: Dict[str, Any],
+    seg_map: Dict[str, Dict[str, Any]],
+    shots: List[Any],
+    durations: Optional[Dict[str, float]],
+    findings: List[Finding],
+) -> None:
+    """Workflow v3 preflight additions (STORYBOARD-SPEC-V3 v3.2 §9.3).
+
+    1. V3_DIALOGUE_DURATION — measured TTS duration must fit the shot
+       (each line <= target_net_sec - 0.3; lines + pauses must also fit).
+       Enforced only when measured durations are supplied (--durations).
+    2. V3_SILENCE_MARKER — non-dialogue shots must carry an explicit
+       silence marker (silence_marker field or a prompt phrase), §5.4.
+    3. V3_PROP_FIELDS — every shot declares props[]; each entry needs a
+       numeric count and a non-empty origin, §6.2.
+    4. V3_SCENE_LIGHT_CONSISTENCY — every shot resolves scene_id and
+       light_card_ref (shot field, else its segment's); one scene keeps
+       one light card across the episode, §2.4.
+    5. V3_DIALOGUE_SHOT_TYPE — dialogue shots declare dialogue_shot_type
+       in {single, ots, group_frontal}; group_frontal requires a
+       traceable director_waiver record {signed_by, date, staging_ref
+       or note} (a bare boolean is not a sign-off), §4.2.
+    """
+    scene_light: Dict[str, str] = {}
+    for shot in shots:
+        if not isinstance(shot, dict):
+            continue
+        sid = _norm_str(shot.get("shot_id")) or "?"
+        seg = seg_map.get(_norm_str(shot.get("segment_id")), {})
+        dialogue = shot.get("dialogue") if isinstance(shot.get("dialogue"), list) else []
+        voice_mode = _norm_str(shot.get("voice_mode")).lower()
+        has_dialogue = len(dialogue) > 0 or voice_mode == "tts"
+
+        # --- §9.3-3: props[] existence + count/origin (§6.2) ---
+        if "props" not in shot:
+            findings.append(Finding(
+                level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                message="v3 pack: shot must declare 'props' (may be an empty list); each entry needs count + origin (Spec v3.2 §6.2).",
+            ))
+        elif not isinstance(shot.get("props"), list):
+            findings.append(Finding(
+                level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                message="'props' must be a list of {prop_id, count, origin} objects.",
+            ))
+        else:
+            for prop in shot["props"]:
+                if not isinstance(prop, dict):
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                        message="props entry must be an object {prop_id, count, origin}.",
+                    ))
+                    continue
+                pid = _norm_str(prop.get("prop_id")) or "?"
+                cnt = prop.get("count")
+                if not isinstance(cnt, (int, float)) or isinstance(cnt, bool):
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                        message=f"prop {pid}: 'count' must be a number (pieces visible on screen).",
+                    ))
+                if not _norm_str(prop.get("origin")):
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_PROP_FIELDS", shot_id=sid,
+                        message=f"prop {pid}: 'origin' is required (where the prop comes from / previous shot state).",
+                    ))
+
+        # --- §9.3-4: scene_id / light_card_ref consistency (§2.4) ---
+        scene_id = _norm_str(shot.get("scene_id")) or _norm_str(seg.get("scene_id"))
+        light_ref = _norm_str(shot.get("light_card_ref")) or _norm_str(seg.get("light_lock_id"))
+        if not scene_id:
+            findings.append(Finding(
+                level="FAIL", rule="V3_SCENE_LIGHT_CONSISTENCY", shot_id=sid,
+                message="shot resolves no scene_id (shot 'scene_id' or its segment's scene_id is required).",
+            ))
+        if not light_ref:
+            findings.append(Finding(
+                level="FAIL", rule="V3_SCENE_LIGHT_CONSISTENCY", shot_id=sid,
+                message="shot resolves no light_card_ref (shot 'light_card_ref' or its segment's light_lock_id is required).",
+            ))
+        shot_scene = _norm_str(shot.get("scene_id"))
+        seg_scene = _norm_str(seg.get("scene_id"))
+        if shot_scene and seg_scene and shot_scene != seg_scene:
+            findings.append(Finding(
+                level="FAIL", rule="V3_SCENE_LIGHT_CONSISTENCY", shot_id=sid,
+                message=f"shot scene_id '{shot_scene}' conflicts with segment scene_id '{seg_scene}'.",
+            ))
+        if scene_id and light_ref:
+            prev = scene_light.setdefault(scene_id, light_ref)
+            if prev != light_ref:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_SCENE_LIGHT_CONSISTENCY", shot_id=sid,
+                    message=f"scene '{scene_id}' light card changes across shots: '{prev}' vs '{light_ref}' here; one scene keeps one light card (Spec v3.2 §2.4).",
+                ))
+
+        # --- §9.3-2: silence marker on non-dialogue shots (§5.4) ---
+        if not has_dialogue:
+            prompt_text = " ".join(
+                _norm_str(shot.get(k)) for k in ("video_prompt", "image_prompt", "action")
+            ).lower()
+            has_phrase = any(p in prompt_text for p in _V3_SILENCE_PHRASES) or bool(
+                _V3_SILENCE_RE.search(prompt_text)
+            )
+            if not shot.get("silence_marker") and not has_phrase:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_SILENCE_MARKER", shot_id=sid,
+                    message="non-dialogue shot lacks a silence marker: set silence_marker=true or state closed lips / no dialogue in the prompt (Spec v3.2 §5.4).",
+                ))
+
+        # --- §9.3-5: dialogue shot type (§4.2) ---
+        if has_dialogue:
+            dst = _norm_str(shot.get("dialogue_shot_type")).lower()
+            if dst not in _V3_DIALOGUE_SHOT_TYPES:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_DIALOGUE_SHOT_TYPE", shot_id=sid,
+                    message="dialogue shot must declare dialogue_shot_type in {single, ots, group_frontal} (Spec v3.2 §4.2).",
+                ))
+            elif dst == "group_frontal":
+                waiver = shot.get("director_waiver")
+                problems = []
+                if not isinstance(waiver, dict):
+                    problems.append("must be a sign-off record {signed_by, date, staging_ref|note}, not a bare flag")
+                else:
+                    if not _norm_str(waiver.get("signed_by")):
+                        problems.append("missing signed_by")
+                    if not _norm_str(waiver.get("date")):
+                        problems.append("missing date")
+                    if not (_norm_str(waiver.get("staging_ref")) or _norm_str(waiver.get("note"))):
+                        problems.append("missing staging_ref or note (traceable basis)")
+                if problems:
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_DIALOGUE_SHOT_TYPE", shot_id=sid,
+                        message=f"group_frontal dialogue shot requires a traceable director_waiver: {'; '.join(problems)} (Spec v3.2 §4.2).",
+                    ))
+
+        # --- §9.3-1: dialogue duration gate (§5.3; needs measured durations) ---
+        if durations is not None and dialogue:
+            try:
+                target = float(shot.get("target_net_sec"))
+            except (TypeError, ValueError):
+                target = None
+            if target is None:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                    message="dialogue shot has no numeric target_net_sec; the duration gate cannot be verified.",
+                ))
+            else:
+                budget = target - 0.3
+                total = 0.0
+                line_overflow = False
+                for line in dialogue:
+                    if not isinstance(line, dict):
+                        continue
+                    lid = _norm_str(line.get("line_id")) or "?"
+                    if lid not in durations:
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"line {lid}: no measured TTS duration supplied; the duration gate cannot be verified (Spec v3.2 §5.3).",
+                        ))
+                        continue
+                    dur = float(durations[lid])
+                    try:
+                        pause = float(line.get("pause_after_sec") or 0)
+                    except (TypeError, ValueError):
+                        pause = 0.0
+                    total += dur + pause
+                    if dur > budget:
+                        line_overflow = True
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"line {lid}: measured {dur:.2f}s exceeds shot budget {budget:.2f}s (target_net_sec {target:.2f}s - 0.3s); shorten the line or extend/split the shot (Spec v3.2 §5.3).",
+                        ))
+                if not line_overflow and total > budget:
+                    findings.append(Finding(
+                        level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                        message=f"dialogue total {total:.2f}s (lines + pauses) exceeds shot budget {budget:.2f}s; split the shot or trim lines (Spec v3.2 §5.3).",
+                    ))
 
 
 def _validate_coverage_rules(
@@ -2729,7 +2956,7 @@ def _build_compliant_pack() -> Dict[str, Any]:
 
 
 def run_selftest() -> int:
-    print("=== RUNNING preflight_gate.py v2.4.1 SELFTEST ===")
+    print(f"=== RUNNING preflight_gate.py {GATE_VERSION} SELFTEST ===")
     base = _build_compliant_pack()
     all_ok = True
 
@@ -3322,17 +3549,101 @@ def run_selftest() -> int:
         all_ok = False
     print(f"  [{'OK' if ok59 else 'ASSERT_FAIL'}] T59_sys01_eye_level_cut_in_clean_no_warn: warns={t59_warns}")
 
+    # T60-T68: Workflow v3 §9.3 preflight additions (STORYBOARD-SPEC-V3 v3.2)
+    def _v3_pack() -> Dict[str, Any]:
+        p = copy.deepcopy(base)
+        p["schema_version"] = "3.0"
+        for i, s in enumerate(p["shots"]):
+            s["scene_id"] = "LOC-ALLEY-NIGHT"
+            s["light_card_ref"] = "LK-ALLEY-NIGHT"
+            s["props"] = []
+            # shots[1] (S2) carries the silence phrase in its video_prompt
+            # ("lips remain completely closed"); other silent shots use the field.
+            if _norm_str(s.get("voice_mode")).lower() == "none" and i != 1:
+                s["silence_marker"] = True
+            if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+                s["dialogue_shot_type"] = "single"
+        p["shots"][0]["props"] = [
+            {"prop_id": "PROP-PHONE-01", "count": 1, "origin": "witness carries it from episode start"}
+        ]
+        return p
+
+    def _v3_fail_rules(pack: Dict[str, Any], durations: Optional[Dict[str, float]] = None) -> set:
+        fs, _ = validate_script_pack(pack, durations=durations)
+        return {f.rule for f in fs if f.level == "FAIL" and f.rule.startswith("V3_")}
+
+    def assert_v3(name: str, pack: Dict[str, Any], expect_rules: set, durations: Optional[Dict[str, float]] = None) -> None:
+        nonlocal all_ok
+        got = _v3_fail_rules(pack, durations=durations)
+        ok = got == set(expect_rules)
+        if not ok:
+            all_ok = False
+        print(f"  [{'OK' if ok else 'ASSERT_FAIL'}] {name}: v3_fails={sorted(got)} expected={sorted(expect_rules)}")
+
+    assert_v3("T60_v3_base_no_v3_fails", _v3_pack(), set(), durations={"L01": 2.0})
+
+    p61 = _v3_pack()
+    del p61["shots"][0]["silence_marker"]
+    assert_v3("T61_v3_silence_marker_missing", p61, {"V3_SILENCE_MARKER"})
+
+    p62 = _v3_pack()
+    del p62["shots"][0]["props"][0]["origin"]
+    assert_v3("T62_v3_prop_origin_missing", p62, {"V3_PROP_FIELDS"})
+
+    p62b = _v3_pack()
+    del p62b["shots"][1]["props"]
+    assert_v3("T62b_v3_props_field_missing", p62b, {"V3_PROP_FIELDS"})
+
+    p63 = _v3_pack()
+    p63["shots"][1]["light_card_ref"] = "LK-OTHER-SCENE"
+    assert_v3("T63_v3_light_card_inconsistent", p63, {"V3_SCENE_LIGHT_CONSISTENCY"})
+
+    p64 = _v3_pack()
+    for s in p64["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            del s["dialogue_shot_type"]
+    assert_v3("T64_v3_dialogue_shot_type_missing", p64, {"V3_DIALOGUE_SHOT_TYPE"})
+
+    p65 = _v3_pack()
+    for s in p65["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue_shot_type"] = "group_frontal"
+    assert_v3("T65_v3_group_frontal_no_waiver", p65, {"V3_DIALOGUE_SHOT_TYPE"})
+
+    p66 = _v3_pack()
+    for s in p66["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue_shot_type"] = "group_frontal"
+            s["director_waiver"] = True
+    assert_v3("T66_v3_group_frontal_bare_flag_rejected", p66, {"V3_DIALOGUE_SHOT_TYPE"})
+
+    p66b = _v3_pack()
+    for s in p66b["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue_shot_type"] = "group_frontal"
+            s["director_waiver"] = {
+                "signed_by": "Creator",
+                "date": "2026-12-01",
+                "staging_ref": "LOC-ALLEY-NIGHT staging map v1",
+            }
+    assert_v3("T66b_v3_group_frontal_traceable_waiver", p66b, set())
+
+    assert_v3("T67_v3_duration_overflow", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": 3.9})
+    assert_v3("T68_v3_duration_unmeasured", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={})
+
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Workflow V2.4.1 Preflight Validation Gate (QC-0)"
+        description=f"Preflight Validation Gate (QC-0) {GATE_VERSION}"
     )
     parser.add_argument("script_pack", nargs="?", help="Path to script_pack.json (schema 2.0–2.4)")
     parser.add_argument("--mode", choices=["normal", "demo"], default=None, help="Override production_mode")
     parser.add_argument("--coverage-strict", action="store_true", help="Enforce V14 coverage rules as FAIL even on schema < 2.4")
+    parser.add_argument("--v3", action="store_true", help="Enforce Workflow v3 §9.3 checks even when the pack does not declare schema_version >= 3.0")
+    parser.add_argument("--durations", default=None, help="Path to durations.json: measured TTS seconds per line_id (flat map or nested per-shot map)")
     parser.add_argument("--json", action="store_true", help="Emit JSON report")
     parser.add_argument("--selftest", action="store_true", help="Run built-in self-test suite")
     args = parser.parse_args()
@@ -3351,7 +3662,16 @@ def main() -> int:
     with path.open("r", encoding="utf-8") as fh:
         pack = json.load(fh)
 
-    findings, stamps = validate_script_pack(pack, mode_override=args.mode, coverage_strict=args.coverage_strict)
+    durations = None
+    if args.durations:
+        dpath = Path(args.durations)
+        if not dpath.is_file():
+            print(f"FAIL [IO_ERROR] durations file not found: {dpath}", file=sys.stderr)
+            return 2
+        with dpath.open("r", encoding="utf-8") as fh:
+            durations = _normalize_durations(json.load(fh))
+
+    findings, stamps = validate_script_pack(pack, mode_override=args.mode, coverage_strict=args.coverage_strict, durations=durations, v3_mode=args.v3)
     if args.json:
         fails = [f for f in findings if f.level == "FAIL"]
         payload = {
