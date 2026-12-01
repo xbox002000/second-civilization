@@ -6,7 +6,7 @@
 - 測試證據：`docs/production/PREFLIGHT_V3_SELFTEST.log`（2026-12-01 實跑全錄，79/79 OK、exit 0）
 - 工作副本：`~/workspace/ep001-script/preflight/preflight_gate.py`（尚未入庫；入庫隨 Gate A3 證據包一併推送）
 
-## 增修內容（五項，皆為硬閘 FAIL）
+## 增修內容（六項，皆為硬閘 FAIL）
 
 啟用條件：pack 宣告 `schema_version >= 3.0`，或 CLI 加 `--v3`。2.x pack 行為完全不變（新參數皆有預設值、檢查區塊受版本閘控）。
 
