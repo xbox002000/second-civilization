@@ -95,3 +95,18 @@
   - 國務院辦公廳《關於解決無戶口人員登記戶口問題的意見》，國辦發〔2015〕96 號：https://app.www.gov.cn/govdata/gov/201601/14/364316/article.html
   - OpenAI《Introducing ChatGPT》（2022-11-30）：https://openai.com/index/chatgpt/
 - 原因：將已接受的落點與第一接觸者故事錨正式納入時間線治理，同時把法律事實、戲劇化推演與未決行政細節分層，避免把劇本提案誤寫成現實政策。
+
+## ADR-017：三層心智架構定版（FANLI_MIND 基底／ONE 認知層／丁元英世界層）
+- 狀態：ACCEPTED（Creator 於 2026-12-01 投票採納；PR #26 治理審查三項必修全數 PASS 後送交表決）
+- 決策：
+  1. 范蠡心智採三層架構：基底層＝FANLI_MIND（原始價值觀與決策算子，含文種惦記錨）；認知層＝萬維鋼 ONE 框架（穿越後經 SYS-01 習得的現代建模思維，僅影響「如何思考」）；世界層＝丁元英視角（世界與配角／對手的運作邏輯，不作任何角色的台詞聲音）。
+  2. 載入契約 `docs/production/MIND_LOAD_CONTRACT.md` 為強制配套：兩包僅得按白名單載入認知算子／世界結構；第一人稱身分、口吻章節與 voice 範例一律禁載；對白生成工位與兩包隔離；ONE 雙工位（故事內認知層／產線 QC 複查）分開；Gate M 增列查核。
+  3. 核心分歧保留不抹平：丁元英式「讓局中人自付代價」與范蠡文種錨「不把身邊人當成本」並存；兩者衝突時以基底層（范蠡本人）為準。
+  4. 本架構屬經採納之工作架構，不入 Canon 故事設定；兩包僅供內部參照，不得對外產出其內容；丁元英包 repo 副本已全數改為自有文字摘要，本地原包不動。
+  5. 本 ADR 不等於 FANLI_MIND 人格鎖定：現行 FANLI_MIND 仍為 DRAFT（v0.2.0-audited），升 v1.0 仍須 Phase 2 盲測通過（≥6/8）並經 Creator 鎖定。
+- 依據：
+  - 提案：`docs/production/THREE_LAYER_MIND_PROPOSAL.md`（PR #26；治理審查三項必修全數 PASS，結論已記錄於 PR 治理留言）
+  - 載入契約：`docs/production/MIND_LOAD_CONTRACT.md`
+  - 基底：`bible/fanli-mind/p1/FANLI_MIND.yaml` v0.2.0-audited（commit `050ec8abb53c573fea42f55c0349ebd14135d97c`）
+  - 保真盲測：兩包各自盲測，帶技能 vs 裸答增量均 +3（提案內紀錄）
+- 原因：讓范蠡的現代認知升級有明確來源與邊界——ONE 是後天習得的思考工具、不是人格；同時以載入契約防止外部視角污染台詞聲音；世界層獨立於主角聲音，使對手與世界的運作邏輯可復用而不串味。
