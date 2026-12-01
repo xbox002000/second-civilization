@@ -1,10 +1,10 @@
 # 專案現況總表（PROJECT STATUS）
 
-最後更新：2026-12-01（PR #11–#24 已合併，含六支冒煙全數結案、規格 v3.2／DESIGN v1.5 定稿與 Preflight V3 定版 `f429c984`；Wave 0 PR #25 同步最新 main 待複審）。本頁是全專案的單一現況來源；細節見各規格與備忘錄。
+最後更新：2026-12-01（PR #11–#24 已合併，含六支冒煙全數結案、規格 v3.2／DESIGN v1.5 定稿與 Preflight V3 定版 `f429c984`；Wave 0 PR #25 已完成治理複審，Creator 已授權 ChatGPT 執行合併）。本頁是全專案的單一現況來源；細節見各規格與備忘錄。
 
 ## 一句話現況
 
-DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**M1 四集劇本已於 2026-12-01 全數 LOCKED，EP01 修正版獨立盲讀複核 PASS（Warn ×2）；v3 開拍前六支冒煙已全數結案並隨 PR #23 入庫（五支 PASS 附條件／註記／用途限定，SM-CAM-1 FAIL 不轉正、試點已移除，6/6 結案報告與盲測紀錄已齊全）；PR #24（`preflight_gate.py` v3 §9.3 六項硬閘、自測 103/103、`GATE_VERSION 2.4.1+v3.9.8`）已合併入 main（`f429c984`），啟動鏈階段 2 完成；專案下一階段為 PR #25（Wave 0）複審與 Wave 1（OPT-01 方案 A → EP-01 重製分鏡包 Preflight → Gate A3／QC-D）；未生成正片、未發布任何內容**。不得把冒煙通過、劇本鎖稿或工具自測通過視為正式開拍許可。
+DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**M1 四集劇本已於 2026-12-01 全數 LOCKED，EP01 修正版獨立盲讀複核 PASS（Warn ×2）；v3 開拍前六支冒煙已全數結案並隨 PR #23 入庫（五支 PASS 附條件／註記／用途限定，SM-CAM-1 FAIL 不轉正、試點已移除，6/6 結案報告與盲測紀錄已齊全）；PR #24（`preflight_gate.py` v3 §9.3 六項硬閘、自測 103/103、`GATE_VERSION 2.4.1+v3.9.8`）已合併入 main（`f429c984`），啟動鏈階段 2 完成；專案下一階段為 PR #25（Wave 0）完成 main 整合後進入 Wave 1（OPT-01 方案 A → EP-01 重製分鏡包 Preflight → Gate A3／QC-D）；未生成正片、未發布任何內容**。不得把冒煙通過、劇本鎖稿或工具自測通過視為正式開拍許可。
 
 ## 已鎖定（不再重議）
 
@@ -31,7 +31,7 @@ DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**M1 四集�
 ## 待 Creator 拍板（發布迴路與其他製作硬閘）
 
 1. **正式帳號名稱／ID**（新帳號建立）。
-2. **EP01 正式開拍放行**：M1 劇本已 LOCKED、六支冒煙已結案、PR #24（Preflight V3）已入庫，但仍須完成 PR #25（Wave 0）複審、Wave 1 OPT-01 方案 A、專屬聲線等開拍前 Gate、EP-01 重製真實分鏡包 Preflight（Coverage＋V3 全過）、Gate A3 與 QC-D；不可因劇本鎖稿、冒煙結案或工具自測通過直接跳過。
+2. **EP01 正式開拍放行**：M1 劇本已 LOCKED、六支冒煙已結案、PR #24（Preflight V3）已入庫，但仍須完成 PR #25（Wave 0）main 整合、Wave 1 OPT-01 方案 A、專屬聲線等開拍前 Gate、EP-01 重製真實分鏡包 Preflight（Coverage＋V3 全過）、Gate A3 與 QC-D；不可因劇本鎖稿、冒煙結案或工具自測通過直接跳過。
 3. **冒煙結案遺留三項裁示**（見 `SMOKE_V3_REPORT.md` §6）：SM-CAM-1 是否重試及單一變因選擇（深度 Large／14B／≤5 秒分段／H3 側線框控制）；`SM-SCENE-1` `key-c` 光向重合成或僅於正片提示明定；阿嶼痣側（右）側面檔是否補拍。
 4. **舊分支清理授權**：已合併舊分支清點表見 `docs/production/BRANCH_INVENTORY_20261201.md`（唯讀盤點，實際刪除待 Creator 授權）。
 5. 其他未決：范蠡現代姓名與公開身份；阿嶼與老漁民正式姓名及完整角色資料；2023 身分登記的具體行政程序；2022–2026 前史細節；獨立 Reviewer 人選；OUTFIT-03 正面圖傷痕偏淡是否補修正版。
@@ -43,7 +43,7 @@ DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**M1 四集�
 
 ## 下一步（啟動鏈階段，2026-12-01）
 
-PR #23 已合併（`d7be06c`：六支冒煙結案＋規格 v3.2＋DESIGN v1.5）→ **PR #24 已合併（`f429c984`：Preflight V3 定版 103/103、`GATE_VERSION 2.4.1+v3.9.8`，啟動鏈階段 2 完成）** → **PR #25（Wave 0 `agy/wave0-sync-20261201`，OPT-03＋OPT-04 同步）複審**與 **Wave 1（OPT-01 方案 A，Creator 2026-12-01 核准定案）**：為固定機位鏡增設 `movement.motivation: "fixed_staging"`／顯式 `post_camera_motion`、以 `internal_event_sec[]` 滿足 `COVERAGE_DEAD_AIR`、並為 Wan S2V 增開合法路由分支 → 以 M1 鎖定劇本鑄造真實 EP-01 重製分鏡包並通過 Coverage＋V3 完整 Preflight → Gate A3 與 QC-D → Creator 開拍裁決。
+PR #23 已合併（`d7be06c`：六支冒煙結案＋規格 v3.2＋DESIGN v1.5）→ **PR #24 已合併（`f429c984`：Preflight V3 定版 103/103、`GATE_VERSION 2.4.1+v3.9.8`，啟動鏈階段 2 完成）** → **PR #25（Wave 0 `agy/wave0-sync-20261201`，OPT-03＋OPT-04 同步）已完成治理複審並獲授權合併**與 **Wave 1（OPT-01 方案 A，Creator 2026-12-01 核准定案）**：為固定機位鏡增設 `movement.motivation: "fixed_staging"`／顯式 `post_camera_motion`、以 `internal_event_sec[]` 滿足 `COVERAGE_DEAD_AIR`、並為 Wan S2V 增開合法路由分支 → 以 M1 鎖定劇本鑄造真實 EP-01 重製分鏡包並通過 Coverage＋V3 完整 Preflight → Gate A3 與 QC-D → Creator 開拍裁決。
 
 ## v3 工作流狀態（2026-12-01，PR #24 合併後）
 
@@ -55,7 +55,7 @@ PR #23 已合併（`d7be06c`：六支冒煙結案＋規格 v3.2＋DESIGN v1.5）
   - **SM-SCENE-1**：PASS 附 Warn（`SM-SCENE-1-REPORT.md`）——溇港 3D 場景包（`lougang-scene.json` 29 物件）三鏡全鏈通過 QC-S；Warn：`key-c` 光向讀感偏西待處置。
   - **SM-CAM-1**：**FAIL（本輪組態）**（`SM-CAM-1-REPORT.md`）——軌跡跟隨成立但保真軸失敗，**不轉正**且試點 profile 已整包移除；正片運鏡回基線（固定機位＋關鍵幀 I2V＋剪輯節奏），重試待 Creator 裁示。
   - **SM-H3-PI**：PASS 用途限定（`SM-H3-PI-REPORT.md`）——pi-H3 FL2VA（預設 4-step）列草稿挑片與首尾幀銜接正式路線（加速 3.6–3.7×），不進對白線。
-- **Preflight Gate v3（PR #24 已合併，`f429c984`）**：`tools/preflight_gate.py` §9.3 六項硬閘（含 `V3_VIDEO_REF_FPS` 24.0fps＋17k+5 死鎖）與四輪審查補遺已入庫定版（報告見 `docs/production/PREFLIGHT_V3_REPORT.md`、實測全錄見 `docs/production/PREFLIGHT_V3_SELFTEST.log`），內建自測 **103/103 PASS**（`GATE_VERSION 2.4.1+v3.9.8`），啟動鏈階段 2 完成；後續將於 PR #25 複審後進入 Wave 1 實施 OPT-01 方案 A。
+- **Preflight Gate v3（PR #24 已合併，`f429c984`）**：`tools/preflight_gate.py` §9.3 六項硬閘（含 `V3_VIDEO_REF_FPS` 24.0fps＋17k+5 死鎖）與四輪審查補遺已入庫定版（報告見 `docs/production/PREFLIGHT_V3_REPORT.md`、實測全錄見 `docs/production/PREFLIGHT_V3_SELFTEST.log`），內建自測 **103/103 PASS**（`GATE_VERSION 2.4.1+v3.9.8`），啟動鏈階段 2 完成；PR #25 已完成治理複審並獲授權合併；main 整合後進入 Wave 1 實施 OPT-01 方案 A。
 - **唯讀同步檢查工具**：Wave 0 新增 `tools/doc_sync_check.py`（零寫入檢查版本一致、6/6 冒煙報告、git 衛生與 YAML 語法）。
 - **混合公式**：`docs/production/HYBRID_FORMULA_V1.md` 已由 Creator 核准（ACCEPTED），規範 105 秒節拍與每集規則；`SCRIPT_FORMULA_V1.md` 原有智識爽點、能力邊界與校正鉤契約仍按文件層級使用。
 - **第一季劇情框架**：`docs/production/STORY_FRAMEWORK_V1.md` 為 ACCEPTED 劇情基準，但不等於 Canon；第一季 24 集，M3＝EP13–18、M4＝EP19–20、M5＝EP22–24，EP21 功能待定。
@@ -69,4 +69,4 @@ PR #23 已合併（`d7be06c`：六支冒煙結案＋規格 v3.2＋DESIGN v1.5）
 - ADR-016 已接受並入庫；2023 年取得現代法律登記身分是故事錨，但姓名、公開身份與具體行政路徑仍待定。浙江浙政辦發〔2016〕86 號可作政策參照，不能把尋親公告或 DNA 零比對當作所有案件的必經事實。
 - AI：這個時代普及的系統；SYS-01 是擬人化呈現，不是獨立超自然存在。
 - M3 集數：EP13–18（13–15 引爆與陷落、16 真輸、17–18 付代價與重構）；M4 EP19–20；EP21 轉場功能待定。
-- 分支整合：PR #11–#24 均已合併 `main`（含 PR #14 落點與共同依據、#15 劇情框架、#12 混合公式、#11/#19/#20 M1 劇本與鎖稿、#22 差異壓力測試研究卡、#23 六支冒煙結案與規格 v3.2、#24 Preflight V3 定版 `f429c984`）；PR #25（Wave 0 OPT-03/04）同步最新 main 待複審。劇本入庫不等於定稿；定稿狀態依閘門報告與 Creator 鎖稿為準。
+- 分支整合：PR #11–#24 均已合併 `main`（含 PR #14 落點與共同依據、#15 劇情框架、#12 混合公式、#11/#19/#20 M1 劇本與鎖稿、#22 差異壓力測試研究卡、#23 六支冒煙結案與規格 v3.2、#24 Preflight V3 定版 `f429c984`）；PR #25（Wave 0 OPT-03/04）治理複審已完成，Creator 已授權 ChatGPT 執行合併。劇本入庫不等於定稿；定稿狀態依閘門報告與 Creator 鎖稿為準。
