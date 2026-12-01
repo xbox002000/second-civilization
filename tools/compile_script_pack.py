@@ -686,6 +686,7 @@ def _run_selftest() -> int:
                 "s2v_audio_ref": "tts/L01_pad04s.wav",
                 "internal_event_sec": [1.4],
                 "asset_refs": [{"asset_id": "S3-KF-APPROVED", "role": "first_frame"}],
+                "first_frame": {"source": "derived_shot", "ref_shot_id": "S2", "approved": True},
             },
             {
                 "shot_id": "S4",
@@ -705,6 +706,7 @@ def _run_selftest() -> int:
                 "s2v_audio_ref": "tts/L02_pad04s.wav",
                 "internal_event_sec": [1.6],
                 "asset_refs": [{"asset_id": "S4-KF-APPROVED", "role": "first_frame"}],
+                "first_frame": {"source": "derived_shot", "ref_shot_id": "S3", "approved": True},
             },
             {
                 "shot_id": "S5",
