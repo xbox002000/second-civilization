@@ -8,7 +8,8 @@ Implements AMD-01/04/05 v3/06/07 + V2.3 increments + V2.4 increments:
   - H3 Official Spec Reconcile: H3_MODE_EXCLUSION, H3_MIN_DURATION (>=4.0s pad rule), 17-frame grid (5+17k) real-length check
   - Workflow v3 §9.3 additions (STORYBOARD-SPEC-V3 v3.2; schema >= 3.0 packs or --v3):
     V3_DIALOGUE_DURATION (--durations), V3_SILENCE_MARKER, V3_PROP_FIELDS,
-    V3_SCENE_LIGHT_CONSISTENCY, V3_DIALOGUE_SHOT_TYPE (traceable director_waiver)
+    V3_SCENE_LIGHT_CONSISTENCY, V3_DIALOGUE_SHOT_TYPE (traceable director_waiver),
+    V3_VIDEO_REF_FPS (video refs locked to 24.0 fps on the 17k+5 frame grid)
 
 Usage:
   python3 preflight_gate.py <script_pack.json> [--mode normal|demo] [--coverage-strict] [--v3] [--durations durations.json] [--json]
@@ -29,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 
-GATE_VERSION = "2.4.1+v3.9.3"
+GATE_VERSION = "2.4.1+v3.9.4"
 
 
 # ---------------------------------------------------------------------------
@@ -2030,6 +2031,10 @@ def _validate_v3_rules(
        in {single, ots, group_frontal}; group_frontal requires a
        traceable director_waiver record {signed_by, date, staging_ref
        or note} (a bare boolean is not a sign-off), §4.2.
+    6. V3_VIDEO_REF_FPS — video_refs entries {kind, fps, frames} must be
+       locked to 24.0 fps with frames on the 17k+5 grid (§9.3 addendum,
+       Creator-approved 2026-12-01; fps mismatch destroys native-audio
+       pitch, external bench data in the H3 watchlist §8).
     """
     scene_light: Dict[str, str] = {}
     for shot in shots:
@@ -2141,6 +2146,7 @@ def _validate_v3_rules(
                         message=f"group_frontal dialogue shot requires a traceable director_waiver: {'; '.join(problems)} (Spec v3.2 §4.2).",
                     ))
 
+
         # --- §9.3-1: dialogue duration gate (§5.3; needs measured durations) ---
         if durations is not None and dialogue:
             try:
@@ -2184,6 +2190,48 @@ def _validate_v3_rules(
                         message=f"dialogue total {total:.2f}s (lines + pauses) exceeds shot budget {budget:.2f}s; split the shot or trim lines (Spec v3.2 §5.3).",
                     ))
 
+
+    # --- Rule 6: video reference fps lock (§9.3 addendum, Creator-approved 2026-12-01) ---
+    # Any video fed into an engine (previs / control / mask / reference) must be
+    # locked to 24.0 fps with its frame count on the 17k+5 grid; an fps mismatch
+    # destroys H3 native-audio pitch (external bench data, watchlist §8).
+    for shot in shots:
+        if not isinstance(shot, dict):
+            continue
+        sid = _norm_str(shot.get("shot_id")) or "?"
+        for vref in shot.get("video_refs") or []:
+            if not isinstance(vref, dict):
+                findings.append(Finding(
+                    level="FAIL", rule="V3_VIDEO_REF_FPS", shot_id=sid,
+                    message="video_refs entries must be objects {kind, fps, frames} with measured fps/frames.",
+                ))
+                continue
+            kind = _norm_str(vref.get("kind")) or "video"
+            problems: List[str] = []
+            fps = vref.get("fps")
+            if fps is None:
+                problems.append("fps undeclared (measure with ffprobe and declare it)")
+            else:
+                try:
+                    if abs(float(fps) - 24.0) > 0.01:
+                        problems.append(f"fps {fps} != 24.0 (fps mismatch destroys native-audio pitch)")
+                except (TypeError, ValueError):
+                    problems.append(f"fps {fps!r} is not a number")
+            frames = vref.get("frames")
+            if frames is None:
+                problems.append("frames undeclared")
+            else:
+                try:
+                    fi = int(frames)
+                    if fi < 5 or (fi - 5) % 17 != 0:
+                        problems.append(f"frames {fi} is not on the 17k+5 grid")
+                except (TypeError, ValueError):
+                    problems.append(f"frames {frames!r} is not an integer")
+            if problems:
+                findings.append(Finding(
+                    level="FAIL", rule="V3_VIDEO_REF_FPS", shot_id=sid,
+                    message=f"video_ref kind={kind}: {'; '.join(problems)} (Spec v3.2 §9.3 addendum).",
+                ))
 
 def _validate_coverage_rules(
     pack: Dict[str, Any],
@@ -3630,6 +3678,22 @@ def run_selftest() -> int:
 
     assert_v3("T67_v3_duration_overflow", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": 3.9})
     assert_v3("T68_v3_duration_unmeasured", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={})
+
+    p69 = _v3_pack()
+    p69["shots"][0]["video_refs"] = [{"kind": "previs", "fps": 24.0, "frames": 124}]
+    assert_v3("T69_v3_video_ref_locked", p69, set())
+
+    p70 = _v3_pack()
+    p70["shots"][0]["video_refs"] = [{"kind": "control", "fps": 30.0, "frames": 124}]
+    assert_v3("T70_v3_video_ref_fps_mismatch", p70, {"V3_VIDEO_REF_FPS"})
+
+    p71 = _v3_pack()
+    p71["shots"][0]["video_refs"] = [{"kind": "mask", "fps": 24.0, "frames": 100}]
+    assert_v3("T71_v3_video_ref_frames_off_grid", p71, {"V3_VIDEO_REF_FPS"})
+
+    p72 = _v3_pack()
+    p72["shots"][0]["video_refs"] = [{"kind": "previs", "frames": 124}]
+    assert_v3("T72_v3_video_ref_fps_undeclared", p72, {"V3_VIDEO_REF_FPS"})
 
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1
