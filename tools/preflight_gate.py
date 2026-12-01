@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.7
+preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.8
 Implements AMD-01/04/05 v3/06/07 + V2.3 increments + V2.4 increments:
   - V14 Coverage & Short-Video Pacing Rule Group (Appendix D: R1a/b/c, R2, R3, R4, R5a/b, R7, R8, R9, Dead-Air)
   - INSERT_ECU_DURATION Advisory (Creator direction 2026-11-28: INSERT/ECU net > 2.0s without justification -> WARN)
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 
-GATE_VERSION = "2.4.1+v3.9.7"
+GATE_VERSION = "2.4.1+v3.9.8"
 
 
 # ---------------------------------------------------------------------------
@@ -1747,11 +1747,8 @@ def validate_script_pack(
         # 17-frame grid (5+17k) real-length check, and INSERT_ECU_DURATION Advisory
         # ------------------------------------------------------------------
         if not is_cpu_card and shot.get("target_net_sec") is not None:
-            try:
-                net_sec = float(shot["target_net_sec"])
-            except (TypeError, ValueError):
-                net_sec = 0.0
-            if not math.isfinite(net_sec):
+            net_sec = _as_finite_float(shot["target_net_sec"])
+            if net_sec is None:
                 net_sec = 0.0
             trim_policy = _norm_str(shot.get("trim_policy") or "standard_0.5s").lower()
             trim_buf = 1.0 if trim_policy == "standard_0.5s" else (0.5 if trim_policy == "tail_only" else 0.0)
@@ -1994,6 +1991,20 @@ _V3_SILENCE_RE = re.compile(r"(lips?|mouth)\b[^.!?\n]{0,40}?\bclosed\b")
 _V3_DIALOGUE_SHOT_TYPES = {"single", "ots", "group_frontal"}
 
 
+def _as_finite_float(value: Any) -> Optional[float]:
+    """Coerce a JSON-supplied numeric input to a finite float, else None.
+    Booleans are not numbers here; unconvertible values and OverflowError
+    (huge ints) also yield None. Callers decide whether None means FAIL
+    (gate inputs) or a safe degradation to 0 (derived seconds)."""
+    if isinstance(value, bool):
+        return None
+    try:
+        f = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return f if math.isfinite(f) else None
+
+
 def _normalize_durations(raw: Any) -> Dict[str, float]:
     """Accept durations.json as a flat {line_id: seconds} map or a nested
     {shot_id: {line_id: seconds}} map; return the flat map. Only finite,
@@ -2006,18 +2017,12 @@ def _normalize_durations(raw: Any) -> Dict[str, float]:
     for key, val in raw.items():
         if isinstance(val, dict):
             for lid, sec in val.items():
-                try:
-                    fsec = float(sec)
-                except (TypeError, ValueError):
-                    continue
-                if math.isfinite(fsec) and fsec > 0:
+                fsec = _as_finite_float(sec)
+                if fsec is not None and fsec > 0:
                     out[_norm_str(lid)] = fsec
         else:
-            try:
-                fval = float(val)
-            except (TypeError, ValueError):
-                continue
-            if math.isfinite(fval) and fval > 0:
+            fval = _as_finite_float(val)
+            if fval is not None and fval > 0:
                 out[_norm_str(key)] = fval
     return out
 
@@ -2176,11 +2181,8 @@ def _validate_v3_rules(
                 message="no measured TTS durations supplied (--durations omitted); v3 dialogue shots cannot pass the duration gate unmeasured (Spec v3.2 §5.3).",
             ))
         elif dialogue:
-            try:
-                target = float(shot.get("target_net_sec"))
-            except (TypeError, ValueError):
-                target = None
-            if target is None or not math.isfinite(target) or target <= 0:
+            target = _as_finite_float(shot.get("target_net_sec"))
+            if target is None or target <= 0:
                 findings.append(Finding(
                     level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
                     message=f"dialogue shot target_net_sec {shot.get('target_net_sec')!r} is not a valid shot length (must be finite and > 0); the duration gate cannot be verified.",
@@ -2191,6 +2193,10 @@ def _validate_v3_rules(
                 line_overflow = False
                 for line in dialogue:
                     if not isinstance(line, dict):
+                        findings.append(Finding(
+                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                            message=f"dialogue entry {line!r} is not an object {{line_id, ...}}; malformed entries fail explicitly, they are never skipped (Spec v3.2 §5.3).",
+                        ))
                         continue
                     lid = _norm_str(line.get("line_id")) or "?"
                     if lid not in durations:
@@ -2199,38 +2205,29 @@ def _validate_v3_rules(
                             message=f"line {lid}: no measured TTS duration supplied; the duration gate cannot be verified (Spec v3.2 §5.3).",
                         ))
                         continue
-                    try:
-                        dur = float(durations[lid])
-                    except (TypeError, ValueError):
+                    dur = _as_finite_float(durations[lid])
+                    if dur is None or dur <= 0:
                         findings.append(Finding(
                             level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
-                            message=f"line {lid}: measured duration {durations[lid]!r} is not a number; the duration gate cannot be verified (Spec v3.2 §5.3).",
+                            message=f"line {lid}: measured duration {durations[lid]!r} is not a valid measurement (a finite number > 0 is required); the duration gate cannot be verified (Spec v3.2 §5.3).",
                         ))
                         continue
-                    if not math.isfinite(dur) or dur <= 0:
-                        findings.append(Finding(
-                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
-                            message=f"line {lid}: measured duration {dur}s is not a valid measurement (must be finite and > 0); the duration gate cannot be verified (Spec v3.2 §5.3).",
-                        ))
-                        continue
-                    raw_pause = line.get("pause_after_sec")
-                    if raw_pause is None:
+                    if "pause_after_sec" not in line:
                         pause = 0.0
                     else:
-                        try:
-                            pause = float(raw_pause)
-                        except (TypeError, ValueError):
+                        pause = _as_finite_float(line.get("pause_after_sec"))
+                        if pause is None:
                             findings.append(Finding(
                                 level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
-                                message=f"line {lid}: pause_after_sec {raw_pause!r} is not a number; the duration gate cannot be verified (Spec v3.2 §5.3).",
+                                message=f"line {lid}: pause_after_sec {line.get('pause_after_sec')!r} is not a valid pause (a finite number >= 0 is required; only a missing field defaults to 0, an explicit null does not); the duration gate cannot be verified (Spec v3.2 §5.3).",
                             ))
                             continue
-                    if not math.isfinite(pause) or pause < 0:
-                        findings.append(Finding(
-                            level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
-                            message=f"line {lid}: pause_after_sec {pause}s is not a valid pause (must be finite and >= 0); the duration gate cannot be verified (Spec v3.2 §5.3).",
-                        ))
-                        continue
+                        if pause < 0:
+                            findings.append(Finding(
+                                level="FAIL", rule="V3_DIALOGUE_DURATION", shot_id=sid,
+                                message=f"line {lid}: pause_after_sec {pause}s is not a valid pause (must be finite and >= 0); the duration gate cannot be verified (Spec v3.2 §5.3).",
+                            ))
+                            continue
                     total += dur + pause
                     if dur > budget:
                         line_overflow = True
@@ -2266,21 +2263,22 @@ def _validate_v3_rules(
             if fps is None:
                 problems.append("fps undeclared (measure with ffprobe and declare it)")
             else:
-                try:
-                    if abs(float(fps) - 24.0) > 0.01:
-                        problems.append(f"fps {fps} != 24.0 (fps mismatch destroys native-audio pitch)")
-                except (TypeError, ValueError):
-                    problems.append(f"fps {fps!r} is not a number")
+                ffps = _as_finite_float(fps)
+                if ffps is None:
+                    problems.append(f"fps {fps!r} is not a finite number")
+                elif abs(ffps - 24.0) > 0.01:
+                    problems.append(f"fps {fps} != 24.0 (fps mismatch destroys native-audio pitch)")
             frames = vref.get("frames")
             if frames is None:
                 problems.append("frames undeclared")
             else:
-                try:
-                    fi = int(frames)
+                fframes = _as_finite_float(frames)
+                if fframes is None or fframes != int(fframes):
+                    problems.append(f"frames {frames!r} is not an integer")
+                else:
+                    fi = int(fframes)
                     if fi < 5 or (fi - 5) % 17 != 0:
                         problems.append(f"frames {fi} is not on the 17k+5 grid")
-                except (TypeError, ValueError):
-                    problems.append(f"frames {frames!r} is not an integer")
             if problems:
                 findings.append(Finding(
                     level="FAIL", rule="V3_VIDEO_REF_FPS", shot_id=sid,
@@ -2328,11 +2326,8 @@ def _validate_coverage_rules(
             nsz, fflags = _normalize_shot_size_v24(s)
             if nsz == "CARD":
                 continue
-            try:
-                dur = float(s.get("target_net_sec") or 0.0)
-            except (TypeError, ValueError):
-                dur = 0.0
-            if not math.isfinite(dur):
+            dur = _as_finite_float(s.get("target_net_sec"))
+            if dur is None:
                 dur = 0.0
             non_cards.append((s, nsz, fflags, dur))
             if dur > 0:
@@ -3810,6 +3805,45 @@ def run_selftest() -> int:
                 if isinstance(ln, dict):
                     ln["pause_after_sec"] = "abc"
     assert_v3("T88_v3_pause_unconvertible", p88, {"V3_DIALOGUE_DURATION"})
+
+    # T89-T96: type-level malformed inputs (governance review round 4 of
+    # PR #24, 2026-12-01): huge ints (OverflowError), booleans masquerading
+    # as numbers, explicit null pause, non-dict dialogue entries, NaN fps,
+    # and non-integer frames must all FAIL explicitly — never crash, never
+    # be defaulted, truncated, or silently skipped.
+    assert_v3("T89_v3_duration_overflow_int", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": 10 ** 400})
+    assert_v3("T90_v3_duration_bool", _v3_pack(), {"V3_DIALOGUE_DURATION"}, durations={"L01": True})
+    assert_v3("T95_v3_target_bool", _pack_with_target(True), {"V3_DIALOGUE_DURATION"})
+
+    p91 = _v3_pack()
+    for s in p91["shots"]:
+        if isinstance(s.get("dialogue"), list):
+            for ln in s["dialogue"]:
+                if isinstance(ln, dict):
+                    ln["pause_after_sec"] = None
+    assert_v3("T91_v3_pause_explicit_null", p91, {"V3_DIALOGUE_DURATION"})
+
+    p92 = _v3_pack()
+    for s in p92["shots"]:
+        if isinstance(s.get("dialogue"), list) and s["dialogue"]:
+            s["dialogue"] = ["orphan-line-not-an-object"]
+    assert_v3("T92_v3_dialogue_entry_not_object", p92, {"V3_DIALOGUE_DURATION"})
+
+    p93 = _v3_pack()
+    p93["shots"][0]["video_refs"] = [{"kind": "previs", "fps": float("nan"), "frames": 124}]
+    assert_v3("T93_v3_video_ref_fps_nan", p93, {"V3_VIDEO_REF_FPS"})
+
+    p94 = _v3_pack()
+    p94["shots"][0]["video_refs"] = [{"kind": "previs", "fps": 24.0, "frames": 124.5}]
+    assert_v3("T94_v3_video_ref_frames_fractional", p94, {"V3_VIDEO_REF_FPS"})
+
+    p96 = _v3_pack()
+    for s in p96["shots"]:
+        if isinstance(s.get("dialogue"), list):
+            for ln in s["dialogue"]:
+                if isinstance(ln, dict):
+                    ln["pause_after_sec"] = True
+    assert_v3("T96_v3_pause_bool", p96, {"V3_DIALOGUE_DURATION"})
 
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1
