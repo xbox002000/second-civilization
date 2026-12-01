@@ -7,7 +7,7 @@
 - **紅線查核**：
   1. 未更動 `scripts/`、Canon 文件、LOCKED 劇本與定妝／聲線資產。
   2. 未生成任何正片、未呼叫 Flow／Colab／ElevenLabs API（零支出）；OPT-05 測試音檔全數由本地 `ffmpeg` 合成 sine 波產生並於暫存目錄清理。
-  3. 既有 `preflight_gate.py` 自測 103 項零刪改全數續過；新行為全數補齊正反自測（T97–T114，總計 121/121 PASS）。
+  3. 既有 `preflight_gate.py` 自測 103 項零刪改全數續過；新行為全數補齊正反自測（T97–T122，總計 129/129 PASS）。
   4. 六項結構硬閘（`COVERAGE_PEAK_CLOSEUP`、`COVERAGE_SCALE_VARIETY`、`COVERAGE_SCALE_STAGNATION`、`COVERAGE_DETAIL_CADENCE`、`COVERAGE_TWO_PERSON_DIALOGUE`、`COVERAGE_AXIS_DISCIPLINE`）維持 HARD FAIL，零降級、零放水。
 
 ---
@@ -36,7 +36,7 @@
 - **新增自測（T97–T114，共 18 例正反測試）**：
   - Wan S2V 路由與對白（9 例）：`T97`（ZH 平靜起勢＋單關鍵幀＋墊音檔 PASS）、`T98`（`wan`+`s2v_audio`＋EN 起勢語＋dialogue 級音檔 PASS）、`T99`（缺關鍵幀 FAIL `ROUTING_LOCK`）、`T100`（疊傳角色圖 FAIL `ROUTING_LOCK`）、`T101`（雙關鍵幀 FAIL `ROUTING_LOCK`）、`T102`（缺綁定音檔 FAIL `ROUTING_LOCK`）、`T103`（缺平靜起勢語 FAIL `LIP_SENSITIVE_DIALOGUE`）、`T104`（起勢語僅在 `避免：` 子句 FAIL `LIP_SENSITIVE_DIALOGUE`）、`T105`（H3 Ref2VA 備援漏內嵌台詞仍 FAIL `LIP_SENSITIVE_DIALOGUE`）。
   - 固定機位方案 A（9 例）：`T106`（全固定機位 `fixed_staging`＋`internal_event_sec[]` PASS）、`T107`（顯式 `post_camera_motion` 滿足 motivation＋kinetic＋dead_air PASS）、`T108`（無效 `post_camera_motion: {"type":"none"}` 仍 FAIL）、`T109`（`fixed_staging`＋`handheld_anxiety` 觸發 WARN）、`T110`（數值 `internal_event_sec` 正面滿足 Dead-Air PASS）、`T111`（結構化表演節點 `internal_event_sec` PASS）、`T112`（`fixed_staging` 漏填 `internal_event_sec` 仍 FAIL `COVERAGE_DEAD_AIR`）、`T113`（布林值 `[True]` 冒充節點拒收 FAIL `COVERAGE_DEAD_AIR`）、`T114`（`h3` 混用 `s2v_audio` FAIL `ROUTING_LOCK`）。
-- **實跑總數**：**121/121 PASS**（exit `0`）。
+- **實跑總數**：**129/129 PASS**（exit `0`）。
 
 ```text
 === RUNNING preflight_gate.py 2.4.1+v3.10.0 SELFTEST ===
@@ -127,7 +127,7 @@ RESULT: PASS (0 failures, 0 warning(s))
   [OK] T6_gt_481s_warning: warnings=['[>4.81s] S2/L02 (L02.wav): orig=5.100s exceeds single-pass Wan S2V limit 4.81s (77f @16fps) — split line or plan Extend.']
   [OK] T7_l4_batch_estimate_7min_per_sec: total_padded=7.7s -> 53.9 min (0.9 hr)
   [OK] T8_preflight_durations_interop: normalized={'L01': 1.8, 'L02': 5.1, 'L03': 2.2}
-=== tts_prep_v3 SELFTEST: 8/8 PASS ===
+=== tts_prep_v3 SELFTEST: 9/9 PASS ===
 ```
 
 ### 3.3 三工具端到端串接實測（OPT-05 → OPT-02 → OPT-01）
@@ -149,9 +149,9 @@ RESULT: PASS (0 failures, 0 warning(s))
 
 ## 四、工具衛生與回歸查核
 
-- `python3 tools/preflight_gate.py --selftest`：**121/121 PASS**（exit `0`）
+- `python3 tools/preflight_gate.py --selftest`：**129/129 PASS**（exit `0`）
 - `python3 tools/doc_sync_check.py --selftest`：**9/9 PASS**（exit `0`）
 - `python3 tools/doc_sync_check.py`：**4/4 PASS**（exit `0`）
 - `python3 tools/compile_script_pack.py --selftest`：**7/7 PASS**（exit `0`）
-- `python3 tools/tts_prep_v3.py --selftest`：**8/8 PASS**（exit `0`）
+- `python3 tools/tts_prep_v3.py --selftest`：**9/9 PASS**（exit `0`）
 - `python3 tools/diff_sheet_gen.py --selftest`：**15/15 PASS**（exit `0`）
