@@ -7,7 +7,9 @@ Given a locked TTS audio directory and `script_pack.json`:
   1. Measures every dialogue `line_id` with `ffprobe` and writes `durations.json`
      (directly compatible with `tools/preflight_gate.py --durations`).
   2. For every Wan S2V dialogue line (`engine_route == "wan_s2v"` or `gen_mode == "s2v_audio"`),
-     writes a new `*_pad04s.wav` with 0.40s leading silence (Spec v3.2 §5.2c).
+     writes a new padded WAV with leading silence (Spec v3.2 §5.2c). The filename
+     suffix is derived from the pad length (`_padNNs`, NN = pad_sec x 10;
+     the 0.40s default yields the historical `*_pad04s.wav`).
      Source TTS files are opened read-only and NEVER modified.
   3. Records source/padded SHA256 hashes and a Stage 6A trim-compensation table
      (`s2v_trim_manifest.json`) so assembly trims exactly 0.40s from the head.
@@ -23,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -35,6 +38,13 @@ DEFAULT_PAD_SEC = 0.40
 S2V_SINGLE_PASS_LIMIT_SEC = 4.81  # 77 frames @ 16fps (Spec v3.2 §5.7)
 S2V_L4_MIN_PER_SEC = 7.0          # SM-LIP-1 verified throughput: 7 min / finished sec
 AUDIO_EXTS = (".wav", ".mp3", ".m4a", ".flac", ".ogg")
+_PADDED_STEM_RE = re.compile(r"_pad\d+s$")
+
+
+def _pad_suffix(pad_sec: float) -> str:
+    """Filename suffix for a padded file, derived from the actual pad length
+    (0.40 -> '_pad04s', 0.50 -> '_pad05s')."""
+    return f"_pad{int(round(pad_sec * 10)):02d}s"
 
 
 def _sha256(path: Path) -> str:
@@ -100,12 +110,12 @@ def prepend_silence_wav(src: Path, dst: Path, pad_sec: float, meta: Dict[str, An
 
 
 def _find_tts_file(tts_dir: Path, line_id: str, entry: Dict[str, Any]) -> Optional[Path]:
-    """Locate source TTS audio for line_id (never matching existing *_pad04s.wav)."""
+    """Locate source TTS audio for line_id (never matching existing padded *_padNNs.wav)."""
     for key in ("audio_path", "audio_ref", "tts_audio_ref"):
         val = entry.get(key)
         if isinstance(val, str) and val.strip():
             cand = tts_dir / Path(val.strip()).name
-            if cand.is_file() and "_pad04s" not in cand.stem:
+            if cand.is_file() and not _PADDED_STEM_RE.search(cand.stem):
                 return cand
     for ext in AUDIO_EXTS:
         cand = tts_dir / f"{line_id}{ext}"
@@ -116,7 +126,7 @@ def _find_tts_file(tts_dir: Path, line_id: str, entry: Dict[str, Any]) -> Option
         if p.is_file()
         and p.suffix.lower() in AUDIO_EXTS
         and line_id in p.stem
-        and "_pad04s" not in p.stem
+        and not _PADDED_STEM_RE.search(p.stem)
     )
     return matches[0] if matches else None
 
@@ -172,7 +182,7 @@ def prepare_tts(
                 )
 
             if is_s2v:
-                dst = padded_dir / f"{src.stem}_pad04s.wav"
+                dst = padded_dir / f"{src.stem}{_pad_suffix(pad_sec)}.wav"
                 prepend_silence_wav(src, dst, pad_sec, meta)
                 pad_meta = probe_audio(dst)
                 pad_dur = round(pad_meta["duration_sec"], 4)
@@ -332,6 +342,18 @@ def run_selftest() -> int:
         import preflight_gate as pg
         norm_d = pg._normalize_durations(json.loads((out_dir / "durations.json").read_text(encoding="utf-8")))
         rec("T8_preflight_durations_interop", set(norm_d.keys()) == {"L01", "L02", "L03"}, f"normalized={norm_d}")
+
+        # 9. Non-default pad_sec=0.50 derives the _pad05s filename suffix (not hardcoded _pad04s)
+        out_dir_05 = root / "out_pad05"
+        res05 = prepare_tts(tts_dir, pack, out_dir_05, pad_sec=0.50)
+        rows05 = {r["line_id"]: r for r in res05["manifest"]["s2v_trim_compensation_table"]}
+        pad05_errs = {k: abs((r["padded_duration_sec"] - r["orig_duration_sec"]) - 0.50) for k, r in rows05.items()}
+        rec(
+            "T9_pad05s_filename_from_pad_sec",
+            all(r["padded_file"].endswith("_pad05s.wav") for r in rows05.values())
+            and all(e <= 0.01 for e in pad05_errs.values()),
+            f"files={ {k: Path(r['padded_file']).name for k, r in rows05.items()} }, pad_errs={ {k: round(v, 5) for k, v in pad05_errs.items()} }",
+        )
 
     passed = sum(1 for _, ok, _ in checks if ok)
     print(f"=== tts_prep_v3 SELFTEST: {passed}/{len(checks)} PASS ===")
