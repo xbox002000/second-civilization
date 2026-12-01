@@ -1,7 +1,8 @@
-# ASSETS_MANIFEST — 第二次文明資產清單（v2, 2026-11-28）
+# ASSETS_MANIFEST — 第二次文明資產清單（v3, 2026-12-01）
 # 二進位資產不入 git；本清單記錄 ID／狀態／存放位置，存放位置以生產 VM ~/drama-line 為主。
-version: 2
-updated: 2026-11-28
+# v3 更新（Wave 0 OPT-04）：補錄 SM-CARD-1 阿嶼雙時期角色卡、SM-SCENE-1 溇港 3D scene.json；舊 EP-01 v1 資產標記為封存（ARCHIVED_EP01_V1，保留條目不刪除）。
+version: 3
+updated: 2026-12-01
 
 characters:
   - id: FANLI-MASTER-MODERN
@@ -18,12 +19,21 @@ characters:
     desc: 現代裝角色卡兩張（四視圖＋六表情細節列）及 OUTFIT-01 單視圖 H3 四槽基準組（CPU 無損裁切 cu／45L ＋ nano2 無疤 45R）
     status: LOCKED
     location: VM ~/drama-line/casting/master/ (原卡 fanli-modern-charactercard-main.png / -expressions.png；單視圖 fanli-modern-ref-cu.png / fanli-modern-ref-45L.png / fanli-modern-ref-45R.jpg)
-    note: 嚴守 V3：多格原卡永不直接餵入生成模型；EP-01 現代線 H3 對白鏡一律使用單視圖 ref 組（45R 右眉 100% 無疤，已過 QC-1 LOCKED）
+    note: 嚴守 V3：多格原卡永不直接餵入生成模型；現代線 H3 對白鏡一律使用單視圖 ref 組（45R 右眉 100% 無疤，已過 QC-1 LOCKED）
   - id: SYS-01
     desc: 系統人像定妝基準（Creator 豆包角色卡兩張 ＋ 9 張純 CPU 無損矩形裁切單視圖 PNG ＋ bible/anchors/SYS01.yaml）
     status: LOCKED
     location: VM ~/drama-line/casting/master/ (sys01-ref-front.png / -full-front.png / -full-profileL.png / -full-back.png / -34L-smile.png / -34L-neutral.png / -expr-R1C1-smile.png / -expr-R1C5-hesitate.png / -expr-R1C6-downcast.png；錨點檔 bible/anchors/SYS01.yaml)
     note: 簽名造型——黑色短鮑伯頭、素面黑羊毛大衣、深紅色粗針織圍巾、自然溫潤膚色。呈現路線已於 2026-11-28 經 SM-8（6/6 GO，12/24 Flow pts，0 CU）與 Spec v2.4（§C.4）正式切換為「AMD-05 v3 生成端主導＋後製精修」（Carrier A：nano2 單視角裁切 ref 保留灰棚底零去背 → Flow Omni i2v_first；嚴禁浮動面板／HUD 圓環／文字，受 SYS01_TEXT_PANEL_BAN 與 SYS01_PROJECTION_ANCHOR_REQ 雙閘把關）。嚴禁直接餵多格原卡、expressions R2C5（手持木物異常格）與 sys01-projection-look-ref.png。專屬聲線仍待試聽拍板（見 voices/SYS01-VOICE）。
+  - id: AYU-CHARCARD-DUAL-ERA
+    desc: 阿嶼（暫名）2022（28 歲蟹塘青年）／2026（約 32 歲工作室事業夥伴）雙時期角色卡與獨立視角表（SM-CARD-1 產出）
+    status: VERIFIED_WITH_NOTES
+    smoke_ref: SM-CARD-1
+    source_spec: docs/production/CHARACTER_SLATE_v1.md
+    report: docs/production/smoke-reports/SM-CARD-1-REPORT.md
+    blind_record: docs/production/smoke-reports/SM-CARD-1-BLIND.md
+    location: VM ~/drama-line/sm-card-1/ (同步自 ~/workspace/ep001-script/smoke-card1/：root-2022.jpg / view-45.jpg / view-profile.jpg [左側面] / view-back.jpg / view-expressions.jpg / root-2026.jpg / test-2022-pond.jpg / test-2026-studio.jpg / blind/)
+    note: 2026-12-01 SM-CARD-1 PASS（附註記），Flow 0 點、Colab 0 CU。身分錨鎖定：短黑髮、單眼皮、濃眉、挺直鼻梁、薄唇、長臉、健康小麥膚色、右臉頰嘴角斜上方小痣（以 root-2022.jpg 實圖落點為準）。獨立盲測（Gemini 4 Neon 零背景）4/4 判同一人且正確分出 2022／2026 兩時期組。註記：①右側（痣側）側面檔缺、量產前建議補拍；②表情列版式可重排；③正片只傳該鏡需要的單張視角圖、不疊傳，且工作室白板內容須於分鏡指定。
 
 outfits:
   - id: FANLI-OUTFIT-01
@@ -45,26 +55,37 @@ outfits:
 props:
   - id: PROP-SWORD-01
     desc: 范蠡春秋青銅越劍（圓首素柄、窄銅格、暗啞髹漆鞘、無銘文；佩左腰；三態：sheathed_hip／hand_on_hilt_ecu／unsheathed_1inch）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     location: VM ~/drama-line/casting/props/PROP-SWORD-01/ (規格見 docs/PROP_REGISTRY.md)
-    note: 錨定 fanli-outfit03-45.jpg 既有越劍外型；僅春秋線使用（EP-01 S00 / S13），現代線禁用實劍
+    note: 封存（EP-01 v1 學習件參考，原 S00 / S13 專用，保留條目不刪除）；錨定 fanli-outfit03-45.jpg 既有越劍外型；僅春秋線使用，現代線禁用實劍；M1 EP00 船棚樑下藏青銅短劍可作造型參考但須依 v3 重製包重新鎖定
   - id: PROP-SWORD-02
     desc: 越王禮制青銅賜劍（細密雲雷暗紋銅格、深漆禮鞘、無銘文無亮金；內侍雙手橫托於折疊玄黑素帛布上）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     location: VM ~/drama-line/casting/props/PROP-SWORD-02/ (規格見 docs/PROP_REGISTRY.md)
-    note: Creator 2026-11-28 拍板獨立建卡（方案 B）；僅 EP-01 S16a 捧劍特寫使用（不露臉、2.0s）
+    note: 封存（EP-01 v1 學習件參考，原僅 EP-01 v1 S16a 捧劍特寫使用，保留條目不刪除）；Creator 2026-11-28 拍板獨立建卡（方案 B）
   - id: PROP-BAMBOO-01
     desc: 春秋無字素面竹簡（展開 open／半捲 half_rolled 二態，100% 空白無墨無字，文字一律後製）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     location: VM ~/drama-line/casting/props/PROP-BAMBOO-01/ (規格見 docs/PROP_REGISTRY.md)
-    note: 用於 EP-01 S14b / S15a；春秋線專用
+    note: 封存（EP-01 v1 學習件參考，原用於 EP-01 v1 S14b / S15a，保留條目不刪除）；春秋線專用
   - id: PROP-COIN-01
     desc: 古銅方孔圓錢（直徑 3.8–4.5cm、右手持、錢面磨損不可讀；僅現代線，春秋古裝嚴禁）
-    status: PENDING  # P2：EP-01 0 鏡剛需，不擋開拍
+    status: PENDING  # P2：不擋開拍
     location: VM ~/drama-line/casting/props/PROP-COIN-01/ (規格見 docs/PROP_REGISTRY.md)
     note: V9 紅線——嚴禁裁切 fanli-modern-charactercard-expressions.png R2C2（錢面含可辨偽字「通寶」）
 
 locations:
+  - id: LOC-LOUGANG-3D-SCENE
+    desc: 湖州溇港水網蟹塘／船棚 3D blockout 場景母資產（ep00-lougang-smoke，scene.json 29 物件：內河汊口、兩岸蘆葦帶、船棚與樑下藏劍位、棚內桌、岸邊窄路、東側蟹塘與增氧機、靠岸木船；含三角度環境表、俯瞰站位圖與三顆寫實關鍵幀）
+    status: VERIFIED_WITH_WARN
+    smoke_ref: SM-SCENE-1
+    light_lock_id: LK-LOUGANG-DAWN-EAST
+    report: docs/production/smoke-reports/SM-SCENE-1-REPORT.md
+    location: VM ~/drama-line/lougang-scene.json 及 ~/drama-line/sm-scene-1/ (同步自 ~/workspace/ep001-script/smoke-scene1/：lougang-scene.json / env-shot-a/b/c.png / env-top.png / key-a/b/c.jpg / gen-a-omni.mp4 / gen-b-h3.mp4 / gen-c-omni.mp4)
+    note: 2026-12-01 SM-SCENE-1 PASS（附 Warn 一項），Flow 30 點、Colab 約 0.095 CU。地理錨為太湖南岸・湖州溇港水網（ADR-016，不虛構精確 GPS）。光源卡：清晨低角度東側晨光（sun [8, 3.5, 2]）、薄霧 fog 0.03（密度值）。木船為抵達時序在場、沉船後移除（per-shot 狀態）。Warn：key-c 牆面受光與蘆葦投影偏西，正片 C 向鏡位須明定東側晨光或重合成 key-c。固定機位驗證成立，不包含 SM-CAM-1 運鏡控制。
   - id: LOC-ALLEY-NIGHT
     desc: 藍調入夜窄巷（濕柏油、巷底暖黃路燈），DEMO-02／SM-8 場景母圖
     status: LOCKED
@@ -72,40 +93,46 @@ locations:
     location: VM ~/drama-line/demo02/loc/e3a9ae98-2106-4fc2-8e30-2bbaf65e4491_1.jpg (規格見 docs/LOCATION_REGISTRY.md)
   - id: LOC-TAIHU-NIGHT
     desc: 太湖夜岸蘆葦水濱（冷月暗墨水面、岸邊蘆葦、遠岸 3 點微小火把光點，零人物）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     light_lock_id: LK-TAIHU-NIGHT
     location: VM ~/drama-line/casting/scenes/LOC-TAIHU-NIGHT/loc-taihu-night.jpg (規格見 docs/LOCATION_REGISTRY.md)
-    note: EP-01 v0.3.3 S00 夜行按劍專用空景母圖
+    note: 封存（EP-01 v1 學習件參考，原 EP-01 v0.3.3 S00 夜行按劍專用空景母圖，保留條目不刪除）
   - id: LOC-TAIHU-DAWN
     desc: 太湖晨霧獨舟空座（冷藍灰破曉濃霧、素樸暗舊實木獨舟＋對面空座，零人物）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     light_lock_id: LK-TAIHU-MIST
     location: VM ~/drama-line/casting/scenes/LOC-TAIHU-DAWN/loc-taihu-dawn.jpg (規格見 docs/LOCATION_REGISTRY.md)
-    note: EP-01 S01 / S16b 及 DEMO-03 S0 共用空景母圖
+    note: 封存（EP-01 v1 學習件參考，原 EP-01 v1 S01 / S16b 及 DEMO-03 S0 共用空景母圖，保留條目不刪除）
   - id: LOC-TAIPEI-STREET-2022
     desc: 2022 台北陰天傍晚街頭騎樓與長椅（正反打雙角度 _main ＋ _rev，零人物、零可讀招牌）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     light_lock_id: LK-TAIPEI-DUSK22
     location: VM ~/drama-line/casting/scenes/LOC-TAIPEI-STREET-2022/ (loc-taipei-street-2022-main.jpg / -rev.jpg；規格見 docs/LOCATION_REGISTRY.md)
-    note: EP-01 SEG-02（S02–S04c）專用；|ΔL_bg|=0.87、|Δb_bg|=0.52
+    note: 封存（EP-01 v1 學習件參考，原 EP-01 v1 SEG-02 專用；現行 Canon 2022 落點已改為湖州溇港水網 ADR-016，保留條目不刪除；原 |ΔL_bg|=0.87、|Δb_bg|=0.52）
   - id: LOC-FANLI-STUDIO-26
     desc: 范蠡 2026 台北深夜小套房（系列常駐主場三角度：_desk / _window / _tabletop，右側預留 SYS-01 暗牆負形）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     light_lock_id: LK-STUDIO-NIGHT26
     location: VM ~/drama-line/casting/scenes/LOC-FANLI-STUDIO-26/ (loc-fanli-studio-26-desk.jpg / -window.jpg / -tabletop.jpg；規格見 docs/LOCATION_REGISTRY.md)
-    note: EP-01 SEG-03 / SEG-05（S06–S12, S17a–S19）常駐主場；3 角度全幀 |ΔL*|=14.42、上部暗牆跨度 1.36、blowout ≤ 0.02%
+    note: 封存（EP-01 v1 學習件參考，原 EP-01 v1 SEG-03 / SEG-05 專用；v3 改採 3D blockout 場景包制，保留條目不刪除；原 3 角度全幀 |ΔL*|=14.42、上部暗牆跨度 1.36、blowout ≤ 0.02%）
   - id: LOC-YUE-COURT
     desc: 春秋晚期越國朝堂大殿空座（素樸深暗實木方柱與木樑、蒲席空座與矮漆几、青銅燈暖琥珀微光，零人物零匾額）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     light_lock_id: LK-COURT-TORCH
     location: VM ~/drama-line/casting/scenes/LOC-YUE-COURT/loc-yue-court.jpg (規格見 docs/LOCATION_REGISTRY.md)
-    note: EP-01 SEG-04（S13 / S14a / S15b）；嚴守先秦春秋建築考據（無明清紅牆雕龍）
+    note: 封存（EP-01 v1 學習件參考，原 EP-01 v1 SEG-04 S13 / S14a / S15b 專用，保留條目不刪除；嚴守先秦春秋建築考據）
   - id: LOC-WENZHONG-GATE
     desc: 春秋晚期越國大夫文種府門與門內玄關（半開未上漆厚木府門、粗灰石階、壁燈暖火光露內室蒲席矮几，零人物零匾額）
-    status: LOCKED
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     light_lock_id: LK-COURT-TORCH
     location: VM ~/drama-line/casting/scenes/LOC-WENZHONG-GATE/loc-wenzhong-gate.jpg (規格見 docs/LOCATION_REGISTRY.md)
-    note: EP-01 SEG-04（S14b / S15a）；自 LOC-YUE-COURT 獨立拆卡以守 AMD-04，與大殿同鎖 LK-COURT-TORCH（|Δwhole_L|=0.33）
+    note: 封存（EP-01 v1 學習件參考，原 EP-01 v1 SEG-04 S14b / S15a 專用，保留條目不刪除；原與大殿同鎖 LK-COURT-TORCH，|Δwhole_L|=0.33）
 
 voices:
   - id: FANLI-VOICE-F
@@ -114,26 +141,36 @@ voices:
     location: VM ~/drama-line/voices/FANLI.yaml（repo 對應路徑：bible/voices/FANLI.yaml；參數與 voice_id 以該檔為準）
   - id: SYS01-VOICE
     desc: 系統專屬聲線（eleven_v4, stability 0.72 規格已備，待 Creator 試聽拍板）
-    status: PENDING  # P0-EP01（不擋 SM-8，擋 EP-01 Stage 1.5）
+    status: PENDING  # P0（不擋冒煙，擋重製版 Stage 1.5）
   - id: GOUJIAN-VOICE
-    desc: 越王勾踐客串聲線（EP-01 S13 單句 11 字，ElevenLabs Voice Library 待篩選）
-    status: PENDING  # P1
+    desc: 越王勾踐客串聲線（原 EP-01 v1 S13 單句 11 字，ElevenLabs Voice Library 待篩選）
+    status: ARCHIVED_EP01_V1
+    legacy_status: PENDING
+    note: 封存（EP-01 v1 學習件參考，保留條目不刪除）
   - id: WENZHONG-VOICE
-    desc: 文種客串聲線（EP-01 S15a 單句 12 字，ElevenLabs Voice Library 待篩選）
-    status: PENDING  # P1
+    desc: 文種客串聲線（原 EP-01 v1 S15a 單句 12 字，ElevenLabs Voice Library 待篩選）
+    status: ARCHIVED_EP01_V1
+    legacy_status: PENDING
+    note: 封存（EP-01 v1 學習件參考，保留條目不刪除）
   - id: WITNESS-DEMO03-VOICE
     desc: DEMO-03 巷口目擊婦人聲線（條件項：僅於獨立製作 DEMO-03 時啟用；跳過 DEMO-03 則 DROP/P2）
-    status: PENDING  # CONDITIONAL
+    status: ARCHIVED_EP01_V1
+    legacy_status: PENDING  # CONDITIONAL
+    note: 封存（EP-01 v1 / DEMO-03 時期條目，保留條目不刪除）
 
 audio_beds:
   - id: AUDIO-LIB-ROOMTONES
-    desc: 6 條 48kHz 共用環境音底床（alley_night_wet_48k［既有移入共用路徑］＋ 5 條新增：taihu_night_reed_48k / taihu_dawn_water_48k / taipei_street_crowd_48k / studio_night_hum_48k / ancient_hall_torch_48k）
-    status: LOCKED
+    desc: 6 條 48kHz 共用環境音底床（alley_night_wet_48k［既有移入共用路徑］＋ 5 條 EP-01 v1 新增：taihu_night_reed_48k / taihu_dawn_water_48k / taipei_street_crowd_48k / studio_night_hum_48k / ancient_hall_torch_48k）
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     location: VM ~/drama-line/audio_lib/roomtone/ (生成腳本 tools/make_ep01_audio_lib.py，純 CPU 48kHz 16-bit PCM)
+    note: 封存（EP-01 v1 學習件批次，保留條目不刪除；不含台北街景之通用水岸／室內底床可於 v3 重製線依需要複用）
   - id: AUDIO-LIB-SFX
-    desc: 共用環境／動作 Foley（s00_sword_draw_1inch_48k.wav［新增］＋ distant_scooter_alarm_chirp.wav ＋ sys01_glitch_ignition_pulse.wav）
-    status: LOCKED
+    desc: 共用環境／動作 Foley（s00_sword_draw_1inch_48k.wav［EP-01 v1 新增］＋ distant_scooter_alarm_chirp.wav ＋ sys01_glitch_ignition_pulse.wav）
+    status: ARCHIVED_EP01_V1
+    legacy_status: LOCKED
     location: VM ~/drama-line/audio_lib/sfx/
+    note: 封存（EP-01 v1 學習件批次，保留條目不刪除；通用音效如 sys01_glitch_ignition_pulse.wav 可於 v3 複用）
 
 productions:
   - id: DEMO-01
@@ -152,3 +189,11 @@ productions:
     desc: AMD-05 v3 SYS-01 生成端主導全息投影冒煙驗證（4.032s Flow Omni i2v_first，12/24 pts，0 CU，6/6 GO/PASS）
     status: VERIFIED
     location: VM ~/drama-line/sm8/SM8_t1.mp4（報告 sm8/SM8_RESULT.md，已同步 docs/memos/SM8_RESULT.md）
+  - id: SM-CARD-1
+    desc: v3 冒煙——阿嶼 2022／2026 雙時期角色卡＋雙測試鏡＋AI Studio 獨立盲測（Flow 0 點、Colab 0 CU，PASS 附註記）
+    status: VERIFIED_WITH_NOTES
+    location: VM ~/drama-line/sm-card-1/（報告 docs/production/smoke-reports/SM-CARD-1-REPORT.md；盲測紀錄 docs/production/smoke-reports/SM-CARD-1-BLIND.md）
+  - id: SM-SCENE-1
+    desc: v3 冒煙——湖州溇港 3D 場景包（lougang-scene.json 29 物件）三鏡全鏈（A/C Omni、B H3 Ref2VA，Flow 30 點、Colab 約 0.095 CU，PASS 附 Warn 一項）
+    status: VERIFIED_WITH_WARN
+    location: VM ~/drama-line/sm-scene-1/ 與 ~/drama-line/lougang-scene.json（報告 docs/production/smoke-reports/SM-SCENE-1-REPORT.md）
