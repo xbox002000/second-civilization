@@ -1,0 +1,60 @@
+# bible/anchors/MANAGER.yaml — 平台經理跨鏡身分錨點唯一準據（v3 / 2026-12-02）
+# 依據：scripts/EP01_HYBRID_STYLE_DRAFT_v2.md (LOCKED) + docs/production/CHARACTER_SLATE_v1.md
+char_id: MANAGER
+name_zh: 平台經理（算力平台程序執行層）
+status: VERIFIED_WITH_NOTES
+verified_date: "2026-12-02"
+canonical_age_band: "38-42 歲台灣都會企業高階主管男子（劇本依據：高端酒局舉杯、落地窗致電趙處查消防用電；具體容貌為 2026-12-02 提案定妝）"
+identity_master: casting/manager/root.jpg
+single_view_refs:
+  front_root: casting/manager/root.jpg
+  angle_45R: casting/manager/view-45R.jpg      # 朝畫面右（EP01 S49/S51/S52/S53/S54 預設朝向，清晰顯示眼鏡＋左下巴小痣）
+  angle_45L: casting/manager/view-45L.jpg      # 朝畫面左
+  profile_R: casting/manager/view-profileL.jpg # 實圖為右側面（朝畫面右，以 view-45R 3/4 幀避開正臉過濾衍生，檔名維持生成紀錄）
+pending_followup_views:
+  - "view-back.jpg（遇 Flow PUBLIC_ERROR_UNUSUAL_ACTIVITY WAF 403 依紀律即時止步，不阻擋 EP-01 全正面/右45°/側面鏡，待冷卻後補拍）"
+  - "view-expressions.jpg（同上，待 Flow WAF 冷卻後補拍）"
+
+anchors:
+  - anchor_id: ANC-MANAGER-01
+    name: 左下巴嘴角下方暗褐小痣（實圖落點鎖定）
+    category: permanent_anatomical
+    applies_to_eras: ["2026"]
+    applies_to_outfits: ["MANAGER-SUIT"]
+    spec:
+      anatomical_side: left_lower_chin_below_mouth_corner
+      screen_side_frontal: viewer_right
+      appearance: "細小清晰褐色圓點小痣，位於解剖學左下巴嘴角斜下方（正面圖畫面右側）；於 root / 45R / 45L 三視角皆穩定在位"
+    visibility_by_scale:
+      required_visible: ["CU", "ECU", "MCU"]
+      optional_in: ["MS", "MLS", "WS", "OTS"]
+    qc_gate_key: age_id
+    prompt_en_positive: "small distinct brown mole on his anatomical left lower chin below the left corner of his mouth (viewer's right)"
+
+  - anchor_id: ANC-MANAGER-02
+    name: 霧面鐵灰鈦金屬細半框矩形眼鏡＋俐落側分黑短髮（提案定妝）
+    category: permanent_accessory_and_silhouette
+    applies_to_eras: ["2026"]
+    applies_to_outfits: ["MANAGER-SUIT"]
+    spec:
+      glasses: "極簡霧面深鐵灰（gunmetal）細鈦金屬半框矩形眼鏡，透明無反光遮眼鏡片"
+      hair: "乾淨俐落黑色短側分頭（解剖學右側分線向右梳整），雙側鬢角修剪俐落、乾淨無鬍渣"
+    forbidden_in_anchor: ["粗黑膠框眼鏡", "太陽眼鏡", "無眼鏡（除非劇本明確脫鏡）", "凌亂長髮", "油膩反光濾鏡肌"]
+    qc_gate_key: costume_4pt
+    prompt_en_positive: "40-year-old Taiwanese corporate executive man, neatly groomed short black side-parted hair with clean taper, clean-shaven with sharp jawline, wearing minimalist thin matte gunmetal titanium half-rim rectangular glasses"
+
+  - anchor_id: ANC-MANAGER-03
+    name: 深炭灰羊毛商務西裝＋素白襯衫＋深藍灰絲質領帶（MANAGER-SUIT，提案定妝）
+    category: permanent_costume
+    applies_to_eras: ["2026"]
+    applies_to_outfits: ["MANAGER-SUIT"]
+    spec:
+      suit: "剪裁俐落深炭灰素面羊毛商務西裝外套（無胸章、無口袋巾花紋、無可讀商標）"
+      shirt_and_tie: "挺括純白襯衫配低飽和深藍灰素面絲質領帶"
+    forbidden_in_anchor: ["亮面浮誇禮服", "品牌標誌徽章", "花紋領帶", "休閒 T 恤"]
+    qc_gate_key: costume_4pt
+    prompt_en_positive: "tailored dark charcoal wool business suit jacket over a crisp plain white dress shirt and muted dark slate-navy silk tie, no lapel pin, unbranded"
+
+usage_rules:
+  - "EP-01 S49/S51/S52 非 S2V 鏡一律單張引用 MANAGER-VIEW-45R（朝畫面右，對齊 SEG-06 軸線）；嚴禁疊傳多張人臉圖。"
+  - "Wan S2V 對白鏡（S53/S54）依 Spec v3.2 §1.2 不疊傳角色圖，於 Stage 3 關鍵幀合成階段以 MANAGER-VIEW-45R / MANAGER-PROFILE-R 鑄造首幀並過 QC-1。"

@@ -1,0 +1,24 @@
+light_lock_id: LK-WEST-SERVER-NIGHT
+scene_id: LOC-WEST-SERVER-NIGHT
+time_of_day: 2026 深夜（城西工業區死機房，門外微濕夜路）
+script_segments:
+- SEG-03
+- SEG-04
+- SEG-05
+blockout_sun_vec:
+- -9
+- 3.5
+- 2
+key_light_direction: Cool sodium-blue night exterior spill & car headlight sweep entering
+  from screen-left (-X) half-open rusted iron roller shutter
+fill_light: Dim overhead warm amber tungsten work-lamp (2800-3100K) hanging over Lao
+  Zhou's right-side desk; dynamic console/rack practical bounce shifting crimson failure
+  (SEG-04) -> amber -> full emerald green (SEG-05)
+palette_3pt:
+- 潮濕水泥暗灰與積塵深鋼機櫃
+- 左側門口冷藍夜光溢入
+- 右側工作桌昏暗暖琥珀光／機櫃紅轉綠指示光
+forbidden:
+- 潔淨無塵科技大廠機房
+- 明亮均勻日光燈全開（直到 S45 總閘拉下才全面點亮機櫃指示燈與頂燈）
+- 未授權現代標牌文字

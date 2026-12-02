@@ -1,0 +1,24 @@
+char_id: LAOZHOU
+status: LOCKED
+locked_date: "2026-12-02"
+voice_name: LAOZHOU-VOICE-A3
+voice_id: 6aKqOI4JPvkKFj0EClPb
+provider: ElevenLabs
+model_id: eleven_v4
+voice_settings:
+  stability: 0.65
+  similarity_boost: 0.75
+  use_speaker_boost: true
+output_format: mp3_44100_128
+design_prompt: "A 54-year-old Taiwanese working-class man who runs an old industrial server room, speaking Taiwanese Mandarin with a weathered, slightly gravelly low-mid voice and natural Taiwanese accent. Blunt, tired, guarded and stubborn, authentic everyday working-man cadence, not theatrical."
+acceptance:
+  script:
+    four_words: "垃圾分類記得做好，星期三見。企業合作請聯絡我們，危險的動作不要做。"
+    ep01_lines: "舊卡跑不動新模型。別拿我當炮灰。試？我上次試，試掉半條命。那是淘汰的——全開？他們明天就——"
+  audition_files:
+    - "~/drama-line/voices/ep01_supporting/laozhou/LAOZHOU_A3.mp3"
+  history: "2026-12-02 透過 ElevenLabs Voice Design（eleven_ttv_v3）雙方向 6 組候選（A1–A3 / B1–B3）逐組試聽評分，A3 以 94/100 勝出定版；原 Stage 3 暫代聲線 FANLI-CAND-G 已汰除未轉正。"
+  pronunciation_notes: "四詞（垃圾 lè-sè／星期 xīng-qī／企業 qì-yè／危險 wéi-xiǎn）台灣讀音精準通過；略帶微啞滄桑口氣、咬字紮實，貼合 53 歲城西機房實務派老闆設定。"
+rules:
+  - "模型升級視同換聲，須重跑驗收稿回歸試聽並經簽核才可變更 model_id 或參數。"
+  - "同一角色嚴禁混用其他引擎或聲線。"

@@ -2,7 +2,7 @@
 # 二進位資產不入 git；本清單記錄 ID／狀態／存放位置，存放位置以生產 VM ~/drama-line 為主。
 # v3 更新（Wave 0 OPT-04）：補錄 SM-CARD-1 阿嶼雙時期角色卡、SM-SCENE-1 溇港 3D scene.json；舊 EP-01 v1 資產標記為封存（ARCHIVED_EP01_V1，保留條目不刪除）。
 version: 3
-updated: 2026-12-01
+updated: 2026-12-02
 
 characters:
   - id: FANLI-MASTER-MODERN
@@ -34,6 +34,20 @@ characters:
     blind_record: docs/production/smoke-reports/SM-CARD-1-BLIND.md
     location: VM ~/drama-line/sm-card-1/ (同步自 ~/workspace/ep001-script/smoke-card1/：root-2022.jpg / view-45.jpg / view-profile.jpg [左側面] / view-back.jpg / view-expressions.jpg / root-2026.jpg / test-2022-pond.jpg / test-2026-studio.jpg / blind/)
     note: 2026-12-01 SM-CARD-1 PASS（附註記），Flow 0 點、Colab 0 CU。身分錨鎖定：短黑髮、單眼皮、濃眉、挺直鼻梁、薄唇、長臉、健康小麥膚色、右臉頰嘴角斜上方小痣（以 root-2022.jpg 實圖落點為準）。獨立盲測（Gemini 4 Neon 零背景）4/4 判同一人且正確分出 2022／2026 兩時期組。註記：①右側（痣側）側面檔缺、量產前建議補拍；②表情列版式可重排；③正片只傳該鏡需要的單張視角圖、不疊傳，且工作室白板內容須於分鏡指定。
+  - id: LAOZHOU-CHARCARD-2026
+    desc: 老周（城西機房老闆，52–55 歲）2026 角色卡與獨立單視角組（root / 45L / 45R / profile / back / expressions）＋ bible/anchors/LAOZHOU.yaml
+    status: LOCKED
+    source_spec: docs/production/CHARACTER_SLATE_v1.md
+    report: docs/production/ASSET_COMPLETE_EP01_REPORT.md
+    location: VM ~/drama-line/casting/laozhou/ (root.jpg / view-45L.jpg / view-45R.jpg / view-profileR.jpg [左側面實圖] / view-back.jpg / view-expressions.jpg；錨點檔 bible/anchors/LAOZHOU.yaml)
+    note: 2026-12-02 gflow nano2 靜圖生成（Flow 0 點、Colab 0 CU）並逐張目視 QC-1 PASS。身分錨鎖定：花白兩鬢短平頭、風霜小麥膚質與皺紋、右下巴嘴角下方暗褐立體小痣（實圖落點）、褪色微塵深藍工裝夾克配舊深灰圓領 T 恤。非 S2V 鏡單張引用 view-45L.jpg，嚴禁餵入 view-expressions.jpg 多格圖。
+  - id: MANAGER-CHARCARD-2026
+    desc: 平台經理（38–42 歲都會高階主管）2026 角色卡核心四單視角（root / 45R / 45L / profile）＋ bible/anchors/MANAGER.yaml
+    status: VERIFIED_WITH_NOTES
+    source_spec: docs/production/CHARACTER_SLATE_v1.md
+    report: docs/production/ASSET_COMPLETE_EP01_REPORT.md
+    location: VM ~/drama-line/casting/manager/ (root.jpg / view-45R.jpg / view-45L.jpg / view-profileL.jpg [右側面實圖，以 45R 3/4 幀衍生避開正臉過濾]；錨點檔 bible/anchors/MANAGER.yaml)
+    note: 2026-12-02 gflow nano2 靜圖生成（Flow 0 點、Colab 0 CU）並逐張目視 QC-1 PASS。身分錨鎖定：俐落側分黑短髮、霧面鐵灰鈦金屬細半框矩形眼鏡、左下巴嘴角下方褐色小痣、深炭灰羊毛西裝配白襯衫與深藍灰絲質領帶。註記：view-back.jpg 與 view-expressions.jpg 遇 Flow PUBLIC_ERROR_UNUSUAL_ACTIVITY（HTTP 403 WAF）依紀律即時止步待冷卻補拍；現有四單視角已完整覆蓋 EP-01 全 5 鏡（S49/S51/S52/S53/S54，均朝畫面右），不阻擋開拍。
 
 outfits:
   - id: FANLI-OUTFIT-01
@@ -86,6 +100,34 @@ locations:
     report: docs/production/smoke-reports/SM-SCENE-1-REPORT.md
     location: VM ~/drama-line/lougang-scene.json 及 ~/drama-line/sm-scene-1/ (同步自 ~/workspace/ep001-script/smoke-scene1/：lougang-scene.json / env-shot-a/b/c.png / env-top.png / key-a/b/c.jpg / gen-a-omni.mp4 / gen-b-h3.mp4 / gen-c-omni.mp4)
     note: 2026-12-01 SM-SCENE-1 PASS（附 Warn 一項），Flow 30 點、Colab 約 0.095 CU。地理錨為太湖南岸・湖州溇港水網（ADR-016，不虛構精確 GPS）。光源卡：清晨低角度東側晨光（sun [8, 3.5, 2]）、薄霧 fog 0.03（密度值）。木船為抵達時序在場、沉船後移除（per-shot 狀態）。Warn：key-c 牆面受光與蘆葦投影偏西，正片 C 向鏡位須明定東側晨光或重合成 key-c。固定機位驗證成立，不包含 SM-CAM-1 運鏡控制。
+  - id: LOC-STUDIO-2026-NIGHT
+    desc: 2026 深夜工作室 v3 3D blockout 場景包（scene.json 25 物件：後牆 2026-11 白板排程表、阿嶼主工作桌＋紅字雙螢幕＋手機＋2022 舊作業本壓咖啡杯、范蠡側桌、右上方暖頂燈、三角度環境表＋俯瞰站位圖）
+    status: LOCKED
+    light_lock_id: LK-STUDIO-2026-NIGHT
+    report: docs/production/ASSET_COMPLETE_EP01_REPORT.md
+    location: VM ~/drama-line/scenes/LOC-STUDIO-2026-NIGHT/ (scene.json / LK-STUDIO-2026-NIGHT.yaml / env-shot-a/b/c.png / env-top.png；光源卡同步於 bible/scenes/LK-STUDIO-2026-NIGHT.yaml)
+    note: 2026-12-02 以 VM ~/tools/blockout 建模並驗證渲染（Flow 0 點、Colab 0 CU）；供 EP-01 SEG-01/SEG-02 使用。光向鎖定：sun [-6, 4.5, 2] 左側螢幕冷藍白＋紅屏反光、右上方微暖頂燈補光。
+  - id: LOC-WEST-SERVER-NIGHT
+    desc: 2026 城西死機房深夜室內＋半開鐵門 v3 3D blockout 場景包（scene.json 29 物件：左側半開生鏽鐵捲門、兩排 6 座舊伺服器機櫃含最舊機櫃背板舊接口、雙總電源閘箱、監控控制台螢幕、老周側桌學費單＋結算函疊＋上方鎢絲工作燈、三角度環境表＋俯瞰站位圖）
+    status: LOCKED
+    light_lock_id: LK-WEST-SERVER-NIGHT
+    report: docs/production/ASSET_COMPLETE_EP01_REPORT.md
+    location: VM ~/drama-line/scenes/LOC-WEST-SERVER-NIGHT/ (scene.json / LK-WEST-SERVER-NIGHT.yaml / env-shot-a/b/c.png / env-top.png；光源卡同步於 bible/scenes/LK-WEST-SERVER-NIGHT.yaml)
+    note: 2026-12-02 以 VM ~/tools/blockout 建模並驗證渲染（Flow 0 點、Colab 0 CU）；供 EP-01 SEG-03/SEG-04/SEG-05 使用。光向鎖定：sun [-9, 3.5, 2] 左側門口冷藍夜光溢入、右側工作桌上方昏暗暖琥珀燈。
+  - id: LOC-BANQUET-HALL-NIGHT
+    desc: 2026 高端酒局包廂＋落地窗夜景 v3 3D blockout 場景包（scene.json 27 物件：白桌布圓桌＋酒杯＋震動手機、左上方暖琥珀水晶吊燈、右側大面落地窗框與遠處都會夜景天際線、餐桌／窗邊雙站位標記、三角度環境表＋俯瞰站位圖）
+    status: LOCKED
+    light_lock_id: LK-BANQUET-HALL-NIGHT
+    report: docs/production/ASSET_COMPLETE_EP01_REPORT.md
+    location: VM ~/drama-line/scenes/LOC-BANQUET-HALL-NIGHT/ (scene.json / LK-BANQUET-HALL-NIGHT.yaml / env-shot-a/b/c.png / env-top.png；光源卡同步於 bible/scenes/LK-BANQUET-HALL-NIGHT.yaml)
+    note: 2026-12-02 以 VM ~/tools/blockout 建模並驗證渲染（Flow 0 點、Colab 0 CU）；供 EP-01 SEG-06 使用。光向鎖定：sun [-5, 7, 2] 左上方暖琥珀吊燈主光、右側落地窗冷藍城市夜景反光。
+  - id: LOC-WEST-SERVER-EXT-DAWN
+    desc: 2026 城西機房外清晨水龍頭＋水泥台階獨處戲 v3 3D blockout 場景包（scene.json 12 物件：機房水泥外立面與鐵捲門連戲、外牆金屬水龍頭與洗手槽、三級濕冷水泥台階、單一范蠡獨處站／坐位標記、三角度環境表＋俯瞰站位圖）
+    status: LOCKED
+    light_lock_id: LK-WEST-SERVER-DAWN
+    report: docs/production/ASSET_COMPLETE_EP01_REPORT.md
+    location: VM ~/drama-line/scenes/LOC-WEST-SERVER-EXT-DAWN/ (scene.json / LK-WEST-SERVER-DAWN.yaml / env-shot-a/b/c.png / env-top.png；光源卡同步於 bible/scenes/LK-WEST-SERVER-DAWN.yaml)
+    note: 2026-12-02 以 VM ~/tools/blockout 建模並驗證渲染（Flow 0 點、Colab 0 CU）；供 EP-01 SEG-07 M1 獨處戲使用（嚴格單人、零阿嶼零 SYS-01）。光向鎖定：sun [9, 3.2, 2] 右側東方地平線冷藍灰破曉晨光。
   - id: LOC-ALLEY-NIGHT
     desc: 藍調入夜窄巷（濕柏油、巷底暖黃路燈），DEMO-02／SM-8 場景母圖
     status: LOCKED
@@ -139,9 +181,26 @@ voices:
     desc: ElevenLabs F・胸腔共鳴（eleven_v4, stability 0.65）
     status: LOCKED
     location: VM ~/drama-line/voices/FANLI.yaml（repo 對應路徑：bible/voices/FANLI.yaml；參數與 voice_id 以該檔為準）
-  - id: SYS01-VOICE
-    desc: 系統專屬聲線（eleven_v4, stability 0.72 規格已備，待 Creator 試聽拍板）
-    status: PENDING  # P0（不擋冒煙，擋重製版 Stage 1.5）
+  - id: SYS01-VOICE-C
+    desc: 系統專屬聲線 C・甜美沉穩台灣女聲（eleven_v4, stability 0.72, voice_id TxMTMY8C92RWqbwiUZAk；2026-11-28 Creator 拍板鎖定，2026-12-02 帳務同步入 repo）
+    status: LOCKED
+    location: VM ~/drama-line/bible/voices/SYS01.yaml（repo 對應路徑：bible/voices/SYS01.yaml）
+  - id: AYU-VOICE-A3
+    desc: 阿嶼專屬聲線 A3・32 歲台灣科技創業夥伴男聲（eleven_v4, stability 0.58, voice_id hjSECTd7wQP4g7CVqAoU；6 候選四詞＋實詞盲聽評分 93/100 鎖定）
+    status: LOCKED
+    location: VM ~/drama-line/voices/ep01_supporting/ayu/AYU_A3.mp3（repo 對應路徑：bible/voices/AYU.yaml）
+  - id: LAOZHOU-VOICE-A3
+    desc: 老周專屬聲線 A3・53 歲滄桑微啞台灣機房老闆男聲（eleven_v4, stability 0.65, voice_id 6aKqOI4JPvkKFj0EClPb；6 候選四詞＋實詞盲聽評分 94/100 鎖定）
+    status: LOCKED
+    location: VM ~/drama-line/voices/ep01_supporting/laozhou/LAOZHOU_A3.mp3（repo 對應路徑：bible/voices/LAOZHOU.yaml）
+  - id: MANAGER-VOICE-A2
+    desc: 平台經理專屬聲線 A2・40 歲冷靜克制台北都會高階主管男中音（eleven_v4, stability 0.72, voice_id dYZrMJ8V86eVlYgAbnmC；6 候選四詞＋實詞盲聽評分 94/100 鎖定）
+    status: LOCKED
+    location: VM ~/drama-line/voices/ep01_supporting/manager/MANAGER_A2.mp3（repo 對應路徑：bible/voices/MANAGER.yaml）
+  - id: CS-PHONE-VOICE-A2
+    desc: 平台客服電話專屬聲線 A2・28 歲台灣客服專線平淡機械女聲（eleven_v4, stability 0.82, voice_id xm61zUVTqrjbALUcp9lZ；6 候選四詞＋實詞盲聽評分 91/100 鎖定）
+    status: LOCKED
+    location: VM ~/drama-line/voices/ep01_supporting/cs_phone/CS_PHONE_A2.mp3（repo 對應路徑：bible/voices/CS_PHONE.yaml）
   - id: GOUJIAN-VOICE
     desc: 越王勾踐客串聲線（原 EP-01 v1 S13 單句 11 字，ElevenLabs Voice Library 待篩選）
     status: ARCHIVED_EP01_V1

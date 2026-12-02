@@ -1,0 +1,22 @@
+light_lock_id: LK-WEST-SERVER-DAWN
+scene_id: LOC-WEST-SERVER-EXT-DAWN
+time_of_day: 2026 清晨微光（破曉剛亮，城西機房外空地，獨處戲）
+script_segments:
+- SEG-07
+blockout_sun_vec:
+- 9
+- 3.2
+- 2
+key_light_direction: Soft cool blue-grey early dawn daylight coming low from screen-right
+  east horizon (+X, 6500-7200K)
+fill_light: Muted wet concrete open-sky shadow fill on left (-X); crisp specular glint
+  on cold water droplets and damp concrete steps; zero harsh direct golden sunrise
+  glare
+palette_3pt:
+- 淡青灰破曉晨天光
+- 濕冷炭灰水泥牆與台階
+- 墨黑大衣與米白紙本帳本／墨筆
+forbidden:
+- 任何阿嶼或 SYS-01 身影／投影（嚴守 M1 獨處戲規範）
+- 刺眼橘黃正午／暖日出直射過曝
+- 可讀建築廣告招牌

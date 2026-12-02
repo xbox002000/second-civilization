@@ -1,0 +1,24 @@
+char_id: AYU
+status: LOCKED
+locked_date: "2026-12-02"
+voice_name: AYU-VOICE-A3
+voice_id: hjSECTd7wQP4g7CVqAoU
+provider: ElevenLabs
+model_id: eleven_v4
+voice_settings:
+  stability: 0.58
+  similarity_boost: 0.75
+  use_speaker_boost: true
+output_format: mp3_44100_128
+design_prompt: "A 32-year-old Taiwanese Mandarin male tech startup partner with an earnest, expressive mid-register voice and natural Taipei accent. Urgent and emotionally honest under pressure, slightly rough-edged when anxious, natural everyday Taiwanese pronunciation, not a broadcaster."
+acceptance:
+  script:
+    four_words: "垃圾分類記得做好，星期三見。企業合作請聯絡我們，危險的動作不要做。"
+    ep01_lines: "四十八小時？明早交不出貨，賠錢、除名，一起來！買！多少都買——不買？明早我破產！周叔，就試一次——老范。這次……你真算錯了。不夠。還是不夠！"
+  audition_files:
+    - "~/drama-line/voices/ep01_supporting/ayu/AYU_A3.mp3"
+  history: "2026-12-02 透過 ElevenLabs Voice Design（eleven_ttv_v3）雙方向 6 組候選（A1–A3 / B1–B3）逐組試聽評分，A3 以 93/100 勝出定版；原 Stage 3 暫代聲線 FANLI-CAND-E 已汰除未轉正。"
+  pronunciation_notes: "四詞（垃圾 lè-sè／星期 xīng-qī／企業 qì-yè／危險 wéi-xiǎn）台灣國語自然通過；高壓急迫與絕望轉折層次分明，與 FANLI-CAND-F 低沉胸腔聲線形成清晰音域區隔。"
+rules:
+  - "模型升級視同換聲，須重跑驗收稿回歸試聽並經簽核才可變更 model_id 或參數。"
+  - "同一角色嚴禁混用其他引擎或聲線。"
