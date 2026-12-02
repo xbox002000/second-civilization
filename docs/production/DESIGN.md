@@ -7,7 +7,7 @@
 > **執行環境**：Debian 12 VM（4 vCPU / 16GB RAM / 49GB 磁碟，剩餘約 42GB，試用壽命 ~90 天）、`python3 3.11`、`ffmpeg 5.1.9`、`git 2.39`、Docker、本機 `comfy-colab-kit` 閘道（`localhost:8080`）、本機 `gflow-cli v0.107.0`（自動化驅動 Google Flow，保留瀏覽器操作為備援）、ElevenLabs HTTPS API（VM 直呼，不需 GPU）  
 > **v1.4 修訂紀錄（2026-11-27，依 Creator 2026-11-27 裁示）**：(1) **V1.4-01 對齊 ADR-002 拆分階段**：將 P0 8 支系統腳本由開拍前拆為「Phase 3 半自動先跑通 EP001／Phase 5 市場驗證後系統化自動化」，並鎖定減法紀律（不導入 Toonflow／LocalMiniDrama、不買 Kling 訂閱、不預訓 LoRA）；(2) **V1.4-02 六層輕量資產銀行**：`bible/` 擴充為身分／服裝／場景／道具／聲音／負參考六目錄，新增 `bible/assets_manifest.yaml` 譜系表、`@ASSET_ID` 顯式引用與「Creator 本人肖像原型資料治理條款」（Phase 3 採 Just-In-Time 僅建 EP001 最小集規格）；(3) **V1.4-03 預演邊界與 H3 降本備案**：明文寫死階段 3.5 LTX 預演不驗口型、同步標記 `LIP_SENSITIVE` 正臉特寫鏡、新增 H3 同引擎降清（`544×960`）挑片→升頻備案與 Phase 5 開源口型節點備案；(4) **V1.4-04 基準校準、H3 合規登錄與觀察門檻**：更新 Flow 1,050 點／ElevenLabs Starter 40,000 字・10 槽實測基準，登錄 H3 地域授權灰區並載明 Creator 2026-11-27 裁示照原設計使用（附事實併記），增訂 12/05 雙重受阻 Kling 按量 API 備援觸發條件，以及 LoRA 與 LTX-2.5 觀察門檻。  
 > **v1.3 變更摘要（聲音策略翻轉，不推翻 v1.2 影像產線）**：(1) **聲音總策略定案翻轉**：全部對白改由 **ElevenLabs（`eleven_v4`）＋ Voice Design 全合成聲線**逐句 TTS 配音（不用真人配音、不用創作者錄音），Veo 3.1／MiniMax H3 原生音訊僅保留環境聲／音效／音樂層、原生人聲於組裝時捨棄，並寫入台灣讀音盲聽實測與口型貼合取捨標準；(2) **新增角色聲線資產規格**：擴充 `bible/voices/{char_id}.yaml`（含 `voice_id`、`model_id`、生成參數、發音修正表、驗收紀錄）與 Voice Design 抽樣＋驗收稿一票否決定版流程（模型升級視同換聲須回歸試聽）；(3) **新增 `tts_batch_runner.py`（P0）與 TTS 成本模型**：VM 直呼 ElevenLabs API 逐句生成並對齊 `shot_id`（API key 存 VM `~/.secrets/` 絕不進 repo），第 8 章併入每集 ≈US$0.056（含重抽 <US$0.5）與訂閱方案費用；(4) **建立 TTS 備援梯隊**：原退回軌改制為「ElevenLabs v4 → 備選 1 Fish Audio（須先過四詞驗收）→ 備選 2 CosyVoice 3 Colab 自架（Apache-2.0）→ 保底 Azure zh-TW」，並載明 MiniMax 0/4 台灣讀音淘汰紀錄；(5) **修訂 5.3 節 MVP 校準、9.1 節未查證風險與 9.2 節決策 3 定案**：新增 EP001 開拍前硬門檻「主角聲線定版驗收」、刪除 Veo/H3 音色落差 A/B 改為「TTS 對白與畫面口型／表演貼合度評分」、於 9.2 節新增創作者前置必辦「ElevenLabs 帳號註冊與 API key 取得」，並將未查證項如實載入風險表。  
-> **v1.2 / v1.1 既有保留**：獨立新帳號通路定案（決策 1）、`gflow-cli` 自動化批次佇列、階段 3.5 低成本動態預演（Animatic）、`yield_log.jsonl` 動態抽卡倍率 $N$、批次啟動前成本護欄、`visual_qc_helper.py` 四維首幀自動比對、Veo 3.1 Lite-only 退役應變（2026-12-05 起）與 H3 Ref2V 補位、9:16 目標解析度與耗時校準、`.ass` 跨鏡與超窗規格。
+> **v1.2 / v1.1 既有保留**：獨立新帳號通路定案（決策 1）、`gflow-cli` 自動化批次佇列、階段 3.5 低成本動態預演（Animatic）、`yield_log.jsonl` 動態抽卡倍率 $N$、批次啟動前成本護欄、`visual_qc_helper.py` 四維首幀自動比對、Veo 3.1 Lite-only 退役應變【已封存，見 §8.2C】與 H3 Ref2V 補位、9:16 目標解析度與耗時校準、`.ass` 跨鏡與超窗規格。
 > **v1.5 修訂總綱（2026-12-01，工作流 v3 定版＋六支冒煙結案定稿；本節十項已於 2026-12-01 織入正文各節，本節保留為修訂索引，分鏡層細節以 `STORYBOARD-SPEC-V3.md` v3.2 為準）**：(1) **工作流升 v3**：核心增補＝場面級連貫層（資產前置、3D 場景資產、關鍵幀先行、QC-S），幀級不變量閘門沿用；(2) **資產銀行增層**：場景資產改 3D 母檔制（blockout `scene.json` 為母資產，環境表／站位圖／構圖幀為渲染衍生物）；角色資產增「全角色卡令」（含客串）與四步鎖卡（根肖像→獨立視角表→場景測試鏡→獨立盲測，身分錨以根肖像實圖落點為準）及根圖不疊傳規則；(3) **引擎路由修訂**：對白特寫 H3 Ref2VA 改「關鍵幀先行」、廢止參考圖直驅；**嘴型主線定案 Wan S2V**（聲音先行：TTS 定版→音訊驅動；閘道 profile `wan-s2v` 禁 `--highvram`；吞吐約每成品秒 7 分鐘、對白鏡夜間批次），**LTX Dub-It 不採用**（不吃外部 TTS 音檔、會重配聲線），H3 原生對白降短句備援；**草稿層 pi-H3 FL2VA 轉正**（草稿挑片與首尾幀銜接，預設 4-step，實測約 3.6–3.7 倍加速；不進對白線；草稿漸亮漂移、光線判讀以全步數版為準）；previs 工具化為 blockout（CLI 驅動、`scene.json` 版控）；**運鏡深度控制鏈（預演→深度→Wan Fun Control）經 SM-CAM-1 判定 FAIL 不轉正**，正片運鏡基線＝固定機位＋首尾幀端點鎖定＋剪輯節奏，重試須 Creator 裁示、一次一變因；(4) **聲音設計修訂**：配樂改整集連續底樂制（單一調性家族、交叉淡化、禁逐段換曲），Lyria 產歌改「整集底樂＋主題碎片」；(5) **證據層修訂**：事實呈現改劇情內螢幕＋真實新聞畫面（來源逐條登記、守短摘界線）；(6) **QC 體系修訂**：新增 **QC-S（場面連貫）** 於 QC-1 與 QC-D 之間（光源連續、地理／站位、全角色身分一致、道具計數與來歷、視線軸線、相鄰鏡因果），QC-S FAIL 必修；AI Studio 預審升級為含電影語法檢查；(7) **開拍前置已結案**：六支冒煙全數結案（SM-BLOCK-1／SM-LIP-1 PASS 附條件、SM-CARD-1 PASS 附註記、SM-SCENE-1 PASS 附 Warn、SM-H3-PI PASS 用途限定、SM-CAM-1 FAIL 處置如 (3)），開拍前置解除，EP-01 重製仍須過 Gate A3 與 QC-D；六支實耗 Flow 30 點＋1 支短片、Colab 約 4.95 CU（彙總見 `SMOKE_V3_REPORT.md`）；(8) **EP-01 處置**：v1 封存為學習件，第一集以 v3 重製兼試點、過 QC-D 後 v3 轉常規；劇本面 M1 四集（EP00–EP03）已於 2026-12-01 LOCKED，為重製內容來源；(9) **未變更**：雙幣原則與零支出原則、混合路由大架構、事實分層、ADR-002 節奏、Creator 硬閘四項、§2.5 之 12-05 退役禁令與 §2.3–§2.4 路由定版原則（兩節條文已按第 (3) 項織入修訂，定版原則未變）；(10) **閘道工程教訓（冒煙實證）**：自建 profile 的 `custom_nodes` 必須宣告於 workflow 條目級（頂層不被 plan 收集）；動態必填欄位（如 BlockSparseAttention 的 `selection.tau`）不見於 object_info 基礎 spec，組裝 API 圖不得僅依 spec 過濾輸入；閘道 job 層會吞 ComfyUI 驗證錯誤，真因以 gate.db `jobs.error_message` 為準；runner 輪詢以 gate DB job 狀態或 `comfy_prompt_id` 為準。
 
 ---
@@ -184,7 +184,7 @@ EP001/input/
 │ 工具：comfy_batch_runner  │  │ 工具：flow_batch_runner     │
 │ (H3／Wan S2V／Wan 2.2／LTX) │  │ (gflow-cli → Omni 1.2 Flash)│
 │ 影片可帶對白提示取口型節奏 │  │ 影片可帶對白提示取口型節奏   │
-│ 產出：clips_raw/*.mp4     │  │ 產出：clips_raw/*_veo_*.mp4 │
+│ 產出：clips_raw/*.mp4     │  │ 產出：clips_raw/*_omni_*.mp4 │
 └─────────────┬─────────────┘  │ （備援：人工瀏覽器操作）     │
               │                └──────────────┬──────────────┘
               └───────────────┬───────────────┘
@@ -237,7 +237,7 @@ EP001/input/
 為避免直接進入多倍抽卡後才發現整集節奏拖沓、台詞過密或鏡頭景別銜接斷裂（返工一次即浪費 10+ CU 與數百 Flow 點），常線於 QC-1 首幀核准後、階段 4 正式抽卡前強制插入**低成本動態分鏡預演段**：
 - **引擎與解析度設定**：預設全面採用 `wan-ltx-video`（**LTX**），解析度鎖定 **`384×672`（優先）或 `512×896`（9:16 對齊 32 倍數）**；僅極少數需確認大幅度物理位移之動作鏡可選用 Wan 2.2 降載檔（`480×832`）。2.5D 證據卡由 CPU 直接輸出草稿（0 GPU）。
 - **抽卡與拼接設定**：固定抽卡數 **$N = 1$**，每鏡依 TTS 實測秒數生成目標長度後，由 `drama_assembler.py --mode animatic`（Phase 3 半自動以單次 `ffmpeg` 命令執行）加上鏡號浮水印、**正式 TTS 對白音軌（`audio_tts/*.wav`）**與簡易字幕卡，串接為單一 `EP{NNN}_animatic.mp4`。
-- **明確邊界（v1.4 寫死，V1.4-03）**：**階段 3.5（LTX 預演）僅驗全集節奏、景別切換與正式 TTS 對白語速／發音，嚴禁當作口型驗收依據**。原因為 LTX 無原生對白且保臉低，且階段 4 正式抽卡將跨引擎切換至 Veo 3.1 或 MiniMax H3，換引擎重算後嘴部動作 100% 重置，並不存在「跨引擎低清驗口型再升清」之技術鏈路。
+- **明確邊界（v1.4 寫死，V1.4-03）**：**階段 3.5（LTX 預演）僅驗全集節奏、景別切換與正式 TTS 對白語速／發音，嚴禁當作口型驗收依據**。原因為 LTX 無原生對白且保臉低，且階段 4 正式抽卡將跨引擎切換至現行路由（對白鏡 Wan S2V、英雄鏡 Omni 1.2 Flash／H3 Ref2VA），換引擎重算後嘴部動作 100% 重置，並不存在「跨引擎低清驗口型再升清」之技術鏈路。
 - **場面預演工具化（v1.5 織入）：blockout**：場景包母檔 `scene.json` 以 blockout 工具（CLI 驅動、納入版控）產出灰盒預演幀，驗場面構圖、站位與物件守恆關係（場面級連貫預演），與本節 LTX 動態預演分工——blockout 驗場面結構、LTX 驗節奏與 TTS 語速；灰盒幀僅作守恆證據，不作質感標準。
 - **運鏡深度控制鏈結案（v1.5 織入）**：運鏡控制鏈（blockout 預演→深度序列→Wan Fun Control）經 SM-CAM-1 判定 **FAIL 不轉正**（運鏡軌跡軸過、保真軸敗），正片運鏡基線改為**固定機位＋首尾幀端點鎖定（關鍵幀 I2V）＋剪輯節奏**；重試須 Creator 裁示、一次只改一個變因。
 - **創作者審核規則（QC-1.5）與 `LIP_SENSITIVE` 標記**：創作者於 **3 分鐘內**一口氣看完預演片，僅確認五件事——① 前 3 秒 Hook 夠不夠抓人 ② 鏡頭景別切換有無跳軸或單調 ③ **正式 TTS 對白語氣／發音與畫面停留秒數是否合拍** ④ 需刪減或調換順序的鏡頭 ⑤ **同步標註所有正臉特寫開口鏡為 `LIP_SENSITIVE`**，凡單句過長者當場改拆為「開口 2 秒＋切合約／白板／反應鏡／證據卡＋回切收尾」，從剪輯結構根治口型風險。通過即簽核啟動正式抽卡；不通過則當場改分鏡、單句重抽 TTS 或調秒數，**零浪費正式抽卡預算**。
@@ -442,7 +442,7 @@ N = resolve_dynamic_n(episode_id, shot.shot_type, engine, track, yield_log)
 ### 4.1 決策背景、主流程與口型貼合標準
 
 #### 4.1.1 策略翻轉決策背景（為何棄原生人聲改全面 TTS）
-1. **跨集跨引擎聲線固定只能由「單一 TTS ＋ 單一 `voice_id`」保證**：Veo 3.1 與 MiniMax H3 屬不同影片引擎，且同引擎跨鏡生成的原生對白音色必然漂移，亦無法於事後用同一聲線補錄單句；改採單一鎖定 `voice_id` 後，全劇跨集、跨引擎（甚至未來切換 H3 補位）主角聲線 100% 恆定，且可逐句重生成、逐字糾音、精準對齊字幕時間軸，品管成本遠低於原生人聲（每集 TTS 費用僅 ~US$0.056，相對影片成本可忽略）。
+1. **跨集跨引擎聲線固定只能由「單一 TTS ＋ 單一 `voice_id`」保證**：Omni 1.2 Flash 與 MiniMax H3 屬不同影片引擎，且同引擎跨鏡生成的原生對白音色必然漂移，亦無法於事後用同一聲線補錄單句；改採單一鎖定 `voice_id` 後，全劇跨集、跨引擎（甚至未來切換 H3 補位）主角聲線 100% 恆定，且可逐句重生成、逐字糾音、精準對齊字幕時間軸，品管成本遠低於原生人聲（每集 TTS 費用僅 ~US$0.056，相對影片成本可忽略）。
 2. **選型第一關是「台灣讀音」（硬門檻優先於音色與情緒）**：依第三方盲聽實測（2026 年台灣配音 9 模型同稿盲聽，以「垃圾、企業、危險、星期」四詞檢驗台灣／大陸讀音）：
    - **關鍵鐵律**：**克隆只學到音色，讀音由模型本身的訓練語料決定**。
    - **實測結果**：**ElevenLabs v4 過關**（原文直送免換字；上一代 v3 則需逐字換字且聲調多錯，版本差異極大，因此**強制指定 `eleven_v4`**）；**MiniMax Speech 0/4 全錯淘汰**（克隆亦救不回）；**Fish Audio 該次盲聽偏大陸讀音**（聲音庫雖有台灣腔條目但未實測，啟用前須先過四詞驗收）。
@@ -479,7 +479,7 @@ N = resolve_dynamic_n(episode_id, shot.shot_type, engine, track, yield_log)
         │  • 字幕（.ass）：直接以 TTS 音檔實測時間軸為基準生成
 ```
 
-> **原生音訊處理補充規則**：在正臉帶對白提示生成的影片中，Veo 3.1／H3 原生音軌常將人聲與微弱環境聲混在同一立體聲軌。為避免原生人聲與 TTS 疊出「雙重人聲殘影」，組裝預設規則為：**① 含對白鏡頭（正臉帶台詞提示）→ 捨棄原片音軌，以 TTS 對白＋對應場景環境底噪庫（Room Tone）／SFX 補齊現場感**（僅在確認原片僅具純音效無殘留人聲、或經人聲分離驗證無漏音時，始保留原片環境聲層）；**② 無對白鏡頭（動作 B-roll、過場空鏡、氛圍鏡）→ 保留 Veo 3.1／H3 原生環境聲／音效層**，壓低電平與 BGM 融合。
+> **原生音訊處理補充規則**：在正臉帶對白提示生成的影片中，Omni 1.2 Flash／H3 原生音軌常將人聲與微弱環境聲混在同一立體聲軌。為避免原生人聲與 TTS 疊出「雙重人聲殘影」，組裝預設規則為：**① 含對白鏡頭（正臉帶台詞提示）→ 捨棄原片音軌，以 TTS 對白＋對應場景環境底噪庫（Room Tone）／SFX 補齊現場感**（僅在確認原片僅具純音效無殘留人聲、或經人聲分離驗證無漏音時，始保留原片環境聲層）；**② 無對白鏡頭（動作 B-roll、過場空鏡、氛圍鏡）→ 保留 Omni 1.2 Flash／H3 原生環境聲／音效層**，壓低電平與 BGM 融合。
 
 #### 4.1.3 口型貼合的取捨與可接受標準
 全面轉向 TTS 配音後，放棄「靠原生人聲硬賭聲線不漂移」而換取「100% 固定台灣腔聲線＋逐句可控演技」，在正面對白鏡上必然面對**「TTS 對白 vs 畫面口型貼合度」**的工程取捨：
@@ -594,7 +594,7 @@ acceptance_record:
 ### 4.4 聲音先行與鏡長鎖定規格（銜接 v1.2 `audio_ref`／`duration_from_audio`）
 自 v1.3 起，原 v1.2「可選聲音先行模式」正式升格為所有含對白鏡頭之**標準主流程**：
 1. **逐句量測與鏡長計算**：`tts_batch_runner.py` 完成全集對白生成後，對每句正式音檔執行去頭尾過長靜音並以 `ffprobe` 精準量測實際秒數 $D_{\text{tts}, i}$，加上自然呼吸緩衝（預設 `+0.4s`，可於鏡設定 `0.3s–0.5s`）即得精準淨時長 $D_{\text{net}, i} = D_{\text{tts}, i} + 0.4\text{s}$，自動回寫 `validated_pack.json`（或 `shot_plan.json`）之 `audio_ref` 與 `duration_from_audio: true`。
-2. **與生成時長緩衝之銜接**：`shot_router.py` 依家規將影片生成目標時長設為 $D_{\text{net}, i} + 1.0\text{s}$（供階段 6 頭尾各裁切 0.5 秒），並對齊各引擎支援檔位（如 Veo 4/6/8s 向上取整），根除過去手估秒數造成句尾截斷或字幕超窗問題。
+2. **與生成時長緩衝之銜接**：`shot_router.py` 依家規將影片生成目標時長設為 $D_{\text{net}, i} + 1.0\text{s}$（供階段 6 頭尾各裁切 0.5 秒），並對齊各引擎支援檔位（如 Omni 逐秒計費取整秒、H3 依其檔位向上取整），根除過去手估秒數造成句尾截斷或字幕超窗問題。
 3. **跨階段零重工複用**：階段 1.5 產出的 `audio_tts/*.wav` 同時直接掛載於**階段 3.5 動態預演（Animatic）**、**快線靜態動態板**與**階段 6 最終成片混音**，對白只需生成一次（單句不滿意可隨時單獨重抽覆寫版本號）。
 4. **嘴型主線銜接（v1.5 定案，織入）**：聲音先行產出之鎖定 TTS 音檔即為 **Wan S2V 音訊驅動**之輸入——對白鏡於階段 4 以該音檔直接驅動口型（閘道 profile `wan-s2v`，禁 `--highvram`，對白鏡夜間批次，吞吐約每成品秒 7 分鐘），鏡長即以本節淨時長為準。**LTX Dub-It 不採用**（不吃外部 TTS 音檔、會重配聲線，牴觸聲線唯一原則）；H3 原生對白僅留短句備援。
 
@@ -607,7 +607,7 @@ acceptance_record:
 ### 5.1 建設優先順序清單（v1.4 對齊 ADR-002 拆分 Phase 3／Phase 5，V1.4-01）
 
 > **階段排程裁示（Creator 2026-11-27 拍板，嚴守 ADR-002）**：
-> - **Phase 3（EP001 人工／半自動跑通）**：**暫緩開發下表 8 支系統化 P0 框架腳本**（直接省下 3–5 天前置工時），改以既有單命令與極簡單檔工具跑通 EP001——`gflow` 產圖與跑 Veo、延用 R1/R2 已跑通之單支 Python 腳本呼叫 ElevenLabs 產對白、直接呼叫 `comfy-colab-kit` REST、以單次 `ffmpeg` 命令執行頭尾裁 0.5 秒／混音／燒字幕與角標；以 §6.3 強制命名規則＋Muse 逐階段驗收表控管人工銜接錯誤。
+> - **Phase 3（EP001 人工／半自動跑通）**：**暫緩開發下表 8 支系統化 P0 框架腳本**（直接省下 3–5 天前置工時），改以既有單命令與極簡單檔工具跑通 EP001——`gflow` 產圖與跑 Omni、延用 R1/R2 已跑通之單支 Python 腳本呼叫 ElevenLabs 產對白、直接呼叫 `comfy-colab-kit` REST、以單次 `ffmpeg` 命令執行頭尾裁 0.5 秒／混音／燒字幕與角標；以 §6.3 強制命名規則＋Muse 逐階段驗收表控管人工銜接錯誤。
 > - **Phase 5（受眾驗證後系統化自動化）**：待完成 EP001～EP003 與 30 天市場驗證復盤後，再依真實耗時瓶頸正式開發下表完整之 P0／P1 自動化腳本套件（含 `bible/assets_manifest.yaml` 自動校驗）。
 > - **減法紀律鎖定**：Phase 3–4 不導入 Toonflow／LocalMiniDrama 等重型上層工作台（僅零成本借鏡 `@ASSET_ID` 引用紀律；Phase 7+ 僅視多人古裝群戲需要於個人端單機評估 3D 白模預演）、不開 Kling 付費訂閱、不預訓角色 LoRA。
 
@@ -617,7 +617,7 @@ acceptance_record:
 | **P0-1b**（v1.3 新增） | `tts_batch_runner.py` | **Phase 5**（Phase 3 延用既驗證單支 ElevenLabs Python 腳本） | **TTS 批次配音執行器（聲音先行核心）**：VM 直接透過 HTTPS 呼叫 ElevenLabs API（**不需 GPU**），讀取 `validated_pack.json`（由 `script_pack` 轉入）對白與 `bible/voices/{char_id}.yaml`（套用發音修正表與 audio tags），逐句生成正式對白音檔、支援逐句重生成、輸出檔名對齊 `shot_id`、以 `ffprobe` 量測實際秒數回寫 `audio_ref` 與 `duration_from_audio: true`、並寫入 `tts_usage.jsonl`；**API key 存 VM `~/.secrets/`，絕不進 repo**（詳見下方規格） | `python3`（`urllib`/`httpx`）、`ffmpeg`/`ffprobe`、ElevenLabs HTTPS API | `validated_pack.json` ＋ `bible/voices/*.yaml` ＋ `~/.secrets/elevenlabs.key` → `audio_tts/*_tts_v{V}.wav` ＋ 更新 `validated_pack.json` ＋ `tts_usage.jsonl` |
 | **P0-2** | `shot_router.py` | **Phase 5**（Phase 3 人工依 §2.3/§2.4 規則表分流） | 啟動前呼叫成本護欄查餘額，依規則引擎＋**`yield_log.jsonl` 動態抽卡倍率表**（EP001 定值、EP002 起動態）將每鏡分流至 Flow / H3 / Wan / LTX / 2.5D 圖卡，**讀取 `tts_batch_runner` 回寫之實測對白秒數鎖定淨時長（`+1.0s` 生成緩衝）**，於影片提示詞注入角色底座與對白表演／口型節奏提示，並輸出階段 3.5 預演任務 | `python3` | `validated_pack.json`（含 TTS 秒數）＋ `yield_log.jsonl` ＋ `budget_snapshot.json` → `shot_plan.json`、`comfy_jobs.json`、`gflow_batch.json`（備援 `flow_prompt_sheet.md`） |
 | **P0-3a** | `comfy_batch_runner.py` | **Phase 5**（Phase 3 直接呼叫 `comfy-colab-kit` REST） | 啟動前核對 Colab CU 護欄，透過 `localhost:8080` REST 呼叫 `comfy-colab-kit`，**按 profile 分組排程**（含階段 3.5 低解析 LTX 預演批次），支援斷點續傳、自動重試與實測 GPU 耗時記帳 | `python3`（`urllib`/`httpx`） | `comfy_jobs.json` ＋ 首幀/參考圖 → `frames_raw/` 或 `clips_raw/` ＋ `gpu_usage.jsonl` |
-| **P0-3b** | `flow_batch_runner.py` | **Phase 5**（Phase 3 以 `gflow` 單指令執行） | **Flow 軌自動化執行器**：啟動前核對 Flow 點數護欄，讀取 `gflow_batch.json` 呼叫本機 `gflow-cli`（產圖走 `gflow run --config`、影片走 `gflow video i2v/r2v` 附 `--max-credits` 防呆），含失敗重試、斷點續傳與輸出檔名強制對齊 `shot_id`，成品統一落盤 `clips_raw/` 與 comfy 一起進挑片頁（詳見下方規格） | `python3`、`gflow-cli` | `gflow_batch.json` ＋ `frames_approved/` → `frames_raw/` 或 `clips_raw/*_veo_*.mp4` ＋ `flow_usage.jsonl` |
+| **P0-3b** | `flow_batch_runner.py` | **Phase 5**（Phase 3 以 `gflow` 單指令執行） | **Flow 軌自動化執行器**：啟動前核對 Flow 點數護欄，讀取 `gflow_batch.json` 呼叫本機 `gflow-cli`（產圖走 `gflow run --config`、影片走 `gflow video i2v/r2v` 附 `--max-credits` 防呆），含失敗重試、斷點續傳與輸出檔名強制對齊 `shot_id`，成品統一落盤 `clips_raw/` 與 comfy 一起進挑片頁（詳見下方規格） | `python3`、`gflow-cli` | `gflow_batch.json` ＋ `frames_approved/` → `frames_raw/` 或 `clips_raw/*_omni_*.mp4` ＋ `flow_usage.jsonl` |
 | **P0-4** | `review_sheet_gen.py` | **Phase 5**（Phase 3 人工集中檢視 `clips_raw/` 並手填選片表） | **抽卡挑片加速器**：統一彙整 comfy 與 flow 雙引擎候選片（可並列試播對應 `audio_tts/` 對白檢核口型節奏），用 `ffmpeg` 產出低碼率預覽與首/中/尾關鍵幀，產生單一靜態網頁 `review.html`（**頂部顯示即時餘額與成本護欄燈號**、並列對比同鏡所有抽卡、附逐鏡 QC 勾選框），點擊匯出 `selected_takes.json` 並**自動回寫 `yield_log.jsonl`** | `python3`、`ffmpeg` | `clips_raw/` ＋ `audio_tts/` ＋ `shot_plan.json` ＋ `budget_snapshot.json` → `review.html` → `selected_takes.json` ＋ `yield_log.jsonl` |
 | **P0-5** | `drama_assembler.py` | **Phase 5**（Phase 3 以單次 `ffmpeg` 命令執行） | **端到端自動剪輯核心**：支援 `--mode animatic`（階段 3.5 預演片＋正式 TTS 拼接）與 `--mode storyboard-still`（快線 0 GPU 靜態動態板）；正式成片依 `selected_takes.json` 逐鏡**頭尾各剪 0.5 秒**、統一 1080×1920 30fps（Lanczos 升頻）、**以 `audio_tts/*.wav` 為唯一人聲對白主軌對位（捨棄影片原生人聲，僅保留無對白／環境聲鏡之原生環境聲與音效層＋場景底噪）**、`-14 LUFS` 正規化＋BGM Ducking、**以 TTS 音訊時間軸為基準**生成繁中 `.ass` 字幕、疊加事實分層角標與片尾聲明卡 | `python3`、`ffmpeg`、`Pillow` | `selected_takes.json` ＋ `validated_pack.json` ＋ `audio_tts/*.wav` ＋ BGM/SFX → `animatic.mp4` 或 `master_clean.mp4` ＋ `master_9x16_rc{N}.mp4` |
 | **P0-6** | `archive_sync.py` | **Phase 5**（Phase 3 手動核對 SHA256 與打包上傳 Drive） | 生成單集交接包（含 SHA256 清單、單集成本回報 `cost_report.md` 併計 TTS 費用、核准憑證），同步至 Google Drive 對應結構，並在驗證成功後清理 VM 未入選抽卡廢片 | `python3`、`git`（＋Drive API 或 `rclone`） | 單集工作目錄 → Drive 歸檔目錄 ＋ `cost_report.md` ＋ Git metadata commit |
@@ -645,13 +645,13 @@ acceptance_record:
 本機已安裝 `/home/hatch/.local/bin/gflow`（`v0.107.0`）並實測核對指令面（註：實際連線扣點操作待創作者一次性互動執行 `gflow auth login` 後即可正式跑通）：
 1. **指令分工（依實機 `gflow --help` 與 `gflow run --help` 確認）**：
    - **批次產圖（0 點免費）**：`gflow run` 專責執行 JSON 批次產圖佇列——`shot_router.py` 產出 `gflow_batch.json` 中的 `image_batch` 區段，由 `flow_batch_runner.py` 呼叫 `gflow run --config <image_batch.json> --output-dir <frames_raw> --project <ep_proj> --continue-on-error --resume`。
-   - **批次影片（Veo 3.1 I2V / R2V）**：`flow_batch_runner.py` 讀取 `gflow_batch.json` 中的 `video_jobs[]` 佇列，逐筆呼叫 `gflow video i2v`（帶 `--initial-frame <frames_approved/S{NN}.png>`，視需要加 `--end-frame`）或 `gflow video r2v`（帶 `--ref <char_ref.png>`，不可與 `--initial-frame` 混用），統一傳入 `--aspect 9:16`、`--model <veo-fast|veo-lite>`、`--duration <4|6|8>`、`--max-credits <單筆上限>`、`--project <ep_proj>`、`--json`。
+   - **批次影片（Omni 1.2 Flash I2V / R2V）**：`flow_batch_runner.py` 讀取 `gflow_batch.json` 中的 `video_jobs[]` 佇列，逐筆呼叫 `gflow video i2v`（帶 `--initial-frame <frames_approved/S{NN}.png>`，視需要加 `--end-frame`）或 `gflow video r2v`（帶 `--ref <char_ref.png>`，不可與 `--initial-frame` 混用），統一傳入 `--aspect 9:16`、`--model omni_1_2_flash`、`--duration <3–15>`、`--max-credits <單筆上限>`、`--project <ep_proj>`、`--json`。
 2. **失敗重試與斷點續傳規則**：
    - 維護 `episodes/EP{NNN}/plan/flow_jobs_state.json`，每筆任務以 `(shot_id, version, take_idx)` 為唯一鍵，支援 `--resume` 自動跳過已成功項。
    - 遇到**暫時性錯誤**（網路逾時、Flow 佇列繁忙、無頭瀏覽器超時）採指數退避最多重試 **2 次**（間隔 `15s` → `45s`）。
    - 遇到**確定性阻斷**（`--max-credits` 詢價超限、帳號 Session 失效／未登入、參數錯誤 exit 2）立即中止該筆並標記 `BLOCKED`（不重試浪費時間與額度），回報由創作者或護欄處理。
 3. **輸出檔名對齊 `shot_id` 規則**：
-   - 單支生成直接傳入 `--out-file clips_raw/EP{NNN}_{TRACK}_{SHOT}_veo_v{V}_t{T}.mp4`；若同鏡採 `--count > 1` 一次產出多支，則解析 `--json` 回傳之產出清單，立即依序原子重命名為 `_t01.mp4`、`_t02.mp4`…，確保 100% 對齊第 6.3 節命名規則並直接被 `auto_tech_qc.py` 與 `review_sheet_gen.py` 併入挑片頁，同時將實耗點數與模型寫入 `flow_usage.jsonl`。
+   - 單支生成直接傳入 `--out-file clips_raw/EP{NNN}_{TRACK}_{SHOT}_omni_v{V}_t{T}.mp4`；若同鏡採 `--count > 1` 一次產出多支，則解析 `--json` 回傳之產出清單，立即依序原子重命名為 `_t01.mp4`、`_t02.mp4`…，確保 100% 對齊第 6.3 節命名規則並直接被 `auto_tech_qc.py` 與 `review_sheet_gen.py` 併入挑片頁，同時將實耗點數與模型寫入 `flow_usage.jsonl`。
 4. **人工備援路徑**：若遇 Google Flow 網頁改版導致 `gflow-cli` 暫時失效或帳號尚未完成登入驗證，保留原 `flow_prompt_sheet.md` 人工瀏覽器操作並手動放入 `clips_raw/`（依同規則命名）作為降級備援。
 
 #### `drama_assembler.py` 字幕時序（`.ass`）生成規格
@@ -879,10 +879,9 @@ SecondCivilization_Studio/
     - **月訂閱方案（二擇一，免費版不可商用）**：初期低量可選 **Starter `US$6／月`**（**40,000 字符上限／10 聲線槽**，依 `VOICE_AUDITION_REPORT_R2.md` 2026-11-27 帳戶實測值更新，取代原 v1.3 寫法 30k credits；≈ 57 集／月，起含商用授權）；常態／高產推薦 **Creator `US$22／月`**（121k credits ≈ 170 集／月，含商用授權與 PVC）。
 - **核心作業假設**：
   1. **有效成片率（Yield）與動態抽卡倍率**：EP001 取調研中位數 **33%** 基準定值 → 常線平均每鏡抽卡 **$N = 3$ 次**、快線 **$N = 2$ 次**（此為 **EP001 基線值**，EP002 起依 §2.4.1 動態倍率表調整，非全季固定值）；EP002 起啟用第 2.4.1 節動態倍率表（高過稿鏡頭自動降 $N$ 省額度，以下預算試算以保守中位基準計）。
-  2. **Flow（Veo 3.1）計費假設**：
-     - **基準方案（2026-12-05 前現行）**：常規核心鏡採 **Veo 3.1 Fast（假設 20 點／次生成）**；僅特別重要單集之片頭 Hook 視需要升級 **Veo 3.1 Quality（假設 100 點／次生成）**。
-     - **Lite-only 退役應變情境（2026-12-05 起）**：`gflow models list` 已確認 2026-12-05 起 Fast 與 Quality 退役、僅餘 **Veo 3.1 Lite**。目前 **Lite 單次點數未知（待驗證假設）**，下方試算先採情境假設 **10 點／次生成**，並同步試算「Lite 畫質不足改由 H3 Ref2V 補位英雄鏡」之算力成本；實際點數須依第 5.3 節(d) 透過 `gflow credits user --json` 實測回填。
-     - *敏感度備註*：若因版本或方案變動導致全部 Flow 鏡頭皆須以 100 點／次計費，見 8.3 降載對照。
+  2. **Flow（Omni 1.2 Flash）計費假設**：單一型號定案（§2.5），**3.0 點／生成秒**；本章試算以 Flow 鏡單支 5 秒計 → **15 點／次抽卡**。實際扣點依第 5.3 節(d) 以 `gflow credits user --json` 實測回填，EP-01 實跑後以實際數據取代本模型假設。
+     - *敏感度備註*：單支拉長至 8 秒即 24 點／次，月產能按比例下修，見 8.3 敏感度備案。
+     - **【封存】**原 Veo 3.1 Fast 20 點／Quality 100 點／Lite 10 點之分級試算已隨型號退役整段封存，不再適用。
   3. **Colab L4 生成耗時初估假設（對應 2.6 節 9:16 目標解析度，均列為 MVP 校準項）**：
      - 產圖（`flux-klein` / `qwen-image` / `minimax-h3-image`）：**0.7 分鐘／張**（每鏡產 2 張候選挑 1）。
      - **階段 3.5 低成本動態預演（`wan-ltx-video` LTX，低解析 `384×672`/`512×896`，$N=1$）**：初估 **0.5 分鐘／鏡**（僅常線執行，快線跳過；*待 5.3 節(c) 一併實測校準*）。
@@ -898,9 +897,9 @@ SecondCivilization_Studio/
 ### 8.2 單集資源消耗拆解
 
 #### A. 常線單集（目標 2 分鐘，20 鏡，含 TTS 聲音先行與階段 3.5 低成本動態預演）
-- 鏡頭配比：Flow 4 鏡（Fast）＋ H3 9 鏡 ＋ Wan 2.2 4 鏡 ＋ LTX 2 鏡 ＋ 2.5D 證據卡 1 鏡（0 GPU）。
+- 鏡頭配比：Flow 4 鏡（Omni）＋ H3 9 鏡 ＋ Wan 2.2 4 鏡 ＋ LTX 2 鏡 ＋ 2.5D 證據卡 1 鏡（0 GPU）。
 - **ElevenLabs TTS（VM 直呼，0 GPU）**：≈ 700 字 × `$0.08/1K` = **≈ `US$0.056／集`**（含 2–3× 重生成約 **`US$0.12–0.17／集`**，仍 `< US$0.5`；訂閱額度內消耗約 700–2,100 credits）。
-- **Google Flow 點數**：4 鏡 × 3 次抽卡 × 20 點 = **240 點／集**（預演段全走 LTX，**0 Flow 點**；若其中 1 鏡升級 Quality 抽 2 次，則為 380 點／集；基準估算採 240 點）。
+- **Google Flow 點數**：4 鏡 × 3 次抽卡 × 15 點（5 秒 × 3.0 點／秒）= **180 點／集**（預演段全走 LTX，**0 Flow 點**；基準估算採 180 點）。
 - **Colab L4 耗時與 CU**：
   - 首幀產圖：16 鏡 × 2 張 × 0.7 分 = 22.4 分鐘（4 鏡 Flow 走 `gflow run` 免費產圖）
   - **階段 3.5 動態預演（Animatic）**：19 鏡 GPU 鏡頭 × 1 次 × 0.5 分 = **9.5 分鐘**（含緩衝與一次小冷啟動約 +0.45–0.6 CU）
@@ -911,9 +910,9 @@ SecondCivilization_Studio/
   - **換算 CU**：`4.94 × 1.71 ≈ 8.45 CU` → 保守取 **9.5–11.5 CU／集**（較 v1.1 僅增約 +0.5 CU，卻可提前攔截整集節奏返工）。
 
 #### B. 快線單集（目標 75 秒，12 鏡，含 TTS 聲音先行、預設跳過階段 3.5 GPU 預演）
-- 鏡頭配比：Flow 2 鏡（Fast）＋ H3 4 鏡 ＋ Wan 2.2 2 鏡 ＋ LTX 2 鏡 ＋ 2.5D 證據卡 2 鏡（0 GPU）；常駐場景直接複用首幀庫，僅補生成 6 鏡新首幀；**階段 3.5 跳過 GPU 預演**（0 額外 CU，僅 10 秒 CPU 靜態板＋正式 TTS 快檢）。
+- 鏡頭配比：Flow 2 鏡（Omni）＋ H3 4 鏡 ＋ Wan 2.2 2 鏡 ＋ LTX 2 鏡 ＋ 2.5D 證據卡 2 鏡（0 GPU）；常駐場景直接複用首幀庫，僅補生成 6 鏡新首幀；**階段 3.5 跳過 GPU 預演**（0 額外 CU，僅 10 秒 CPU 靜態板＋正式 TTS 快檢）。
 - **ElevenLabs TTS（VM 直呼，0 GPU）**：≈ 400–500 字 → 基準 **≈ `US$0.032–0.040／集`**（含重生成 `< US$0.12／集`）。
-- **Google Flow 點數**：2 鏡 × 2 次抽卡 × 20 點 = **80 點／集**（預留 1 次救火重抽 = **100 點／集**）。
+- **Google Flow 點數**：2 鏡 × 2 次抽卡 × 15 點 = **60 點／集**（預留 1 次救火重抽 = **75 點／集**）。
 - **Colab L4 耗時與 CU**：
   - 首幀產圖：6 鏡 × 2 張 × 0.7 分 = 8.4 分鐘
   - H3 影片：4 鏡 × 2 次 × 5.0 分 = 40.0 分鐘
@@ -922,24 +921,19 @@ SecondCivilization_Studio/
   - 小計：70.4 分鐘 → 加 25% 緩衝（+17.6 分）＋冷啟動（12 分）= **100.0 分鐘（約 1.67 小時 L4）**
   - **換算 CU**：`1.67 × 1.71 ≈ 2.85 CU` → 保守取 **3.5–4.5 CU／集**。
 
-#### C. Lite-only 退役應變單集拆解（2026-12-05 起；*假設 Lite = 10 點／次，待驗證*）
-- **情況 A（Lite 畫質達標，沿用原英雄鏡配比）**：
-  - **常線單集（含 TTS 與預演）**：Flow 4 鏡 × 3 次 × 10 點（待驗證假設）= **120 點／集**；Colab 維持 **9.5–11.5 CU／集**；TTS 維持 **≈ `US$0.056`（含重抽 `< US$0.5`）**。
-  - **快線單集**：Flow 2 鏡 × 2 次 × 10 點 ＋ 1 次救火預留 = **50 點／集**；Colab 維持 **3.5–4.5 CU／集**；TTS 維持 **≈ `US$0.032–0.040`（含重抽 `< US$0.12`）**。
-- **情況 B（Lite 畫質不足以扛英雄鏡，由 H3 Ref2V 補位英雄鏡）**：
-  - **常線單集（含 TTS 與預演）**：原 4 顆 Flow 英雄鏡改交 H3 Ref2V（抽卡提升至 $N=4$），H3 增耗 `4 × 4 × 5.0 = +80 分`（含 25% 緩衝為 +100 分 ≈ +1.67 小時 ≈ `+2.85 CU`）→ 單集 Colab 升至 **12.5–14.5 CU／集**；Flow 點數降至 **0–60 點／集**（僅次要中景或全面退守免費產圖）；TTS 維持 **≈ `US$0.056`（含重抽 `< US$0.5`）**。
-  - **快線單集**：原 2 顆 Flow 英雄鏡改交 H3 Ref2V（$N=3$），H3 增耗 `2 × 3 × 5.0 = +30 分`（含 25% 緩衝 ≈ `+1.07 CU`）→ 單集 Colab 升至 **4.5–5.5 CU／集**；Flow 點數降至 **0–30 點／集**；TTS 維持 **≈ `US$0.032–0.040`**。
+#### C. Lite-only 退役應變試算【整節封存，v1.5】
+
+本節原以 Veo 3.1 Lite 假設點數試算 2026-12-05 退役應變（情況 A：Lite 扛英雄鏡／情況 B：H3 Ref2V 補位），隨 §2.5 Omni 1.2 Flash 單一型號定案，Lite 路線不存在，整節封存、不再適用。英雄鏡補位原則不變：Flow 型號或畫質不可用時，英雄鏡依 §2.3 路由改由 H3 Ref2VA 承接，成本按 CU 計，不再另立 Flow 點數情境。
 
 ### 8.3 月度產能上限與瓶頸分析（已納入常線預演段與 TTS 成本）
 
 | 營運配置情境 | 月產量組合 | Flow 點數預估（上限 1,050） | Colab CU 預估（上限 200） | ElevenLabs TTS 預估（API 等值／訂閱） | 說明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **建議穩態（首選，12/05 前基準）** | **3 集常線 ＋ 2 集快線（共 5 集／月）** | `3×240 + 2×100` = **920 點**（剩 130 點緩衝） | `3×10.5 + 2×4` ＋ 定妝測試 12 = **52 CU**（僅用 26%） | API 等值 ≈ **`$0.25`**（含 3× 重抽 `< $0.8`）；訂閱 **Starter `$6/月`**（40,000 字／10 槽，綽綽有餘）或 **Creator `$22/月`** | 畫質、時事靈敏度與創作者審片體力（每月 ~3.5 小時人工）最平衡 |
-| **週更常線型（12/05 前基準）** | **4 集常線 ＋ 0 集快線（共 4 集／月）** | `4×240` = **960 點** | `4×10.5` ＋ 測試 10 = **52 CU**（僅用 26%） | API 等值 ≈ **`$0.22`**（含重抽 `< $0.7`）；**Starter `$6/月`** 覆蓋 | 穩定連載，遇大新聞時該週改走快線不超額 |
-| **高產極限型（壓縮 Flow 佔比）** | **4 集常線 ＋ 4 集快線（共 8 集／月）** | 每集 Flow 限 2 鏡 Fast（常線 120 點、快線 80 點）= **800 點** | `4×13.5 + 4×4.5` ＋ 測試 15 = **87 CU**（用 44%） | API 等值 ≈ **`$0.38`**（含重抽 `< $1.2`）；**Starter `$6/月`** 仍足夠（40,000 字／≈57 集額度） | 主力對白改全交 H3；受 `gflow-cli` 與 TTS 自動化加持，人力瓶頸大幅緩解 |
-| **Lite-only 情境 A（2026-12-05 起，Lite 達標）** | **穩態 5 集（3 常＋2 快）**<br>**上限 10 集（6 常＋4 快）** | *假設 10 點／次（待驗證）*：<br>5 集 = **460 點**；<br>10 集 = `6×120 + 4×50` = **920 點** | 5 集 ≈ **52 CU**（26%）；<br>10 集 ≈ **93–103 CU**（~50%） | 5–10 集 API 等值 ≈ **`$0.25–0.50`**（含重抽 `< $1.5`）；**Starter `$6/月`** 或 **Creator `$22/月`** | 若 10 點假設成立且畫質達標，Flow 不再是 5 集穩態瓶頸（若實測為 20 點則回到上列基準） |
-| **Lite-only 情境 B（2026-12-05 起，Lite 不扛英雄鏡 → H3 Ref2V 補位）** | **穩態 5 集（3 常＋2 快）**<br>**高產 8 集（4 常＋4 快）** | **0–240 點**（Flow 僅跑免費產圖或極少次要中景） | 5 集 = `3×13.5 + 2×5` ＋ 測試 12 ≈ **63 CU**（32%）；<br>8 集 = `4×13.5 + 4×5` ＋ 測試 15 ≈ **89 CU**（45%） | API 等值 ≈ **`$0.25–0.38`**（含重抽 `< $1.2`）；**Starter `$6/月`** 或 **Creator `$22/月`** | Colab 200 CU 充裕度足以完全兜底 Flow 退役衝擊；全面 TTS 使切換引擎零聲線斷層 |
-| **敏感度備案（若 Flow 全採 100 點 Quality）** | **3 集常線 ＋ 2 集快線（共 5 集／月）** | 僅每集片頭 1 顆 Hook 走 Flow（抽 2 次 = 200 點/集，快線全走 H3）= **600 點** | H3 承接原 Flow 對白，增耗約 +15 CU → 合計 **~67 CU** | 同上（**Starter `$6/月`** 覆蓋） | 產線具備完整彈性，不因 Flow 計費調整而停擺 |
+| **建議穩態（首選）** | **3 集常線 ＋ 2 集快線（共 5 集／月）** | `3×180 + 2×75` = **690 點**（剩 360 點緩衝） | `3×10.5 + 2×4` ＋ 定妝測試 12 = **52 CU**（僅用 26%） | API 等值 ≈ **`$0.25`**（含 3× 重抽 `< $0.8`）；訂閱 **Starter `$6/月`**（40,000 字／10 槽，綽綽有餘）或 **Creator `$22/月`** | 畫質、時事靈敏度與創作者審片體力（每月 ~3.5 小時人工）最平衡 |
+| **週更常線型** | **4 集常線 ＋ 0 集快線（共 4 集／月）** | `4×180` = **720 點** | `4×10.5` ＋ 測試 10 = **52 CU**（僅用 26%） | API 等值 ≈ **`$0.22`**（含重抽 `< $0.7`）；**Starter `$6/月`** 覆蓋 | 穩定連載，遇大新聞時該週改走快線不超額 |
+| **高產極限型（壓縮 Flow 佔比）** | **4 集常線 ＋ 4 集快線（共 8 集／月）** | 每集 Flow 限 2 鏡 Omni（常線 90 點、快線 60 點）= **600 點** | `4×13.5 + 4×4.5` ＋ 測試 15 = **87 CU**（用 44%） | API 等值 ≈ **`$0.38`**（含重抽 `< $1.2`）；**Starter `$6/月`** 仍足夠（40,000 字／≈57 集額度） | 主力對白改全交 H3；受 `gflow-cli` 與 TTS 自動化加持，人力瓶頸大幅緩解 |
+| **【封存】Lite-only 情境試算** | — | — | — | — | 原 Veo Lite 應變試算隨 Omni 定案封存，見 §8.2C |
+| **敏感度備案（若 Flow 單支拉長至 8 秒、24 點／次）** | **3 集常線 ＋ 2 集快線（共 5 集／月）** | 僅每集片頭 1 顆 Hook 走 Flow（8 秒 × 3.0 × 抽 2 次 = 48 點/集）× 5 集 = **240 點** | H3 承接原 Flow 對白，增耗約 +15 CU → 合計 **~67 CU** | 同上（**Starter `$6/月`** 覆蓋） | 產線具備完整彈性，不因 Flow 計費調整而停擺 |
 
 > **關鍵架構洞察**：在每月 200 CU 與 1,050 Flow 點的結構下，**Colab GPU 算力非常充裕（含常線預演段也僅用 26%–32%，即便全面 H3 補位也僅 ~32%–45%）**；新增之 **ElevenLabs TTS 成本每集僅約 US$0.056（含重生成倍率仍 <US$0.5，Starter US$6/月含 40,000 字符／10 聲線槽或 Creator US$22/月即可涵蓋全月產量）**，相對影片生成成本幾乎可忽略，卻徹底解決了跨集跨引擎聲線漂移與台灣讀音痛點。
 
@@ -978,11 +972,11 @@ SecondCivilization_Studio/
 | :--- | :--- | :--- |
 | **時事內容法務／名譽風險** | 高 | 嚴格執行 QC-0（來源與時間戳必驗）與 QC-3（創作者終審）；成片透過四色角標與片尾聲明卡清楚區隔 `FACT` 與 `FICTION`，避免把假說演成既定事實。 |
 | **MiniMax H3 開源權重地域授權灰區（v1.4 登錄，V1.4-04）** | 高（已登錄） | **風險已登錄，Creator 2026-11-27 裁示照原設計使用，路由不改**。客觀事實併記：MiniMax H3 開源權重授權條款（Community License Section V.4）明確排除 US／EU／UK／南韓（含產出使用）；Colab 實例多配發位於美區機房，實務上構成地域授權灰區。Creator 裁示理由：使用者為台灣用戶（「我是台灣不是美區沒事的」），由 Creator 本人拍板維持原設計使用。 |
-| **Flow 模型退役（2026-12-05 起僅餘 Veo 3.1 Lite）** | 高 | 已於第 2.5、8.2、8.3 節預備 Lite-only 雙分支應變：透過 `shot_router.py` 支援一鍵切換 `lite_only`／`lite_degraded_h3_takeover`；若 Lite 畫質不足以扛英雄鏡，即由 H3 Ref2V（`768×1344`、$N=4$）補位並善用 Flow 免費產圖作為高質感首幀底座；若 Lite 與 H3 雙重受阻則依 §2.5 評估按量商業 API（如 Kling 4.0 API）。 |
+| **Flow 型號政策變動（Omni 1.2 Flash 單一型號依賴）** | 中 | 現行定案見 §2.5（單一型號、3.0 點／生成秒）；若型號退役或計費變動，英雄鏡依 §2.3 改由 H3 Ref2VA 補位、Flow 退守免費產圖，並以 `gflow credits` 實測數據修正第 8 章模型。原 Lite-only 應變方案已封存（§8.2C）。 |
 | **ElevenLabs Voice Design 指定台灣腔的穩定性〔未查證〕** | 高 | 依 `VOICE_RESEARCH.md`「Could not verify」：ElevenLabs 官方 accent 選項清單未查證有 Taiwan 專項，**不得視為已保證一次命中之能力**。緩解方式：以「英文描述多組抽樣＋驗收稿（四詞句＋『我是范蠡』＋情緒四連句）一票否決」流程控管，抽不到則退選 ElevenLabs 聲音庫年輕男聲同流程驗收，並將「聲線定版驗收」列為 EP001 開拍前硬門檻。 |
 | **備選 1 Fish Audio 庫內台灣腔男聲實際讀音〔未查證〕** | 中 | 依 `VOICE_RESEARCH.md`：Fish 聲音庫雖存在台灣腔男聲條目，但第三方盲聽曾指 Fish 讀音偏大陸，且**庫內台灣腔男聲未經四詞標準實測（不得寫作已確認能力）**。硬門檻：啟用或轉正前必須先自測四詞驗收稿過關，未過不啟用。 |
 | **TTS 供應商漲價、停服或模型版本升級漂移** | 中 | ① 嚴格鎖定 `model_id: eleven_v4` 並將模型升級視同換聲，強制重跑驗收稿回歸試聽；② 建立第 4.3 節四層 TTS 備援梯隊（Fish Audio → CosyVoice 3 Apache-2.0 Colab 自架 → Azure zh-TW 保底）；③ **〔未查證〕**若日後轉由 CosyVoice 3 接手，拿 ElevenLabs 定版合成音當 zero-shot prompt 是否符合 ElevenLabs 服務條款未經法務查核，保守合規作法為以 VoxCPM2（Apache-2.0）Voice Design 重新定版。 |
-| **跨模型（Veo vs H3）畫風斷層與 TTS 口型貼合落差** | 中 | 人聲斷層已由單一 ElevenLabs `voice_id` 根除；畫風靠統一首幀圖與提示詞底座控制；TTS 口型貼合靠「聲音先行鎖定鏡長＋影片帶對白提示生成＋景別調度與 J/L-cut 切鏡」化解，並於 EP001 5.3 節(b) 實測校準（嚴禁為遷就口型退回漂移原生人聲）。 |
+| **跨模型（Omni vs H3）畫風斷層與 TTS 口型貼合落差** | 中 | 人聲斷層已由單一 ElevenLabs `voice_id` 根除；畫風靠統一首幀圖與提示詞底座控制；TTS 口型貼合靠「聲音先行鎖定鏡長＋影片帶對白提示生成＋景別調度與 J/L-cut 切鏡」化解，並於 EP001 5.3 節(b) 實測校準（嚴禁為遷就口型退回漂移原生人聲）。 |
 | **`gflow-cli` 自動化遇上游 Flow UI 改版或 Session 失效** | 中 | `flow_batch_runner.py` 遇 Session 過期即中止不重試，並支援 `gflow credits --refresh` 續期；若 Flow 網頁改版導致 CLI 暫失效，隨時降級至 `flow_prompt_sheet.md` 人工瀏覽器操作或 8.4 節 H3 Ref2V 補位。 |
 | **Colab 連線中斷或 L4 配額／CU 費率波動〔L4 官方費率未公布〕** | 中 | `comfy_batch_runner.py` 實作任務狀態檔（`jobs_state.json`）與斷點續傳；快線優先備妥 2.5D 證據卡＋VM TTS 降級方案（0 GPU）；L4 實際 CU 費率（2026-10 底有調漲回報）於 5.3 節(c) 實測校準回填。 |
 | **VM 磁碟爆滿（42GB）或 90 天試用到期** | 中 | 單集歸檔驗證後 24 小時內清除 VM 抽卡廢片；所有腳本與設定進 Git（API key 與憑證存 `~/.secrets/` 不進 Git）；第 75 天執行遷移演練。 |
@@ -996,12 +990,12 @@ SecondCivilization_Studio/
 | 分級／狀態 | 編號與主題 | 結論／建議選項／辦理責任 | 暫行預設值／備註 |
 | :--- | :--- | :--- | :--- |
 | **✅ 已定案（v1.2 拍板）** | 決策 1：IG 通路主場與冷啟動架構 | **已定案：完全獨立新帳號** | 擱置 `@chao.and.nao`、移除 Collab 流程；改以 Threads 快線＋Personal Lab 證據頁互導起量 |
-| **✅ 已定案（v1.3 拍板）** | 決策 3：聲音總策略與備援音源（原退回軌音源） | **已定案：全面改採 ElevenLabs v4 ＋ Voice Design 全合成 TTS 配音；原 A 案（創作者手機原聲補錄）作廢** | Veo 3.1／H3 原生音訊僅留環境聲／音效／音樂層、捨棄原生人聲；原退回軌改制為「TTS 備援梯隊」；MiniMax 因台灣讀音 0/4 正式淘汰 |
+| **✅ 已定案（v1.3 拍板）** | 決策 3：聲音總策略與備援音源（原退回軌音源） | **已定案：全面改採 ElevenLabs v4 ＋ Voice Design 全合成 TTS 配音；原 A 案（創作者手機原聲補錄）作廢** | Omni 1.2 Flash／H3 原生音訊僅留環境聲／音效／音樂層、捨棄原生人聲；原退回軌改制為「TTS 備援梯隊」；MiniMax 因台灣讀音 0/4 正式淘汰 |
 | **A 組：MVP 啟動前必辦** | **前置必辦 1（v1.3 新增）：ElevenLabs 帳號註冊與 API key 取得** | **創作者本人辦理**（選 Starter `$6/月` 或 Creator `$22/月` 商用方案；免費版不可商用） | API key 交付存入 VM `~/.secrets/elevenlabs.key`（權限 600，絕不進 repo），供 `tts_batch_runner.py` 與聲線驗收使用 |
 | **A 組：MVP 啟動前必辦** | **前置必辦 2（v1.3 新增）：主角「范蠡」聲線定版驗收** | **創作者＋Muse 辦理**（見 4.2.2 與 5.3 節前置硬門檻） | 未通過驗收稿（四詞＋「我是范蠡」＋情緒四連句）並鎖定 `voice_id` 至 `bible/voices/FANLI.yaml` 不得開拍 EP001 |
 | **A 組：MVP 啟動前必須拍板** | 決策 4：成片「事實分層角標」顯示方式 | 選項 A | —（決定 P0-5 疊加渲染規格） |
 | **A 組：MVP 啟動前必須拍板** | 決策 5：頭尾各剪 0.5 秒之「生成時長緩衝」 | 選項 A | —（決定 P0-2／P0-5 時長與裁切規則） |
-| **B 組：可延後決定** | 決策 2：Flow（1,050 點/月）點數使用策略 | 選項 A（含 Lite 切換） | EP001 先跑 2 顆 Flow 現行可用鏡＋其餘 H3，待 5.3 節實測後拍板 |
+| **B 組：可延後決定** | 決策 2：Flow（1,050 點/月）點數使用策略 | 選項 A（Omni 單一型號） | EP001 先跑 2 顆 Flow（Omni）鏡＋其餘 H3，待 5.3 節實測後拍板 |
 | **B 組：可延後決定** | 決策 6：Google Drive 歸檔自動化層級 | 選項 A | 先走選項 B（VM 不放憑證，自動打包＋手動上傳），穩態後再升級 OAuth |
 | **B 組：可延後決定** | 決策 7：上線初期連載節奏 | 選項 A | 暫採選項 A（雙週 1 常線＋機動快線）作預算基準，EP001 後依體力重估 |
 
@@ -1020,7 +1014,7 @@ SecondCivilization_Studio/
 - **原方案作廢說明**：原 v1.2 選項 A（創作者本人手機原聲補錄優先）依創作者「不用真人配音、不用創作者錄音」之明確指示**正式作廢**；原「雙軌原生人聲優先＋退回軌」架構同步翻轉。
 - **已拍板定案**：
   1. **對白全面改由 TTS 全合成配音**：首選 **ElevenLabs（`eleven_v4`）＋ Voice Design 全合成聲線**（不碰未授權真人聲源、免創作者出聲）；由 `tts_batch_runner.py` 於 VM 直呼 API 逐句生成並鎖定鏡長（聲音先行）。
-  2. **原生音訊分層保留**：Veo 3.1／MiniMax H3 影片生成可帶對白提示以取得口型與表演節奏，但組裝時**捨棄原生人聲**，原生音訊只保留環境聲、音效、音樂層。
+  2. **原生音訊分層保留**：Omni 1.2 Flash／MiniMax H3 影片生成可帶對白提示以取得口型與表演節奏，但組裝時**捨棄原生人聲**，原生音訊只保留環境聲、音效、音樂層。
   3. **原「退回軌」改制為「TTS 備援梯隊」**：主力 ElevenLabs v4 → **備選 1 Fish Audio 官方 API**（啟用前必須先過台灣讀音四詞驗收）→ **備選 2 CosyVoice 3 自架 Colab**（長期自持方案、Apache-2.0 商用）→ **保底 Microsoft Azure Speech zh-TW（`YunJhe`）**（旁白／系統音／緊急保底）。
   4. **選型與淘汰紀錄（來源：`VOICE_RESEARCH.md`）**：選型第一關為台灣讀音（克隆只學音色，讀音由模型語料決定）。依第三方盲聽四詞實測（「垃圾、企業、危險、星期」），ElevenLabs v4 過關定案；**MiniMax Speech（2.8 HD/Turbo）因台灣讀音 0/4 全錯且克隆無法修正，正式淘汰不列備選**；F5-TTS／ChatTTS（CC-BY-NC）與 Edge-TTS（非官方無商用授權）亦不列入產線。
 
@@ -1050,9 +1044,9 @@ SecondCivilization_Studio/
 
 #### 【B 組】可延後決定（3 題，附暫行預設值以便產線先跑）
 
-##### 決策 2：Google Flow（1,050 點/月）點數使用策略（含 2026-12-05 退役切 Lite-only）
-- **暫行預設值**：EP001 MVP 先採**「2 顆核心鏡走 Flow 現行可用模型（12/05 前測 Fast，12/05 後測 Lite，均由 `flow_batch_runner.py` 自動執行）＋其餘對白走 H3」**執行實測；待完成第 5.3 節(d) 驗證 Lite 實際單次點數與英雄鏡畫質後，再於 EP002 前正式拍板長期配額（若 Lite 畫質不達標則自動啟用 2.5 節 H3 Ref2V 補位預設）。
-- **選項 A（推薦）**：12/05 前以 **Veo 3.1 Fast**、12/05 後以 **Veo 3.1 Lite**（畫質達標前提下）覆蓋每集 4 顆核心對白／Hook 鏡（穩態 5 集／月起）。
+##### 決策 2：Google Flow（1,050 點/月）點數使用策略（Omni 單一型號定案後簡化）
+- **暫行預設值**：EP001 MVP 先採**「2 顆核心鏡走 Flow（Omni 1.2 Flash，由 `flow_batch_runner.py` 自動執行）＋其餘對白走 H3」**執行實測；待完成第 5.3 節(d) 驗證 Omni 實際逐秒扣點與英雄鏡畫質後，再於 EP002 前正式拍板長期配額（若 Omni 畫質不達標則依 §2.3 由 H3 Ref2VA 補位）。
+- **選項 A（推薦）**：以 **Omni 1.2 Flash**（3.0 點／生成秒）覆蓋每集 4 顆核心對白／Hook 鏡（穩態 5 集／月起）。
 - **選項 B**：嚴格壓縮 Flow 用量（每集 0–1 顆 Hook，或僅用 `gflow run` 免費產圖），主力對白與英雄鏡全部交由 `minimax-h3-video`（Ref2V）自動跑完（不耗 Flow 點，產能可衝 8 集/月）。
 
 ##### 決策 6：Google Drive 歸檔自動化層級
