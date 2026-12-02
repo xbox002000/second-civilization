@@ -437,7 +437,7 @@ N = resolve_dynamic_n(episode_id, shot.shot_type, engine, track, yield_log)
 
 ## 4. 聲音總策略：全面 TTS 配音與原生環境聲分離混音（v1.3 定案翻轉）
 
-依聲音方案深度研究報告（`VOICE_RESEARCH.md`，2026-11-27）與創作者拍板定案：**本產線自 v1.3 起全面翻轉聲音策略——所有對白改由全合成 TTS 配音，首選 ElevenLabs（`eleven_v4`）＋ Voice Design 全合成聲線（不用真人配音、不用創作者錄音、不 clone 未授權真人聲音）；Veo 3.1／MiniMax H3 的原生音訊僅保留環境聲、音效、音樂層，原生人聲於組裝時一律捨棄。**原第 9.2 節決策 3 之 A 案（創作者手機原聲補錄）正式作廢，「退回軌」改制為「TTS 備援梯隊」。
+依聲音方案深度研究報告（`VOICE_RESEARCH.md`，2026-11-27）與創作者拍板定案：**本產線自 v1.3 起全面翻轉聲音策略——所有對白改由全合成 TTS 配音，首選 ElevenLabs（`eleven_v4`）＋ Voice Design 全合成聲線（不用真人配音、不用創作者錄音、不 clone 未授權真人聲音）；Omni 1.2 Flash／MiniMax H3 的原生音訊僅保留環境聲、音效、音樂層，原生人聲於組裝時一律捨棄。**原第 9.2 節決策 3 之 A 案（創作者手機原聲補錄）正式作廢，「退回軌」改制為「TTS 備援梯隊」。
 
 ### 4.1 決策背景、主流程與口型貼合標準
 
