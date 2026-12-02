@@ -155,8 +155,13 @@
       "sfx": [
         "faint lakeside moisture air tail dissolving into quiet 60Hz studio monitor hum"
       ],
-      "asset_refs": [],
-      "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect; unbuilt 2026 studio scene pack skipped per Red Line 3",
+      "asset_refs": [
+        {
+          "asset_id": "LOC-STUDIO-2026-NIGHT",
+          "role": "scene"
+        }
+      ],
+      "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect; anchored to locked v3 3D scene pack LOC-STUDIO-2026-NIGHT",
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
       "control_method": "L1_prompt",
@@ -215,7 +220,12 @@
       "sfx": [
         "sharp dual alert chime and cooling fan whine"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-STUDIO-2026-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -270,7 +280,12 @@
       "sfx": [
         "phone message buzz on wooden desk"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-STUDIO-2026-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -343,7 +358,12 @@
       "sfx": [
         "tinny telephone speakerphone bandpass tone"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-STUDIO-2026-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first voiceover desk shot requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -420,7 +440,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S04",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S05"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S05",
+        "keyframe_source_refs": [
+          "AYU-VIEW-45",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -495,7 +519,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S05",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S06"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S06",
+        "keyframe_source_refs": [
+          "AYU-VIEW-45",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -556,6 +584,10 @@
         {
           "asset_id": "AYU-VIEW-45",
           "role": "character"
+        },
+        {
+          "asset_id": "LOC-STUDIO-2026-NIGHT",
+          "role": "scene"
         }
       ],
       "first_frame": {
@@ -636,6 +668,10 @@
             "overlay_text",
             "native_audio"
           ]
+        },
+        {
+          "asset_id": "LOC-STUDIO-2026-NIGHT",
+          "role": "scene"
         }
       ],
       "first_frame": {
@@ -712,7 +748,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S08",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S09"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S09",
+        "keyframe_source_refs": [
+          "SYS01-REF-FULL-FRONT",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -784,7 +824,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S09",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S10"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S10",
+        "keyframe_source_refs": [
+          "SYS01-REF-FULL-FRONT",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -859,7 +903,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S10",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S11"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S11",
+        "keyframe_source_refs": [
+          "AYU-VIEW-45",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -944,7 +992,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S11",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S12"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S12",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -1013,7 +1065,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S12",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S13"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S13",
+        "keyframe_source_refs": [
+          "AYU-VIEW-45",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -1098,7 +1154,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S13",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S14"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S14",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -1156,7 +1216,12 @@
       "sfx": [
         "subtle low sub-bass realisation thrum"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-STUDIO-2026-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -1207,6 +1272,10 @@
         {
           "asset_id": "AYU-2026-ROOT",
           "role": "character"
+        },
+        {
+          "asset_id": "LOC-STUDIO-2026-NIGHT",
+          "role": "scene"
         }
       ],
       "first_frame": {
@@ -1292,7 +1361,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S16",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S17"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S17",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-STUDIO-2026-NIGHT"
+        ]
       },
       "scene_id": "LOC-STUDIO-2026-NIGHT",
       "light_card_ref": "LK-STUDIO-2026-NIGHT",
@@ -1344,8 +1417,13 @@
       "sfx": [
         "distant tire roll on damp asphalt and engine idle stop"
       ],
-      "asset_refs": [],
-      "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect; unbuilt server room scene pack skipped per Red Line 3",
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
+      "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect; anchored to locked v3 3D scene pack LOC-WEST-SERVER-NIGHT",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
       "control_method": "L1_prompt",
@@ -1407,7 +1485,16 @@
           "note": "Lao Zhou plants broom handle across threshold"
         }
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LAOZHOU-VIEW-45L",
+          "role": "character"
+        },
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S18"
@@ -1489,7 +1576,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S19",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S20"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S20",
+        "keyframe_source_refs": [
+          "LAOZHOU-VIEW-45L",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -1558,7 +1649,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S20",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S21"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S21",
+        "keyframe_source_refs": [
+          "AYU-VIEW-45",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -1638,7 +1733,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S21",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S22"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S22",
+        "keyframe_source_refs": [
+          "LAOZHOU-VIEW-45L",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -1702,7 +1801,12 @@
       "sfx": [
         "quiet fluorescent hum and distant night rain air"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -1751,7 +1855,12 @@
       "sfx": [
         "soft dry bamboo creak under tightened grip"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first faceless hands insert requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -1813,6 +1922,10 @@
         {
           "asset_id": "FANLI-OUTFIT-01-45R",
           "role": "character"
+        },
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
         }
       ],
       "first_frame": {
@@ -1872,7 +1985,12 @@
         "type": "digital_push_in",
         "scale_end": 1.05
       },
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -1952,7 +2070,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S26",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S27"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S27",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2032,7 +2154,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S27",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S28"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S28",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2092,7 +2218,16 @@
       "sfx": [
         "bamboo broom handle clacking gently against concrete wall"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LAOZHOU-VIEW-45L",
+          "role": "character"
+        },
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S28"
@@ -2152,7 +2287,12 @@
       "sfx": [
         "heavy mechanical breaker clunk and cooling fan spin-up"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "first_frame": {
         "source": "derived_shot",
@@ -2213,7 +2353,12 @@
       "sfx": [
         "harsh sync-failure error beep"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2282,7 +2427,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S31",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S32"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S32",
+        "keyframe_source_refs": [
+          "SYS01-REF-FULL-FRONT",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2354,7 +2503,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S32",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S33"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S33",
+        "keyframe_source_refs": [
+          "SYS01-REF-FULL-FRONT",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2428,7 +2581,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S33",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S34"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S34",
+        "keyframe_source_refs": [
+          "AYU-VIEW-45",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2494,6 +2651,10 @@
         {
           "asset_id": "FANLI-OUTFIT-01-45R",
           "role": "character"
+        },
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
         }
       ],
       "first_frame": {
@@ -2575,7 +2736,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S35",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S36"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S36",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2645,7 +2810,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S36",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S37"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S37",
+        "keyframe_source_refs": [
+          "LAOZHOU-VIEW-45L",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2723,7 +2892,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S37",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S38"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S38",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2780,7 +2953,12 @@
       "sfx": [
         "firm metallic connector click and rising turbine hum"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2841,7 +3019,12 @@
       "sfx": [
         "rising digital chime flattening into stalled hum"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2907,7 +3090,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S40",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S41"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S41",
+        "keyframe_source_refs": [
+          "AYU-VIEW-45",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -2984,7 +3171,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S41",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S42"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S42",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -3053,7 +3244,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S42",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S43"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S43",
+        "keyframe_source_refs": [
+          "LAOZHOU-VIEW-45L",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -3134,7 +3329,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S43",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S44"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S44",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-WEST-SERVER-NIGHT"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -3191,7 +3390,12 @@
       "sfx": [
         "heavy breaker slam followed by full-room server roar"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -3252,7 +3456,12 @@
       "sfx": [
         "clean harmonic lock tone over full server hum"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-NIGHT",
       "light_card_ref": "LK-WEST-SERVER-NIGHT",
@@ -3303,6 +3512,10 @@
         {
           "asset_id": "AYU-VIEW-45",
           "role": "character"
+        },
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
         }
       ],
       "first_frame": {
@@ -3363,7 +3576,16 @@
           "note": "hand flips tuition bill face-down"
         }
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LAOZHOU-VIEW-45L",
+          "role": "character"
+        },
+        {
+          "asset_id": "LOC-WEST-SERVER-NIGHT",
+          "role": "scene"
+        }
+      ],
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S47"
@@ -3427,7 +3649,16 @@
       "sfx": [
         "soft crystal clink ambient interrupted by sharp phone buzz"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "MANAGER-VIEW-45R",
+          "role": "character"
+        },
+        {
+          "asset_id": "LOC-BANQUET-HALL-NIGHT",
+          "role": "scene"
+        }
+      ],
       "scene_id": "LOC-BANQUET-HALL-NIGHT",
       "light_card_ref": "LK-BANQUET-HALL-NIGHT",
       "control_method": "L1_prompt",
@@ -3483,7 +3714,12 @@
         "type": "digital_push_in",
         "scale_end": 1.05
       },
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-BANQUET-HALL-NIGHT",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-BANQUET-HALL-NIGHT",
       "light_card_ref": "LK-BANQUET-HALL-NIGHT",
@@ -3536,7 +3772,16 @@
           "note": "wine glass stops dead and smile stiffens"
         }
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "MANAGER-VIEW-45R",
+          "role": "character"
+        },
+        {
+          "asset_id": "LOC-BANQUET-HALL-NIGHT",
+          "role": "scene"
+        }
+      ],
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S50"
@@ -3597,7 +3842,16 @@
       "sfx": [
         "glass set firmly on linen and quiet muffled footsteps"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "MANAGER-VIEW-45R",
+          "role": "character"
+        },
+        {
+          "asset_id": "LOC-BANQUET-HALL-NIGHT",
+          "role": "scene"
+        }
+      ],
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S51"
@@ -3673,7 +3927,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S52",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S53"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S53",
+        "keyframe_source_refs": [
+          "MANAGER-VIEW-45R",
+          "LOC-BANQUET-HALL-NIGHT"
+        ]
       },
       "scene_id": "LOC-BANQUET-HALL-NIGHT",
       "light_card_ref": "LK-BANQUET-HALL-NIGHT",
@@ -3749,7 +4007,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S53",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S54"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S54",
+        "keyframe_source_refs": [
+          "MANAGER-PROFILE-R",
+          "LOC-BANQUET-HALL-NIGHT"
+        ]
       },
       "scene_id": "LOC-BANQUET-HALL-NIGHT",
       "light_card_ref": "LK-BANQUET-HALL-NIGHT",
@@ -3812,6 +4074,10 @@
         {
           "asset_id": "FANLI-OUTFIT-01-45R",
           "role": "character"
+        },
+        {
+          "asset_id": "LOC-WEST-SERVER-EXT-DAWN",
+          "role": "scene"
         }
       ],
       "scene_id": "LOC-WEST-SERVER-EXT-DAWN",
@@ -3877,6 +4143,10 @@
         {
           "asset_id": "FANLI-OUTFIT-01-45R",
           "role": "character"
+        },
+        {
+          "asset_id": "LOC-WEST-SERVER-EXT-DAWN",
+          "role": "scene"
         }
       ],
       "first_frame": {
@@ -3944,7 +4214,12 @@
       "sfx": [
         "crisp paper page turn and wet ink brush stroke"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-EXT-DAWN",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-EXT-DAWN",
       "light_card_ref": "LK-WEST-SERVER-DAWN",
@@ -4032,7 +4307,11 @@
       "first_frame": {
         "source": "derived_shot",
         "ref_shot_id": "S57",
-        "approval_ref": "PENDING-STAGE3-QC1-EP001-S58"
+        "approval_ref": "PENDING-STAGE3-QC1-EP001-S58",
+        "keyframe_source_refs": [
+          "FANLI-OUTFIT-01-45R",
+          "LOC-WEST-SERVER-EXT-DAWN"
+        ]
       },
       "scene_id": "LOC-WEST-SERVER-EXT-DAWN",
       "light_card_ref": "LK-WEST-SERVER-DAWN",
@@ -4095,7 +4374,12 @@
       "sfx": [
         "soft dry paper cover thud into clean silence"
       ],
-      "asset_refs": [],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-WEST-SERVER-EXT-DAWN",
+          "role": "scene"
+        }
+      ],
       "prompt_override_reason": "Wan 2.2 non-S2V i2v_first closing insert requires Spec §A.4 English video_prompt dialect",
       "scene_id": "LOC-WEST-SERVER-EXT-DAWN",
       "light_card_ref": "LK-WEST-SERVER-DAWN",

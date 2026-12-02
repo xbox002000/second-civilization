@@ -1,0 +1,23 @@
+light_lock_id: LK-STUDIO-2026-NIGHT
+scene_id: LOC-STUDIO-2026-NIGHT
+time_of_day: 2026 深夜（晚間約 22:14，距明早 9:00 倒數 10:46:00）
+script_segments:
+- SEG-01
+- SEG-02
+blockout_sun_vec:
+- -6
+- 4.5
+- 2
+key_light_direction: Screen-left (-X) cool blue-white workstation monitor glow (5800-6400K)
+  + crimson offline alert bounce across foreground desk
+fill_light: Dim overhead warm practical lamp from top-right (+X/+Y, 3200K) softly
+  rim-lighting Ayu and room right edge; subtle ice-cyan holographic rim bounce on
+  Fanli/Ayu when SYS-01 appears in SEG-02
+palette_3pt:
+- 深炭灰工作室牆面
+- 冷藍白／暗紅警報螢幕反光
+- 低照度暖琥珀頂燈局部補光
+forbidden:
+- 高飽和電競 RGB 燈帶
+- 窗外白天強光
+- 未指定之螢幕亂碼字（白板／手機／平板須依 Spec v3.2 §6.3 指定內容）

@@ -1,0 +1,24 @@
+char_id: MANAGER
+status: LOCKED
+locked_date: "2026-12-02"
+voice_name: MANAGER-VOICE-A2
+voice_id: dYZrMJ8V86eVlYgAbnmC
+provider: ElevenLabs
+model_id: eleven_v4
+voice_settings:
+  stability: 0.72
+  similarity_boost: 0.75
+  use_speaker_boost: true
+output_format: mp3_44100_128
+design_prompt: "A 40-year-old Taiwanese corporate platform executive with a smooth, polished, cool baritone voice and crisp urban Taipei Mandarin accent. Cultured and polite on the surface yet icily calculating and authoritative underneath, unhurried controlled delivery, no broadcaster exaggeration."
+acceptance:
+  script:
+    four_words: "垃圾分類記得做好，星期三見。企業合作請聯絡我們，危險的動作不要做。"
+    ep01_lines: "趙處。城西那間死機房——明早六點，查它的消防、用電。"
+  audition_files:
+    - "~/drama-line/voices/ep01_supporting/manager/MANAGER_A2.mp3"
+  history: "2026-12-02 透過 ElevenLabs Voice Design（eleven_ttv_v3）雙方向 6 組候選（A1–A3 / B1–B3）逐組試聽評分，A2 以 94/100 勝出定版；原 Stage 3 暫代聲線 Roger 已汰除未轉正。"
+  pronunciation_notes: "四詞（垃圾 lè-sè／星期 xīng-qī／企業 qì-yè／危險 wéi-xiǎn）100% 台灣國語精準通過；冷靜克制如公文措辭，極具算力平台高階主管壓迫感。"
+rules:
+  - "模型升級視同換聲，須重跑驗收稿回歸試聽並經簽核才可變更 model_id 或參數。"
+  - "同一角色嚴禁混用其他引擎或聲線。"

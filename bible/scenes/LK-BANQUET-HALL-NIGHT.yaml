@@ -1,0 +1,22 @@
+light_lock_id: LK-BANQUET-HALL-NIGHT
+scene_id: LOC-BANQUET-HALL-NIGHT
+time_of_day: 2026 深夜（高端私人酒局包廂，高樓俯瞰夜景）
+script_segments:
+- SEG-06
+blockout_sun_vec:
+- -5
+- 7
+- 2
+key_light_direction: Warm amber overhead chandelier key light from top-left (-X/+Y,
+  2900-3200K) illuminating banquet table and Manager's left side
+fill_light: Cool dark blue nocturnal city skyline reflection entering from right (+X,
+  6200-6800K) floor-to-ceiling glass window, half-lighting Manager's profile during
+  S53/S54 phone call
+palette_3pt:
+- 低飽和暖琥珀黃銅與深木包廂
+- 潔白桌布與水晶杯微光
+- 右側落地窗深炭冷藍都會夜景
+forbidden:
+- 夜店霓虹閃爍
+- 喧鬧人群搶焦（僅失焦背景質感）
+- 玻璃窗外可辨大樓商標或文字

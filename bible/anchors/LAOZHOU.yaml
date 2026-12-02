@@ -1,0 +1,59 @@
+# bible/anchors/LAOZHOU.yaml — 老周（城西機房老闆）跨鏡身分錨點唯一準據（v3 / 2026-12-02）
+# 依據：scripts/EP01_HYBRID_STYLE_DRAFT_v2.md (LOCKED) + docs/production/CHARACTER_SLATE_v1.md
+char_id: LAOZHOU
+name_zh: 老周（城西機房老闆）
+status: LOCKED
+locked_date: "2026-12-02"
+canonical_age_band: "52-55 歲台灣基層實務派中年男子（劇本依據：阿嶼稱「周叔」、桌角有大學學費催繳單；具體容貌為 2026-12-02 提案定妝）"
+identity_master: casting/laozhou/root.jpg
+single_view_refs:
+  front_root: casting/laozhou/root.jpg
+  angle_45L: casting/laozhou/view-45L.jpg      # 朝畫面左（EP01 SEG-03/05 預設朝向）
+  angle_45R: casting/laozhou/view-45R.jpg      # 朝畫面右
+  profile_L: casting/laozhou/view-profileR.jpg # 實圖為左側面（朝畫面左，檔名維持生成紀錄；痣側右 45° 已由 45L/45R 清晰鎖定）
+  back: casting/laozhou/view-back.jpg
+expression_sheet_reference_only: casting/laozhou/view-expressions.jpg # 僅供 QC-1 目視對照，嚴禁直接餵入影片生成模型
+
+anchors:
+  - anchor_id: ANC-LAOZHOU-01
+    name: 右下巴嘴角下方暗褐立體小痣（實圖落點鎖定）
+    category: permanent_anatomical
+    applies_to_eras: ["2026"]
+    applies_to_outfits: ["LAOZHOU-WORKWEAR"]
+    spec:
+      anatomical_side: right_lower_chin_below_mouth_corner
+      screen_side_frontal: viewer_left
+      appearance: "清晰暗褐色圓形小痣，位於解剖學右下巴嘴角斜下方（正面圖畫面左側）；以 root.jpg 實際落點為準"
+    visibility_by_scale:
+      required_visible: ["CU", "ECU", "MCU"]
+      optional_in: ["MS", "MLS", "WS", "OTS"]
+    qc_gate_key: age_id
+    prompt_en_positive: "distinct small dark brown mole on his anatomical right lower chin just below the right corner of his mouth (viewer's left)"
+
+  - anchor_id: ANC-LAOZHOU-02
+    name: 花白兩鬢短平頭＋風霜膚質（提案定妝）
+    category: permanent_anatomical
+    applies_to_eras: ["2026"]
+    applies_to_outfits: ["LAOZHOU-WORKWEAR"]
+    spec:
+      hair: "極短黑灰夾雜短平頭，兩鬢明顯花白"
+      face_texture: "53 歲日曬微糙小麥膚色、明顯抬頭紋／眉心川字紋／眼角魚尾紋與法令紋、下巴微許灰白短鬍渣；嚴禁美顏磨皮或年輕化"
+    forbidden_in_anchor: ["黑亮長髮", "年輕化光滑美顏肌", "西裝領帶", "過度誇張喜劇表演"]
+    qc_gate_key: age_id
+    prompt_en_positive: "53-year-old ordinary Taiwanese working-class man, short cropped salt-and-pepper crew cut with graying temples, weathered tanned skin with natural forehead lines, crow's feet, deep nasolabial folds and faint graying chin stubble"
+
+  - anchor_id: ANC-LAOZHOU-03
+    name: 褪色微塵深藍工裝夾克＋深灰舊圓領 T 恤（LAOZHOU-WORKWEAR，提案定妝）
+    category: permanent_costume
+    applies_to_eras: ["2026"]
+    applies_to_outfits: ["LAOZHOU-WORKWEAR"]
+    spec:
+      outer: "褪色洗舊、略帶機房粉塵感之深海軍藍粗布翻領工裝夾克（敞領，無可讀徽章與字樣）"
+      inner: "素面磨舊深炭灰棉質圓領 T 恤"
+    forbidden_in_anchor: ["全新光鮮外套", "品牌商標字樣", "商務西裝"]
+    qc_gate_key: costume_4pt
+    prompt_en_positive: "faded dusty dark navy heavy cotton utility work jacket with open collar over a worn plain dark charcoal crewneck t-shirt, unbranded"
+
+usage_rules:
+  - "正片非 S2V 鏡一律只引用單張單視角檔（EP01 S19/S29/S48 朝畫面左，優先引用 LAOZHOU-VIEW-45L）；嚴禁直接餵入 view-expressions.jpg 多格圖。"
+  - "Wan S2V 對白鏡（S20/S22/S37/S43）依 Spec v3.2 §1.2 不疊傳角色圖，於 Stage 3 關鍵幀合成階段以 LAOZHOU-VIEW-45L / LAOZHOU-ROOT 鑄造首幀並過 QC-1。"

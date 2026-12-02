@@ -1,0 +1,23 @@
+char_id: SYS01
+aliases: ["SYS-01"]
+status: LOCKED
+locked_date: "2026-11-28"
+voice_name: SYS01-VOICE-C
+voice_id: TxMTMY8C92RWqbwiUZAk
+provider: ElevenLabs
+model_id: eleven_v4
+voice_settings:
+  stability: 0.72
+  similarity_boost: 0.75
+  use_speaker_boost: true
+output_format: mp3_44100_128
+direction: "sweet Taiwanese-girl voice (Creator-set 2026-11-28 23:12; candidate C selected 23:32)"
+design_prompt: "A Taiwanese woman in her mid-twenties with a sweet, smooth and mellow voice and a light Taiwanese Mandarin lilt. Gentle, reassuring and composed, sweet on the surface and quietly intelligent underneath, speaking Mandarin Chinese as a personal AI assistant."
+acceptance:
+  audition_files:
+    - "~/drama-line/sys01-voice-auditions/sys01_cand_C.mp3"
+    - "~/drama-line/sys01-voice-auditions/sys01_cand_C_locked_verify.mp3"
+  history: "2026-11-28 由 Creator 自候選 A/B/C 試聽鎖定 C（VM 原檔 ~/drama-line/bible/voices/SYS01.yaml）；2026-12-02 同步入 repo（帳務同步，參數零變更）。"
+rules:
+  - "模型升級視同換聲，須重跑驗收稿回歸試聽並經 Creator 簽核才可變更 model_id 或參數。"
+  - "同一角色嚴禁混用其他引擎或聲線。"

@@ -1,6 +1,6 @@
 # 關鍵人物表 v1（第二次文明・第一季）
 
-> 狀態：**工作版，2026-12-01**。架構出自劇情框架 v1（ACCEPTED §8）與落點決策單；女主定位與操盤手性別為 Creator 2026-12-01 拍板。
+> 狀態：**工作版，2026-12-02 更新（EP-01 開拍前資產補齊同步）**。架構出自劇情框架 v1（ACCEPTED §8）與落點決策單；女主定位與操盤手性別為 Creator 2026-12-01 拍板。
 > 規則：有台詞或有特寫的角色，開拍前必先鎖角色卡（全角色卡令）；本表「資產狀態」欄即開拍前置清單。
 
 ## 人物表現規則（2026-12-01 Creator 裁決・人物層擴大退修）
@@ -27,7 +27,7 @@
 ### 阿嶼（男二／夥伴）
 - 功能：第一接觸者（2022，28 歲，杭州科技業被裁返鄉、負債顧蟹塘）→ 2026 事業夥伴。他是觀眾的代入點：負責不信、追問、把范蠡的判斷翻成人話；每兩集須在專業上勝范蠡一次（公式硬規）。
 - 弧線：靠范蠡翻身 → 學會自己下棋 → M3 因范蠡判錯付真實代價（財務虧損＋合規風險）而短暫拆夥 → M4 自己走完一步棋回來。
-- 資產：未建——青年版（2022）與成年版（2026）共用身分資產，列 SM-CARD-1 首批。
+- 資產：角色卡 VERIFIED_WITH_NOTES（SM-CARD-1 雙時期卡 `~/drama-line/sm-card-1/`，右臉頰小痣錨點）；聲線 LOCKED（`AYU-VOICE-A3`，`bible/voices/AYU.yaml`）。
 
 ## 對手陣營：算力套利共同體
 
@@ -55,11 +55,11 @@
 
 ### 老周（城西機房老闆）
 - 功能：EP01 的閒置產能與「上次試，試掉半條命」的人性邏輯；M1 的產能盟友。
-- 資產：未建——EP01 重製開拍前鎖卡。
+- 資產：角色卡 LOCKED（2026-12-02，`~/drama-line/casting/laozhou/`，錨點檔 `bible/anchors/LAOZHOU.yaml`）；聲線 LOCKED（`LAOZHOU-VOICE-A3`，`bible/voices/LAOZHOU.yaml`）。
 
 ### 平台經理／趙處（程序之手）
 - 功能：聯盟意志的傳達層：一通電話、一份查核令。趙處只聞其名（EP01 尾鉤），是操盤手筆跡的上游伏筆。
-- 資產：平台經理未建（EP01 有鏡頭）；趙處不建卡（只出名不出人）。
+- 資產：平台經理角色卡 VERIFIED_WITH_NOTES（2026-12-02，`~/drama-line/casting/manager/` 已鎖定 root/45R/45L/profile 四單視角足敷 EP01 全鏡，back 與 expressions 遇 Flow WAF 403 依紀律止步待冷卻補拍；錨點檔 `bible/anchors/MANAGER.yaml`）；聲線 LOCKED（`MANAGER-VOICE-A2`，`bible/voices/MANAGER.yaml`）。趙處不建卡（只出名不出人）；客服（電話）免建視覺卡、聲線 LOCKED（`CS-PHONE-VOICE-A2`，`bible/voices/CS_PHONE.yaml`）。
 
 ## 不在場的人
 

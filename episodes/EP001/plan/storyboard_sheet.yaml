@@ -1,1992 +1,2129 @@
 # EP-01 Real Production Storyboard Sheet (Workflow v3.2 / Hybrid Formula v2)
 # Sole Script Source: scripts/EP01_HYBRID_STYLE_DRAFT_v2.md (LOCKED 2026-12-01, blob 7e4e23c6b9b65a736579be70369284465bb18523)
 # Spec: docs/production/STORYBOARD-SPEC-V3.md (v3.2) + docs/production/DESIGN.md (§2.3, §2.4, §2.4.1)
-# Red Line 3 (All-Character-Card Mandate): Only LOCKED/VERIFIED assets are cited in asset_refs[].
-# Uncovered characters (LAOZHOU, MANAGER), unbuilt 2026 3D scene packs, props, and unlocked voices
-# are intentionally omitted from asset_refs[] and logged in docs/production/STAGE3_EP01_PACK_REPORT.md.
+# Asset-Complete Backfill (2026-12-02): All EP-01 characters (FANLI, SYS01, AYU, LAOZHOU, MANAGER),
+# all 4 2026 v3 3D Blockout scene packs (LOC-STUDIO-2026-NIGHT, LOC-WEST-SERVER-NIGHT,
+# LOC-BANQUET-HALL-NIGHT, LOC-WEST-SERVER-EXT-DAWN), and all 6 locked ElevenLabs voices are backfilled.
+# Wan S2V shots strictly keep 1 first_frame ref in asset_refs[] (Spec v3.2 §1.2 no-stacking) and record
+# locked character + scene source refs in first_frame.keyframe_source_refs[] for Stage 3 KF synthesis.
 
-schema_version: "3.0"
+schema_version: '3.0'
 episode_id: EP001
 production_mode: normal
 accelerator: L4
-
 segments:
-  - segment_id: SEG-01
-    scene_id: LOC-STUDIO-2026-NIGHT
-    light_card_ref: LK-STUDIO-2026-NIGHT
-    time_layer: "2026"
-    segment_pacing_profile: hook
-    axis_plan: "Studio desk axis: monitors & whiteboard screen-left, AYU screen-right facing left toward phone and monitors"
-    lighting_base: "Cool blue-white monitor glow from screen left, crimson alert bounce on desk, dim overhead warm practical lamp from top right"
-    atmosphere: "Muted charcoal slate, dark industrial blue shadows, restrained natural 35mm film grain palette"
-    ambience:
-      source: library_roomtone
-      asset_id: studio_night_hum_48k
-      target_db: -26.0
-      transition_bridge_note: "GATE_REPORT_M1_v1 Warn 2 bridge: 1.5s faint taihu_dawn_water_48k moisture tail fades under S01 studio hum paired with coffee mug condensation on curled 2022 crab-pond notebook."
-
-  - segment_id: SEG-02
-    scene_id: LOC-STUDIO-2026-NIGHT
-    light_card_ref: LK-STUDIO-2026-NIGHT
-    time_layer: "2026"
-    segment_pacing_profile: confrontation
-    axis_plan: "180-deg studio desk axis: FANLI & SYS-01 screen-left facing right, AYU screen-right facing left"
-    lighting_base: "Cool blue-white monitor glow from screen left, subtle ice-cyan holographic bounce from SYS-01, warm practical lamp fill from top right"
-    atmosphere: "Muted charcoal slate, cool steel shadows, restrained natural film palette"
-    ambience:
-      source: library_roomtone
-      asset_id: studio_night_hum_48k
-      target_db: -26.0
-
-  - segment_id: SEG-03
-    scene_id: LOC-WEST-SERVER-NIGHT
-    light_card_ref: LK-WEST-SERVER-NIGHT
-    time_layer: "2026"
-    segment_pacing_profile: escalation
-    axis_plan: "180-deg West-city server room doorway & aisle axis: FANLI & AYU screen-left facing right, LAOZHOU screen-right facing left"
-    lighting_base: "Cool sodium-blue night exterior spill from left doorway, dim overhead tungsten work-lamp casting warm amber pool on right desk"
-    atmosphere: "Desaturated wet concrete slate, dusty matte dark steel and muted amber practical film palette"
-    ambience:
-      source: library_roomtone
-      asset_id: alley_night_wet_48k
-      target_db: -25.0
-
-  - segment_id: SEG-04
-    scene_id: LOC-WEST-SERVER-NIGHT
-    light_card_ref: LK-WEST-SERVER-NIGHT
-    time_layer: "2026"
-    segment_pacing_profile: confrontation
-    axis_plan: "180-deg server console axis: SYS-01 & FANLI screen-left facing right, AYU screen-right facing left"
-    lighting_base: "Cool sodium-blue spill from left doorway, dim overhead tungsten work-lamp, crimson sync-failure monitor bounce from screen right"
-    atmosphere: "Desaturated dusty charcoal steel and dark red warning glow natural film palette"
-    ambience:
-      source: library_roomtone
-      asset_id: studio_night_hum_48k
-      target_db: -24.0
-
-  - segment_id: SEG-05
-    scene_id: LOC-WEST-SERVER-NIGHT
-    light_card_ref: LK-WEST-SERVER-NIGHT
-    time_layer: "2026"
-    segment_pacing_profile: climax
-    axis_plan: "180-deg server rack aisle axis: FANLI & AYU screen-left facing right, LAOZHOU screen-right facing left"
-    lighting_base: "Cool sodium-blue spill from left doorway, dim overhead tungsten work-lamp, rising emerald-green rack LEDs and bright monitor glow from right"
-    atmosphere: "Desaturated charcoal steel shifting toward crisp emerald monitor luminance, natural film palette"
-    ambience:
-      source: library_roomtone
-      asset_id: studio_night_hum_48k
-      target_db: -23.0
-
-  - segment_id: SEG-06
-    scene_id: LOC-BANQUET-HALL-NIGHT
-    light_card_ref: LK-BANQUET-HALL-NIGHT
-    time_layer: "2026"
-    segment_pacing_profile: confrontation
-    axis_plan: "Banquet foreground-to-window axis: MANAGER screen-left facing right toward glass facade and city night skyline"
-    lighting_base: "Warm amber chandelier top-left key light inside banquet hall, cool dark blue city window reflection from screen right"
-    atmosphere: "Muted warm amber brass and deep charcoal night glass natural film palette"
-    ambience:
-      source: library_roomtone
-      asset_id: studio_night_hum_48k
-      target_db: -28.0
-
-  - segment_id: SEG-07
-    scene_id: LOC-WEST-SERVER-EXT-DAWN
-    light_card_ref: LK-WEST-SERVER-DAWN
-    time_layer: "2026"
-    segment_pacing_profile: revelation
-    axis_plan: "Solitary dawn exterior axis (no Ayu, no SYS-01): FANLI screen-left facing right at outdoor faucet and concrete steps"
-    lighting_base: "Soft cool blue-grey early dawn daylight from screen right east horizon, muted wet concrete shadow fill on left"
-    atmosphere: "Muted pale morning slate, wet charcoal concrete and ink-black natural film palette"
-    ambience:
-      source: library_roomtone
-      asset_id: taihu_dawn_water_48k
-      target_db: -27.0
-
+- segment_id: SEG-01
+  scene_id: LOC-STUDIO-2026-NIGHT
+  light_card_ref: LK-STUDIO-2026-NIGHT
+  time_layer: '2026'
+  segment_pacing_profile: hook
+  axis_plan: 'Studio desk axis: monitors & whiteboard screen-left, AYU screen-right facing left toward phone and monitors'
+  lighting_base: Cool blue-white monitor glow from screen left, crimson alert bounce on desk, dim overhead warm practical lamp from top right
+  atmosphere: Muted charcoal slate, dark industrial blue shadows, restrained natural 35mm film grain palette
+  ambience:
+    source: library_roomtone
+    asset_id: studio_night_hum_48k
+    target_db: -26.0
+    transition_bridge_note: 'GATE_REPORT_M1_v1 Warn 2 bridge: 1.5s faint taihu_dawn_water_48k moisture tail fades under S01 studio hum paired with coffee mug condensation on curled 2022 crab-pond notebook.'
+- segment_id: SEG-02
+  scene_id: LOC-STUDIO-2026-NIGHT
+  light_card_ref: LK-STUDIO-2026-NIGHT
+  time_layer: '2026'
+  segment_pacing_profile: confrontation
+  axis_plan: '180-deg studio desk axis: FANLI & SYS-01 screen-left facing right, AYU screen-right facing left'
+  lighting_base: Cool blue-white monitor glow from screen left, subtle ice-cyan holographic bounce from SYS-01, warm practical lamp fill from top right
+  atmosphere: Muted charcoal slate, cool steel shadows, restrained natural film palette
+  ambience:
+    source: library_roomtone
+    asset_id: studio_night_hum_48k
+    target_db: -26.0
+- segment_id: SEG-03
+  scene_id: LOC-WEST-SERVER-NIGHT
+  light_card_ref: LK-WEST-SERVER-NIGHT
+  time_layer: '2026'
+  segment_pacing_profile: escalation
+  axis_plan: '180-deg West-city server room doorway & aisle axis: FANLI & AYU screen-left facing right, LAOZHOU screen-right facing left'
+  lighting_base: Cool sodium-blue night exterior spill from left doorway, dim overhead tungsten work-lamp casting warm amber pool on right desk
+  atmosphere: Desaturated wet concrete slate, dusty matte dark steel and muted amber practical film palette
+  ambience:
+    source: library_roomtone
+    asset_id: alley_night_wet_48k
+    target_db: -25.0
+- segment_id: SEG-04
+  scene_id: LOC-WEST-SERVER-NIGHT
+  light_card_ref: LK-WEST-SERVER-NIGHT
+  time_layer: '2026'
+  segment_pacing_profile: confrontation
+  axis_plan: '180-deg server console axis: SYS-01 & FANLI screen-left facing right, AYU screen-right facing left'
+  lighting_base: Cool sodium-blue spill from left doorway, dim overhead tungsten work-lamp, crimson sync-failure monitor bounce from screen right
+  atmosphere: Desaturated dusty charcoal steel and dark red warning glow natural film palette
+  ambience:
+    source: library_roomtone
+    asset_id: studio_night_hum_48k
+    target_db: -24.0
+- segment_id: SEG-05
+  scene_id: LOC-WEST-SERVER-NIGHT
+  light_card_ref: LK-WEST-SERVER-NIGHT
+  time_layer: '2026'
+  segment_pacing_profile: climax
+  axis_plan: '180-deg server rack aisle axis: FANLI & AYU screen-left facing right, LAOZHOU screen-right facing left'
+  lighting_base: Cool sodium-blue spill from left doorway, dim overhead tungsten work-lamp, rising emerald-green rack LEDs and bright monitor glow from right
+  atmosphere: Desaturated charcoal steel shifting toward crisp emerald monitor luminance, natural film palette
+  ambience:
+    source: library_roomtone
+    asset_id: studio_night_hum_48k
+    target_db: -23.0
+- segment_id: SEG-06
+  scene_id: LOC-BANQUET-HALL-NIGHT
+  light_card_ref: LK-BANQUET-HALL-NIGHT
+  time_layer: '2026'
+  segment_pacing_profile: confrontation
+  axis_plan: 'Banquet foreground-to-window axis: MANAGER screen-left facing right toward glass facade and city night skyline'
+  lighting_base: Warm amber chandelier top-left key light inside banquet hall, cool dark blue city window reflection from screen right
+  atmosphere: Muted warm amber brass and deep charcoal night glass natural film palette
+  ambience:
+    source: library_roomtone
+    asset_id: studio_night_hum_48k
+    target_db: -28.0
+- segment_id: SEG-07
+  scene_id: LOC-WEST-SERVER-EXT-DAWN
+  light_card_ref: LK-WEST-SERVER-DAWN
+  time_layer: '2026'
+  segment_pacing_profile: revelation
+  axis_plan: 'Solitary dawn exterior axis (no Ayu, no SYS-01): FANLI screen-left facing right at outdoor faucet and concrete steps'
+  lighting_base: Soft cool blue-grey early dawn daylight from screen right east horizon, muted wet concrete shadow fill on left
+  atmosphere: Muted pale morning slate, wet charcoal concrete and ink-black natural film palette
+  ambience:
+    source: library_roomtone
+    asset_id: taihu_dawn_water_48k
+    target_db: -27.0
 shots:
-  # ==========================================================================
-  # SEG-01 | 00-08s 開局亮尺 (LOC-STUDIO-2026-NIGHT)
-  # ==========================================================================
-  - shot_id: S01
-    segment_id: SEG-01
-    shot_size: WS
-    target_net_sec: 1.8
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    silence_marker: true
-    coverage_role: turn_jolt
-    props:
-      - prop_id: PROP-WHITEBOARD-SCHED
-        count: 1
-        origin: "mounted on studio rear wall; specifies in-frame text '2026年11月交付排程表' with red circle on '明早 9:00' (Spec v3.2 §6.3)"
-      - prop_id: PROP-NOTEBOOK-2022
-        count: 1
-        origin: "curled-corner 2022 crab-pond notebook resting on Ayu's desk corner under coffee mug (EP00 Warn 2 visual bridge)"
-      - prop_id: PROP-COFFEE-MUG
-        count: 1
-        origin: "resting atop curled notebook on Ayu's desk corner, faint moisture ring on desk"
-    action: "Wide late-night studio establishing shot showing whiteboard dated November 2026 with morning 9:00 circled in red, curled old 2022 notebook under coffee mug on foreground desk corner, and dark workstation monitors glowing red."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "faint lakeside moisture air tail dissolving into quiet 60Hz studio monitor hum"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect; unbuilt 2026 studio scene pack skipped per Red Line 3"
-    prompt_override:
-      video_prompt: "Static locked 9:16 live-action camera inside a small late-night tech studio under cool blue-white monitor light from screen left and dim warm overhead practical lamp on right. On the rear whiteboard, hand-drawn schedule grid shows November 2026 with 9:00 circled in red marker. On the foreground desk corner, a worn curled-corner notebook sits pressed beneath a ceramic coffee mug with faint condensation droplets. Across the desk, dark computer monitors glow crimson in muted charcoal slate shadows. Silent room, calm steady framing."
-
-  - shot_id: S02
-    segment_id: SEG-01
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    target_net_sec: 1.5
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    silence_marker: true
-    props:
-      - prop_id: PROP-STUDIO-MONITORS
-        count: 2
-        origin: "on studio desk established in S01; displays specified crimson text '節點離線' (Spec v3.2 §6.3)"
-    action: "Extreme close-up on dual studio monitors flashing solid rows of red '節點離線' offline alerts in the dark room."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.06
-    sfx:
-      - "sharp dual alert chime and cooling fan whine"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked macro live-action framing of dark dual computer monitors under cool left key glow and crimson screen bounce. Rows of crimson offline node warnings flicker steadily across matte anti-glare glass in a muted charcoal studio palette. Silent room, crisp focus on glowing red status rows."
-
-  - shot_id: S03
-    segment_id: SEG-01
-    shot_size: MCU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    target_net_sec: 1.5
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    silence_marker: true
-    props:
-      - prop_id: PROP-AYU-PHONE
-        count: 1
-        origin: "lying beside keyboard on studio desk; displays specified contract breach alert '明早 9:00 未交付，依約索賠，並自供應商名單除名。' and corner countdown '10:46:00' (Spec v3.2 §6.3)"
-    action: "Tight insert on smartphone screen lighting up on desk with contract penalty and supplier removal notice while corner countdown ticks 10:46:00."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "phone message buzz on wooden desk"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action overhead insert of a dark smartphone resting on a matte wood desk under cool blue monitor spill from screen left and warm desk rim from right. The glass screen illuminates with an urgent contract breach message and a stark red ten-hour countdown clock ticking down in muted charcoal slate shadows. Silent room."
-
-  - shot_id: S04
-    segment_id: SEG-01
-    shot_size: MS
-    target_net_sec: 4.6
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    voice_mode: tts
-    dialogue_mode: voiceover
-    lip_sensitive: false
-    dialogue_shot_type: single
-    props:
-      - prop_id: PROP-AYU-PHONE
-        count: 1
-        origin: "same smartphone on studio desk from S03, now switched to speakerphone"
-      - prop_id: PROP-NOTEBOOK-2022
-        count: 1
-        origin: "curled 2022 notebook resting beside phone from S01"
-    action: "Medium desk shot over the speakerphone and curled notebook as Ayu's tense fingers grip the desk edge while mechanical customer service voice plays from speaker."
-    dialogue:
-      - line_id: L01
-        speaker: CS_PHONE
-        line: "目前為例行維護，預計四十八小時後恢復。"
-        delivery_mode: voiceover
-        pause_after_sec: 0.0
-    internal_event_sec:
-      - sec: 1.5
-        kind: performance
-        note: "fingers tense against desk edge as 48 hours is spoken"
-      - sec: 3.1
-        kind: audio
-        note: "speakerphone line concludes over red monitor flicker"
-    sfx:
-      - "tinny telephone speakerphone bandpass tone"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first voiceover desk shot requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action medium shot across a cluttered studio desk under cool monitor glow from screen left and dim warm lamp from right. A smartphone lies illuminated on speakerphone beside a worn curled notebook; a young man's tense hands rest on the desk edge and tighten slowly as crimson screen light pulses on his knuckles in a muted dark charcoal palette."
-
-  - shot_id: S05
-    segment_id: SEG-01
-    shot_size: MCU
-    angle_h: reverse
-    subject_facing: left
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    dialogue_shot_type: ots
-    coverage_role: turn_jolt
-    target_net_sec: 2.0
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-AYU-PHONE
-        count: 1
-        origin: "in foreground desk edge from S04"
-    action: "Over foreground red monitor edge, Ayu whips his gaze toward the speakerphone in disbelief."
-    dialogue:
-      - line_id: L02a
-        speaker: AYU
-        line: "四十八小時？"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L02a_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.0
-        kind: performance
-        note: "sharp head snap toward phone"
-    asset_refs:
-      - asset_id: EP001-S05-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S04
-      approval_ref: PENDING-STAGE3-QC1-EP001-S05
-
-  - shot_id: S06
-    segment_id: SEG-01
-    shot_size: CU
-    subject_facing: left
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    dialogue_shot_type: single
-    emotional_peak: true
-    coverage_role: reaction
-    target_net_sec: 4.1
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Tight clean single close-up on Ayu (right-cheek small mole anchor) slamming his palm onto the desk as panic hits under red monitor glow."
-    dialogue:
-      - line_id: L02b
-        speaker: AYU
-        line: "明早交不出貨，賠錢、除名，一起來！"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L02b_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.4
-        kind: performance
-        note: "jaw tightens on penalty threat"
-      - sec: 2.8
-        kind: performance
-        note: "shoulders surge forward on final words"
-    asset_refs:
-      - asset_id: EP001-S06-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S05
-      approval_ref: PENDING-STAGE3-QC1-EP001-S06
-
-  # ==========================================================================
-  # SEG-02 | 08-28s 首拍位移（小爽・見微知著） (LOC-STUDIO-2026-NIGHT)
-  # ==========================================================================
-  - shot_id: S07
-    segment_id: SEG-02
-    shot_size: MS
-    subject_facing: left
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    silence_marker: true
-    coverage_role: turn_jolt
-    target_net_sec: 1.6
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-AYU-PHONE
-        count: 1
-        origin: "snatched up from desk by Ayu after S06"
-    action: "Ayu snatches his phone to place an emergency order; faint cool ice-cyan light flickers across his side as ambient sound drops (-38 dBFS / 0.35s pre-shot cue for SYS-01 hard cut)."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.04
-    sfx:
-      - "sys01_glitch_ignition_pulse"
-      - "ambient sound drop -38 dBFS 0.35s"
-    asset_refs:
-      - asset_id: AYU-VIEW-45
-        role: character
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S06
-
-  - shot_id: S08
-    segment_id: SEG-02
-    shot_size: MS
-    angle_v: eye
-    subject_facing: right
-    outfit_id: SYS01-COAT-SCARF
-    characters: [SYS01, FANLI]
-    sys01_in_frame: true
-    sys01_scale_mode: eye_level_in_front
-    sys01_apparition_mode: editorial_cut_in
-    silence_marker: true
-    coverage_role: turn_jolt
-    target_net_sec: 1.8
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-FANLI-TABLET
-        count: 1
-        origin: "held steadily in Fanli's hands at background desk"
-    action: "硬切入鏡——SYS-01 已平視站在阿嶼身側同一地平面，半透明全息投影、保留自然溫潤膚色；後方范蠡頭也不抬專注看平板，雙唇自然閉合，展現四年默契。"
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.04
-    asset_refs:
-      - asset_id: SYS01-REF-FULL-FRONT
-        role: character
-      - asset_id: FANLI-OUTFIT-01-45R
-        role: character
-        owns: [identity]
-        never_inherit: [costume, studio_backdrop, source_lighting, card_layout, overlay_text, native_audio]
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S07
-
-  - shot_id: S09
-    segment_id: SEG-02
-    shot_size: CU
-    angle_v: eye
-    subject_facing: right
-    outfit_id: SYS01-COAT-SCARF
-    characters: [SYS01]
-    sys01_in_frame: true
-    sys01_scale_mode: solo_cu
-    sys01_apparition_mode: already_present
-    dialogue_shot_type: single
-    coverage_role: turn_jolt
-    target_net_sec: 2.5
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "平視近景特寫，SYS-01 保留自然溫潤膚色，神情冷靜溫和，提出常規備用雲建議。"
-    dialogue:
-      - line_id: L03a
-        speaker: SYS01
-        line: "建議切換備用雲。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L03a_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.2
-        kind: performance
-        note: "calm subtle blink during cloud recommendation"
-    asset_refs:
-      - asset_id: EP001-S09-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S08
-      approval_ref: PENDING-STAGE3-QC1-EP001-S09
-
-  - shot_id: S10
-    segment_id: SEG-02
-    shot_size: MCU
-    angle_v: eye
-    subject_facing: right
-    outfit_id: SYS01-COAT-SCARF
-    characters: [SYS01]
-    sys01_in_frame: true
-    sys01_scale_mode: eye_level_in_front
-    sys01_apparition_mode: already_present
-    dialogue_shot_type: ots
-    target_net_sec: 3.5
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "過阿嶼肩平視中近景，SYS-01 保留自然溫潤膚色，平靜報出當前溢價數字。"
-    dialogue:
-      - line_id: L03b
-        speaker: SYS01
-        line: "當前溢價，百分之一百八十。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L03b_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.7
-        kind: performance
-        note: "slight head poise on 180 percent premium"
-    asset_refs:
-      - asset_id: EP001-S10-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S09
-      approval_ref: PENDING-STAGE3-QC1-EP001-S10
-
-  - shot_id: S11
-    segment_id: SEG-02
-    shot_size: CU
-    angle_h: reverse
-    subject_facing: left
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    dialogue_shot_type: single
-    target_net_sec: 2.6
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-AYU-PHONE
-        count: 1
-        origin: "gripped in Ayu's hand from S07"
-    action: "Ayu blurts out urgently, thumb lowering toward the order screen without hesitation."
-    dialogue:
-      - line_id: L04
-        speaker: AYU
-        line: "買！多少都買——"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L04_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.3
-        kind: performance
-        note: "urgent forward lean before interruption"
-    asset_refs:
-      - asset_id: EP001-S11-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S10
-      approval_ref: PENDING-STAGE3-QC1-EP001-S11
-
-  - shot_id: S12
-    segment_id: SEG-02
-    shot_size: MCU
-    angle_h: reverse
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: ots
-    coverage_role: turn_jolt
-    target_net_sec: 1.5
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-AYU-PHONE
-        count: 1
-        origin: "pressed down on desk under Fanli's steady hand from S11"
-    action: "Fanli steps into frame and presses Ayu's wrist steadily down onto the desk, stopping the order cleanly."
-    performance_beat:
-      from: observing
-      trigger: Ayu panic order
-      to: firm_halt
-      intensity: L2
-      lexicon_ids: [z3_chin_tuck]
-    dialogue:
-      - line_id: L05
-        speaker: FANLI
-        line: "別買。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L05_pad04s.wav"
-    internal_event_sec:
-      - sec: 0.7
-        kind: performance
-        note: "hand presses wrist down"
-    asset_refs:
-      - asset_id: EP001-S12-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S11
-      approval_ref: PENDING-STAGE3-QC1-EP001-S12
-
-  - shot_id: S13
-    segment_id: SEG-02
-    shot_size: CU
-    angle_h: reverse
-    subject_facing: left
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    dialogue_shot_type: single
-    target_net_sec: 2.8
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Ayu whips his gaze onto Fanli, brows tight, pushing back against the halt."
-    dialogue:
-      - line_id: L06
-        speaker: AYU
-        line: "不買？明早我破產！"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L06_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.4
-        kind: performance
-        note: "jaw tenses on bankruptcy line"
-    asset_refs:
-      - asset_id: EP001-S13-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S12
-      approval_ref: PENDING-STAGE3-QC1-EP001-S13
-
-  - shot_id: S14
-    segment_id: SEG-02
-    shot_size: MCU
-    angle_h: reverse
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    coverage_role: turn_jolt
-    target_net_sec: 1.7
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-FANLI-TABLET
-        count: 1
-        origin: "carried from background desk in S08, now turned smoothly toward Ayu"
-    action: "Fanli stays unruffled and rotates his dark tablet smoothly toward Ayu."
-    performance_beat:
-      from: firm_halt
-      trigger: Ayu rebuttal
-      to: evidence_reveal
-      intensity: L1
-      lexicon_ids: [z1_object_to_person]
-    dialogue:
-      - line_id: L07
-        speaker: FANLI
-        line: "看時間。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L07_pad04s.wav"
-    internal_event_sec:
-      - sec: 0.8
-        kind: prop
-        note: "tablet turns toward Ayu"
-    asset_refs:
-      - asset_id: EP001-S14-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S13
-      approval_ref: PENDING-STAGE3-QC1-EP001-S14
-
-  - shot_id: S15
-    segment_id: SEG-02
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    target_net_sec: 1.8
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    silence_marker: true
-    props:
-      - prop_id: PROP-FANLI-TABLET
-        count: 1
-        origin: "turned toward Ayu in S14; displays specified offline log showing 7 independent small factories going dark at the exact same second (Spec v3.2 §6.3)"
-    action: "Extreme close-up of the tablet log: seven independent small-factory nodes switch off simultaneously at the exact same second timestamp."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.06
-    sfx:
-      - "subtle low sub-bass realisation thrum"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action macro insert of a matte black tablet screen under cool studio key light from screen left. Seven horizontal node log entries drop offline in synchronized crimson markers at the exact same second timestamp across dark slate glass in a muted charcoal palette. Silent room."
-
-  - shot_id: S16
-    segment_id: SEG-02
-    shot_size: CU
-    subject_facing: left
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    coverage_role: reaction
-    silence_marker: true
-    target_net_sec: 1.5
-    engine_route: flow
-    gen_mode: i2v_first
-    props: []
-    action: "Ayu freezes completely, pupils darting across the seven simultaneous timestamps, lips closed in sudden realization."
-    internal_event_sec:
-      - sec: 0.7
-        kind: performance
-        note: "eyes freeze on identical timestamps"
-    asset_refs:
-      - asset_id: AYU-2026-ROOT
-        role: character
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S15
-
-  - shot_id: S17
-    segment_id: SEG-02
-    shot_size: CU
-    angle_h: reverse
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    emotional_peak: true
-    coverage_role: peak_hold
-    target_net_sec: 3.8
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Tight clean single close-up on Fanli delivering the cold small-payoff diagnosis with steady unhurried eyes."
-    performance_beat:
-      from: evidence_reveal
-      trigger: Ayu freezes
-      to: cold_verdict
-      intensity: L2
-      lexicon_ids: [z1_steady_hold, z3_quiet_part_speak]
-    dialogue:
-      - line_id: L08
-        speaker: FANLI
-        line: "掐的不是你。是明早那張名單。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L08_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.8
-        kind: performance
-        note: "measured beat between sentences"
-    asset_refs:
-      - asset_id: EP001-S17-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S16
-      approval_ref: PENDING-STAGE3-QC1-EP001-S17
-
-  # ==========================================================================
-  # SEG-03 | 28-58s 行動推進＋肉身切口 (LOC-WEST-SERVER-NIGHT)
-  # ==========================================================================
-  - shot_id: S18
-    segment_id: SEG-03
-    shot_size: WS
-    target_net_sec: 1.8
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    silence_marker: true
-    coverage_role: turn_jolt
-    props:
-      - prop_id: PROP-IRON-GATE
-        count: 1
-        origin: "rusted metal roller shutter of West-city dead server room pulled halfway open"
-    action: "Wide night exterior: car headlights sweep along a wet industrial road onto the half-open rusted iron gate of the West-city dead server room."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "distant tire roll on damp asphalt and engine idle stop"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect; unbuilt server room scene pack skipped per Red Line 3"
-    prompt_override:
-      video_prompt: "Locked live-action wide shot at night under cool sodium-blue street light from screen left. Twin car headlights sweep across damp concrete pavement toward a rusted metal roller shutter pulled halfway up on an aging industrial server building, warm dim tungsten work light spilling from inside in a muted charcoal slate palette. Silent exterior."
-
-  - shot_id: S19
-    segment_id: SEG-03
-    shot_size: MS
-    subject_facing: left
-    outfit_id: LAOZHOU-WORKWEAR
-    characters: [LAOZHOU]
-    silence_marker: true
-    coverage_role: reaction
-    target_net_sec: 1.6
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-IRON-GATE
-        count: 1
-        origin: "half-open doorway established in S18"
-      - prop_id: PROP-BROOM
-        count: 1
-        origin: "held crosswise by Lao Zhou blocking the doorway"
-    action: "Under the half-open iron gate, Lao Zhou plants his feet blocking the doorway with a worn bamboo broom, lips tightly closed."
-    internal_event_sec:
-      - sec: 0.8
-        kind: performance
-        note: "Lao Zhou plants broom handle across threshold"
-    asset_refs: []
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S18
-
-  - shot_id: S20
-    segment_id: SEG-03
-    shot_size: CU
-    subject_facing: left
-    outfit_id: LAOZHOU-WORKWEAR
-    characters: [LAOZHOU]
-    dialogue_shot_type: single
-    target_net_sec: 4.3
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-BROOM
-        count: 1
-        origin: "gripped upright by Lao Zhou from S19"
-    action: "Tight single close-up on Lao Zhou refusing flatly at the server-room threshold."
-    dialogue:
-      - line_id: L09
-        speaker: LAOZHOU
-        line: "舊卡跑不動新模型。別拿我當炮灰。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L09_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.5
-        kind: performance
-        note: "slight defensive head shake"
-      - sec: 3.0
-        kind: performance
-        note: "jaw hardens on final warning"
-    asset_refs:
-      - asset_id: EP001-S20-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S19
-      approval_ref: PENDING-STAGE3-QC1-EP001-S20
-
-  - shot_id: S21
-    segment_id: SEG-03
-    shot_size: MCU
-    angle_h: reverse
-    subject_facing: right
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    dialogue_shot_type: ots
-    target_net_sec: 2.5
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Over Lao Zhou's shoulder, Ayu steps closer at the threshold, pleading earnestly."
-    dialogue:
-      - line_id: L10
-        speaker: AYU
-        line: "周叔，就試一次——"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L10_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.2
-        kind: performance
-        note: "forward lean pressing the plea"
-    asset_refs:
-      - asset_id: EP001-S21-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S20
-      approval_ref: PENDING-STAGE3-QC1-EP001-S21
-
-  - shot_id: S22
-    segment_id: SEG-03
-    shot_size: CU
-    angle_h: reverse
-    subject_facing: left
-    outfit_id: LAOZHOU-WORKWEAR
-    characters: [LAOZHOU]
-    dialogue_shot_type: single
-    target_net_sec: 4.3
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-BROOM
-        count: 1
-        origin: "still held by Lao Zhou from S20"
-    action: "Close-up on Lao Zhou's weathered face cutting Ayu off with bitter past memory."
-    dialogue:
-      - line_id: L11
-        speaker: LAOZHOU
-        line: "試？我上次試，試掉半條命。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L11_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.4
-        kind: performance
-        note: "bitter scoff on first word"
-      - sec: 2.9
-        kind: performance
-        note: "eyes dart momentarily toward side desk"
-    asset_refs:
-      - asset_id: EP001-S22-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S21
-      approval_ref: PENDING-STAGE3-QC1-EP001-S22
-
-  - shot_id: S23
-    segment_id: SEG-03
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    silence_marker: true
-    target_net_sec: 3.1
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    hold_justification: "performance_hold: silent flesh-and-blood stakes beat (university tuition bill, part 1/2, 5.6s combined with S24 per Hybrid Formula §3.7)"
-    props:
-      - prop_id: PROP-TUITION-BILL
-        count: 1
-        origin: "resting on Lao Zhou's side desk corner; specifies in-frame text '大學學費催繳單' (Spec v3.2 §6.3)"
-      - prop_id: PROP-SETTLEMENT-STACK
-        count: 1
-        origin: "thick stack of platform settlement notices pinning down the tuition bill on Lao Zhou's desk"
-    action: "Silent desk corner detail: a creased university tuition overdue notice pinned under a heavy stack of platform settlement letters."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "quiet fluorescent hum and distant night rain air"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action macro insert of a dusty metal desk corner under warm overhead tungsten desk light from top right and cool night shadow on left. A creased paper university tuition overdue notice sits pinned beneath a thick stack of official platform settlement letters in a muted dusty amber and charcoal palette. Silent room."
-
-  - shot_id: S24
-    segment_id: SEG-03
-    shot_size: CU
-    coverage_role: reaction
-    silence_marker: true
-    target_net_sec: 2.5
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    props:
-      - prop_id: PROP-BROOM
-        count: 1
-        origin: "bamboo broom handle gripped by Lao Zhou since S19"
-    action: "Silent close-up on Lao Zhou's calloused fingers tightening around the bamboo broom handle until knuckles turn pale."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.04
-    sfx:
-      - "soft dry bamboo creak under tightened grip"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first faceless hands insert requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action close-up on an older man's weathered hands gripping a worn bamboo broom handle under cool left doorway spill and warm dim tungsten back-fill. His fingers flex inward and tighten firmly until the skin over his knuckles pales in a desaturated charcoal and amber film palette. Silent room."
-
-  - shot_id: S25
-    segment_id: SEG-03
-    shot_size: MLS
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    silence_marker: true
-    target_net_sec: 2.4
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-OLD-SERVER-RACK
-        count: 1
-        origin: "oldest dust-covered GPU rack row along the far wall of West-city server room"
-    action: "Fanli walks unhurriedly past a row of dusty silent server racks and stops quietly beside the oldest unit, lips closed."
-    internal_event_sec:
-      - sec: 1.2
-        kind: performance
-        note: "Fanli slows and stops at the oldest rack"
-    asset_refs:
-      - asset_id: FANLI-OUTFIT-01-45R
-        role: character
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S24
-
-  - shot_id: S26
-    segment_id: SEG-03
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    silence_marker: true
-    target_net_sec: 1.6
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    props:
-      - prop_id: PROP-OLD-SERVER-RACK
-        count: 1
-        origin: "oldest rack rear panel observed by Fanli in S25 (fair-play foreshadowing for 70s reversal)"
-    action: "Extreme close-up on the dust-caked legacy rear interface connector on the oldest server rack."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action macro detail of a dust-covered legacy steel interface port on the rear chassis of an old server rack under dim cool left spill and faint overhead tungsten rim. Fine dust rests undisturbed over metallic pins in a muted dark charcoal steel palette. Silent room."
-
-  - shot_id: S27
-    segment_id: SEG-03
-    shot_size: MCU
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    target_net_sec: 2.9
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-OLD-SERVER-RACK
-        count: 1
-        origin: "behind Fanli from S25"
-    action: "Fanli turns back calmly from the dusty rack toward Lao Zhou and states the platform's vulnerability."
-    performance_beat:
-      from: inspecting_rack
-      trigger: legacy_interface_spotted
-      to: calm_leverage
-      intensity: L1
-      lexicon_ids: [z1_object_to_person]
-    dialogue:
-      - line_id: L12
-        speaker: FANLI
-        line: "平台明早，要交穩定報告。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L12_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.4
-        kind: performance
-        note: "turns gaze calmly back to Lao Zhou"
-    asset_refs:
-      - asset_id: EP001-S27-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S26
-      approval_ref: PENDING-STAGE3-QC1-EP001-S27
-
-  - shot_id: S28
-    segment_id: SEG-03
-    shot_size: CU
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    emotional_peak: true
-    coverage_role: peak_hold
-    target_net_sec: 2.6
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Tight clean single close-up on Fanli holding Lao Zhou's gaze and naming who is truly afraid."
-    performance_beat:
-      from: calm_leverage
-      trigger: Lao Zhou silence
-      to: decisive_pressure
-      intensity: L2
-      lexicon_ids: [z1_steady_hold, z3_chin_tuck]
-    dialogue:
-      - line_id: L13
-        speaker: FANLI
-        line: "它比你更怕這批卡亮。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L13_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.3
-        kind: performance
-        note: "subtle chin tuck sealing the argument"
-    asset_refs:
-      - asset_id: EP001-S28-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S27
-      approval_ref: PENDING-STAGE3-QC1-EP001-S28
-
-  - shot_id: S29
-    segment_id: SEG-03
-    shot_size: MS
-    angle_h: reverse
-    subject_facing: left
-    outfit_id: LAOZHOU-WORKWEAR
-    characters: [LAOZHOU]
-    coverage_role: reaction
-    silence_marker: true
-    target_net_sec: 2.2
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-BROOM
-        count: 1
-        origin: "lowered and leaned against concrete wall by Lao Zhou (same broom since S19)"
-    action: "Lao Zhou stares back at Fanli in silence, then slowly leans the bamboo broom against the wall, lips closed."
-    internal_event_sec:
-      - sec: 1.1
-        kind: prop
-        note: "broom leans down against concrete wall"
-    sfx:
-      - "bamboo broom handle clacking gently against concrete wall"
-    asset_refs: []
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S28
-
-  # ==========================================================================
-  # SEG-04 | 58-70s 質疑臨界點 (LOC-WEST-SERVER-NIGHT)
-  # ==========================================================================
-  - shot_id: S30
-    segment_id: SEG-04
-    shot_size: MS
-    target_net_sec: 1.6
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    silence_marker: true
-    coverage_role: turn_jolt
-    props:
-      - prop_id: PROP-MAIN-BREAKER
-        count: 1
-        origin: "heavy wall-mounted power breaker switch beside server racks"
-      - prop_id: PROP-OLD-SERVER-RACK
-        count: 1
-        origin: "first row of racks established in S25"
-    action: "Heavy hand pulls the main breaker lever down; one row of server rack indicators flickers awake along the dark aisle."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "heavy mechanical breaker clunk and cooling fan spin-up"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action medium shot inside a dim server room under cool left doorway spill and warm overhead tungsten light. A weathered hand pulls a heavy industrial breaker lever downward; along the adjacent dusty rack row, small indicator lamps flicker awake one by one in muted dark steel shadows. Silent speech."
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S29
-
-  - shot_id: S31
-    segment_id: SEG-04
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    silence_marker: true
-    target_net_sec: 1.6
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    props:
-      - prop_id: PROP-SERVER-MONITOR
-        count: 1
-        origin: "console monitor beside racks; displays specified full-red error '節點同步失敗' (Spec v3.2 §6.3)"
-    action: "Instantly the monitoring console floods bright crimson with full-screen '節點同步失敗' failure warnings."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.06
-    sfx:
-      - "harsh sync-failure error beep"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action macro insert of an industrial monitoring screen under cool left ambient shadow and bright crimson console bounce. Full-screen red synchronization failure warnings flood across the dark glass surface in a desaturated charcoal steel palette. Silent room."
-
-  - shot_id: S32
-    segment_id: SEG-04
-    shot_size: MCU
-    angle_v: eye
-    subject_facing: right
-    outfit_id: SYS01-COAT-SCARF
-    characters: [SYS01]
-    sys01_in_frame: true
-    sys01_scale_mode: eye_level_in_front
-    sys01_apparition_mode: editorial_cut_in
-    dialogue_shot_type: single
-    target_net_sec: 3.5
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "硬切平視中近景，SYS-01 站位於暗紅機房同一地平面，保留自然溫潤膚色，冷靜回報同步失敗與剩餘時間不足。"
-    dialogue:
-      - line_id: L14a
-        speaker: SYS01
-        line: "同步失敗。剩餘時間不足。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L14a_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.6
-        kind: performance
-        note: "level gaze pause between status sentences"
-    asset_refs:
-      - asset_id: EP001-S32-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S31
-      approval_ref: PENDING-STAGE3-QC1-EP001-S32
-
-  - shot_id: S33
-    segment_id: SEG-04
-    shot_size: CU
-    angle_v: eye
-    subject_facing: right
-    outfit_id: SYS01-COAT-SCARF
-    characters: [SYS01]
-    sys01_in_frame: true
-    sys01_scale_mode: solo_cu
-    sys01_apparition_mode: already_present
-    dialogue_shot_type: ots
-    target_net_sec: 3.3
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "過阿嶼肩平視近景特寫，SYS-01 保留自然溫潤膚色，語調平穩宣告交付成功率跌破一成二。"
-    dialogue:
-      - line_id: L14b
-        speaker: SYS01
-        line: "交付成功率，低於一成二。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L14b_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.6
-        kind: performance
-        note: "subtle micro-pause before 12 percent verdict"
-    asset_refs:
-      - asset_id: EP001-S33-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S32
-      approval_ref: PENDING-STAGE3-QC1-EP001-S33
-
-  - shot_id: S34
-    segment_id: SEG-04
-    shot_size: MCU
-    angle_h: reverse
-    subject_facing: left
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    dialogue_shot_type: single
-    target_net_sec: 4.2
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Low-level MCU as Ayu sinks into a crouch beside the rack under red console glow, eyes hollow as he calls out to Fanli."
-    dialogue:
-      - line_id: L15
-        speaker: AYU
-        line: "老范。這次……你真算錯了。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L15_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.5
-        kind: performance
-        note: "exhales heavily on hesitation pause"
-      - sec: 2.9
-        kind: performance
-        note: "eyes drop as conviction breaks"
-    asset_refs:
-      - asset_id: EP001-S34-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S33
-      approval_ref: PENDING-STAGE3-QC1-EP001-S34
-
-  - shot_id: S35
-    segment_id: SEG-04
-    shot_size: CU
-    angle_h: reverse
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    emotional_peak: true
-    coverage_role: reaction
-    silence_marker: true
-    target_net_sec: 2.1
-    engine_route: flow
-    gen_mode: i2v_first
-    props: []
-    action: "Fanli remains completely silent with closed lips, steady gaze locked cleanly past the red monitor onto the oldest rack."
-    performance_beat:
-      from: silent_pressure
-      trigger: Ayu despair
-      to: focused_observation
-      intensity: L1
-      lexicon_ids: [z1_sharp_lock, z3_closed_still_lips]
-    internal_event_sec:
-      - sec: 1.0
-        kind: performance
-        note: "unhurried gaze locks onto oldest rack"
-    asset_refs:
-      - asset_id: FANLI-OUTFIT-01-45R
-        role: character
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S34
-
-  # ==========================================================================
-  # SEG-05 | 70-88s 主反轉與兌現拍（大爽・預判成真） (LOC-WEST-SERVER-NIGHT)
-  # ==========================================================================
-  - shot_id: S36
-    segment_id: SEG-05
-    shot_size: CU
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    target_net_sec: 3.4
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Tight single close-up on Fanli breaking silence with a crisp engineering directive."
-    performance_beat:
-      from: focused_observation
-      trigger: legacy_path_confirmed
-      to: crisp_command
-      intensity: L2
-      lexicon_ids: [z3_chin_tuck]
-    dialogue:
-      - line_id: L16
-        speaker: FANLI
-        line: "舊接口。用去年的驅動。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L16_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.6
-        kind: performance
-        note: "steady cadence between short clauses"
-    asset_refs:
-      - asset_id: EP001-S36-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S35
-      approval_ref: PENDING-STAGE3-QC1-EP001-S36
-
-  - shot_id: S37
-    segment_id: SEG-05
-    shot_size: MCU
-    angle_h: reverse
-    subject_facing: left
-    outfit_id: LAOZHOU-WORKWEAR
-    characters: [LAOZHOU]
-    dialogue_shot_type: ots
-    coverage_role: turn_jolt
-    target_net_sec: 2.0
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Over Fanli's shoulder, Lao Zhou protests instinctively."
-    dialogue:
-      - line_id: L17
-        speaker: LAOZHOU
-        line: "那是淘汰的——"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L17_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.0
-        kind: performance
-        note: "brows furrow in objection"
-    asset_refs:
-      - asset_id: EP001-S37-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S36
-      approval_ref: PENDING-STAGE3-QC1-EP001-S37
-
-  - shot_id: S38
-    segment_id: SEG-05
-    shot_size: CU
-    angle_h: reverse
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    target_net_sec: 3.3
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Tight clean single close-up on Fanli answering immediately with quiet precision."
-    performance_beat:
-      from: crisp_command
-      trigger: Lao Zhou objection
-      to: incisive_logic
-      intensity: L2
-      lexicon_ids: [z1_steady_hold]
-    dialogue:
-      - line_id: L18
-        speaker: FANLI
-        line: "淘汰的，才沒人動過手腳。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L18_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.6
-        kind: performance
-        note: "unblinking steady beat on key word"
-    asset_refs:
-      - asset_id: EP001-S38-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S37
-      approval_ref: PENDING-STAGE3-QC1-EP001-S38
-
-  - shot_id: S39
-    segment_id: SEG-05
-    shot_size: MS
-    target_net_sec: 1.8
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    silence_marker: true
-    coverage_role: turn_jolt
-    props:
-      - prop_id: PROP-OLD-SERVER-RACK
-        count: 1
-        origin: "oldest rack from S25/S26"
-      - prop_id: PROP-LEGACY-CABLE
-        count: 1
-        origin: "pulled from spare tray and plugged firmly into dusty legacy port"
-    action: "Lao Zhou's hands plug the legacy connector firmly into the dusty rear port; rack status LEDs ripple from red to amber to green."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "firm metallic connector click and rising turbine hum"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action medium shot under cool left doorway spill and dim tungsten top light. Calloused hands plug a thick dark data cable firmly into a dusty legacy server port; across the steel rack row, indicator lights shift sequentially from crimson to amber to crisp green in a desaturated charcoal steel palette. Silent speech."
-
-  - shot_id: S40
-    segment_id: SEG-05
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    silence_marker: true
-    target_net_sec: 1.6
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    props:
-      - prop_id: PROP-SERVER-MONITOR
-        count: 1
-        origin: "same console monitor from S31; displays progress bar climbing and stalling at '40%' (Spec v3.2 §6.3)"
-    action: "Monitor progress bar climbs upward then stalls dead at 40% while half the server racks remain unpowered."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "rising digital chime flattening into stalled hum"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action macro insert of the monitoring console screen under dim tungsten fill and cool green screen glow. A luminous progress bar climbs rapidly across dark glass and halts abruptly at forty percent in a muted charcoal steel palette. Silent room."
-
-  - shot_id: S41
-    segment_id: SEG-05
-    shot_size: MCU
-    subject_facing: right
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    dialogue_shot_type: single
-    coverage_role: turn_jolt
-    target_net_sec: 2.7
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Ayu rises sharply beside the console staring at the stalled 40% meter, voice taut."
-    dialogue:
-      - line_id: L19
-        speaker: AYU
-        line: "不夠。還是不夠！"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L19_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.3
-        kind: performance
-        note: "head turns urgently toward Fanli"
-    asset_refs:
-      - asset_id: EP001-S41-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S40
-      approval_ref: PENDING-STAGE3-QC1-EP001-S41
-
-  - shot_id: S42
-    segment_id: SEG-05
-    shot_size: CU
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    target_net_sec: 3.4
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Tight single close-up on Fanli looking straight at Lao Zhou and calling the strategic public-monitor checkmate."
-    performance_beat:
-      from: calm_calculation
-      trigger: 40_percent_stall
-      to: strategic_checkmate
-      intensity: L2
-      lexicon_ids: [z1_sharp_lock]
-    dialogue:
-      - line_id: L20
-        speaker: FANLI
-        line: "燈，全開。走公開監測。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L20_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.6
-        kind: performance
-        note: "measured beat before public-monitoring stroke"
-    asset_refs:
-      - asset_id: EP001-S42-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S41
-      approval_ref: PENDING-STAGE3-QC1-EP001-S42
-
-  - shot_id: S43
-    segment_id: SEG-05
-    shot_size: MCU
-    angle_h: reverse
-    subject_facing: left
-    outfit_id: LAOZHOU-WORKWEAR
-    characters: [LAOZHOU]
-    dialogue_shot_type: ots
-    target_net_sec: 3.0
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Over Fanli's shoulder, Lao Zhou recoils in alarm at going fully visible."
-    dialogue:
-      - line_id: L21
-        speaker: LAOZHOU
-        line: "全開？他們明天就——"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L21_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.4
-        kind: performance
-        note: "tense inhalation cut short"
-    asset_refs:
-      - asset_id: EP001-S43-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S42
-      approval_ref: PENDING-STAGE3-QC1-EP001-S43
-
-  - shot_id: S44
-    segment_id: SEG-05
-    shot_size: CU
-    angle_h: reverse
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    emotional_peak: true
-    coverage_role: turn_jolt
-    target_net_sec: 2.3
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props: []
-    action: "Tight clean single close-up on Fanli holding steady eye contact and delivering the decisive strategic punchline."
-    performance_beat:
-      from: strategic_checkmate
-      trigger: Lao Zhou fear
-      to: absolute_conviction
-      intensity: L2
-      lexicon_ids: [z1_steady_hold, z2_brow_settle]
-    dialogue:
-      - line_id: L22
-        speaker: FANLI
-        line: "讓所有人看見。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L22_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.1
-        kind: performance
-        note: "brows settle in calm certainty"
-    asset_refs:
-      - asset_id: EP001-S44-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S43
-      approval_ref: PENDING-STAGE3-QC1-EP001-S44
-
-  - shot_id: S45
-    segment_id: SEG-05
-    shot_size: WS
-    target_net_sec: 1.8
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    silence_marker: true
-    coverage_role: turn_jolt
-    props:
-      - prop_id: PROP-MAIN-BREAKER
-        count: 1
-        origin: "final breaker switch on power panel next to S30 breaker"
-      - prop_id: PROP-OLD-SERVER-RACK
-        count: 1
-        origin: "all remaining server rack banks across the hall"
-    action: "Lao Zhou yanks the final heavy breaker lever down; every overhead bank and server aisle roars alive in full emerald light."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.06
-    sfx:
-      - "heavy breaker slam followed by full-room server roar"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action wide shot down a cavernous server hall under cool left doorway spill. A final heavy breaker handle slams downward; overhead banks ignite sequentially and hundreds of rack indicators light up bright emerald green across dark steel aisles in a restrained charcoal film palette. Silent speech."
-
-  - shot_id: S46
-    segment_id: SEG-05
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    silence_marker: true
-    target_net_sec: 1.6
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    props:
-      - prop_id: PROP-SERVER-MONITOR
-        count: 1
-        origin: "same console monitor from S40; displays live '公開監測頁面' surging to 100% full green (Spec v3.2 §6.3)"
-    action: "Public monitoring dashboard goes live; throughput bar rockets past 40% to 100% and floods the entire monitor bright green."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.06
-    sfx:
-      - "clean harmonic lock tone over full server hum"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action macro insert of the console monitor under dark steel shadow and vivid emerald screen luminance. The public monitoring throughput bar surges cleanly to one hundred percent and turns the entire matte screen solid green in a crisp natural film palette. Silent room."
-
-  - shot_id: S47
-    segment_id: SEG-05
-    shot_size: CU
-    subject_facing: right
-    outfit_id: AYU-CASUAL-2026
-    characters: [AYU]
-    coverage_role: reaction
-    silence_marker: true
-    target_net_sec: 1.6
-    engine_route: flow
-    gen_mode: i2v_first
-    props: []
-    action: "Reaction 1/3 (Partner): Green monitor glow washes across Ayu's face; his Adam's apple bobs once as he stares speechless with lips closed."
-    internal_event_sec:
-      - sec: 0.8
-        kind: performance
-        note: "subtle swallow in speechless relief"
-    asset_refs:
-      - asset_id: AYU-VIEW-45
-        role: character
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S46
-
-  - shot_id: S48
-    segment_id: SEG-05
-    shot_size: CU
-    subject_facing: left
-    outfit_id: LAOZHOU-WORKWEAR
-    characters: [LAOZHOU]
-    coverage_role: reaction
-    silence_marker: true
-    target_net_sec: 2.0
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-TUITION-BILL
-        count: 1
-        origin: "same university tuition bill on Lao Zhou's desk from S23, now turned face-down"
-    action: "Reaction 2/3 (Lao Zhou): Lao Zhou reaches out and quietly turns the tuition bill face-down on the desk, eyes subtly reddening, lips closed."
-    internal_event_sec:
-      - sec: 1.0
-        kind: prop
-        note: "hand flips tuition bill face-down"
-    asset_refs: []
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S47
-
-  # ==========================================================================
-  # SEG-06 | 85-97s 對手反應＋外部鉤（B 型・新對手） (LOC-BANQUET-HALL-NIGHT)
-  # ==========================================================================
-  - shot_id: S49
-    segment_id: SEG-06
-    shot_size: MS
-    subject_facing: right
-    outfit_id: MANAGER-SUIT
-    characters: [MANAGER]
-    coverage_role: reaction
-    silence_marker: true
-    target_net_sec: 1.8
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-WINE-GLASS
-        count: 1
-        origin: "held raised mid-toast in Platform Manager's right hand at upscale banquet table"
-      - prop_id: PROP-MANAGER-PHONE
-        count: 1
-        origin: "vibrating beside dinner plate on white tablecloth"
-    action: "Reaction 3/3 (Opponent): Hard cut to upscale banquet; Platform Manager lifts a crystal wine glass mid-toast as his phone buzzes on the table, lips closed."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "soft crystal clink ambient interrupted by sharp phone buzz"
-    asset_refs: []
-
-  - shot_id: S50
-    segment_id: SEG-06
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    silence_marker: true
-    target_net_sec: 1.6
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    props:
-      - prop_id: PROP-MANAGER-PHONE
-        count: 1
-        origin: "same smartphone on banquet table from S49; displays specified alert '清退節點滿載運行中（公開監測）' (Spec v3.2 §6.3)"
-    action: "Extreme close-up on the Manager's phone screen flashing the alert that purged nodes are running at full load on public monitoring."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action macro insert of a sleek black smartphone resting on crisp white banquet linen under warm amber chandelier light from top left. An urgent high-priority monitoring alert glows clearly across the dark glass surface in muted warm brass and charcoal shadows. Silent room."
-
-  - shot_id: S51
-    segment_id: SEG-06
-    shot_size: CU
-    subject_facing: right
-    outfit_id: MANAGER-SUIT
-    characters: [MANAGER]
-    coverage_role: reaction
-    silence_marker: true
-    target_net_sec: 1.6
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-WINE-GLASS
-        count: 1
-        origin: "same wine glass from S49, frozen inches from Manager's lips"
-    action: "Crystal wine glass halts abruptly at the Platform Manager's lips; his polite smile freezes cold, lips closed."
-    internal_event_sec:
-      - sec: 0.8
-        kind: performance
-        note: "wine glass stops dead and smile stiffens"
-    asset_refs: []
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S50
-
-  - shot_id: S52
-    segment_id: SEG-06
-    shot_size: MLS
-    subject_facing: right
-    outfit_id: MANAGER-SUIT
-    characters: [MANAGER]
-    silence_marker: true
-    coverage_role: turn_jolt
-    target_net_sec: 1.8
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-WINE-GLASS
-        count: 1
-        origin: "set down firmly on white tablecloth from S51"
-      - prop_id: PROP-MANAGER-PHONE
-        count: 1
-        origin: "picked up from table and raised to Manager's ear"
-    action: "Platform Manager sets the wine glass down, walks calmly to the dark floor-to-ceiling window, and places a call, lips closed until line connects."
-    post_camera_motion: "digital_tracking"
-    sfx:
-      - "glass set firmly on linen and quiet muffled footsteps"
-    asset_refs: []
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S51
-
-  - shot_id: S53
-    segment_id: SEG-06
-    shot_size: MCU
-    subject_facing: right
-    outfit_id: MANAGER-SUIT
-    characters: [MANAGER]
-    dialogue_shot_type: single
-    target_net_sec: 3.5
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-MANAGER-PHONE
-        count: 1
-        origin: "held to Manager's ear at window from S52"
-    action: "Medium close-up by dark window overlooking night city lights; Manager speaks in an even, chilling tone into his phone."
-    dialogue:
-      - line_id: L23a
-        speaker: MANAGER
-        line: "趙處。城西那間死機房——"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L23a_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.7
-        kind: performance
-        note: "measured beat naming the target server room"
-    asset_refs:
-      - asset_id: EP001-S53-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S52
-      approval_ref: PENDING-STAGE3-QC1-EP001-S53
-
-  - shot_id: S54
-    segment_id: SEG-06
-    shot_size: CU
-    subject_facing: right
-    outfit_id: MANAGER-SUIT
-    characters: [MANAGER]
-    dialogue_shot_type: single
-    emotional_peak: true
-    coverage_role: peak_hold
-    target_net_sec: 3.3
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-MANAGER-PHONE
-        count: 1
-        origin: "held to Manager's ear from S53"
-    action: "Tight clean single close-up on Platform Manager's cold half-lit profile issuing the dawn compliance inspection order."
-    dialogue:
-      - line_id: L23b
-        speaker: MANAGER
-        line: "明早六點，查它的消防、用電。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L23b_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.6
-        kind: performance
-        note: "cold flat gaze through window reflection"
-    asset_refs:
-      - asset_id: EP001-S54-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S53
-      approval_ref: PENDING-STAGE3-QC1-EP001-S54
-
-  # ==========================================================================
-  # SEG-07 | 97-105s 校正鉤（獨處戲：無阿嶼、無 SYS-01） (LOC-WEST-SERVER-EXT-DAWN)
-  # ==========================================================================
-  - shot_id: S55
-    segment_id: SEG-07
-    shot_size: MS
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    silence_marker: true
-    coverage_role: reaction
-    target_net_sec: 2.2
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-OUTDOOR-FAUCET
-        count: 1
-        origin: "metal faucet mounted on exterior concrete wall outside West-city server room at dawn"
-    action: "Pale dawn outside the server room (solitary solo scene, Fanli completely alone). Fanli cups cold running water under the outdoor faucet and splashes his face, clear droplets trickling off his chin, lips closed."
-    internal_event_sec:
-      - sec: 1.1
-        kind: performance
-        note: "cold water splash and droplets falling from chin"
-    sfx:
-      - "crisp cold faucet water splashing into concrete basin"
-    asset_refs:
-      - asset_id: FANLI-OUTFIT-01-45R
-        role: character
-
-  - shot_id: S56
-    segment_id: SEG-07
-    shot_size: MLS
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    silence_marker: true
-    coverage_role: turn_jolt
-    target_net_sec: 2.0
-    engine_route: flow
-    gen_mode: i2v_first
-    props:
-      - prop_id: PROP-PAPER-LEDGER
-        count: 1
-        origin: "drawn from Fanli's dark coat inner pocket; open to daily-living page with neat ink entries '昨夜車資、宵夜、老周的一包菸' (Spec v3.2 §6.3)"
-      - prop_id: PROP-BRUSH-PEN
-        count: 1
-        origin: "drawn from Fanli's inner coat pocket alongside paper ledger"
-    action: "Fanli sits alone on the damp concrete steps, opens his paper ledger to the tidy daily-living expenses page, and finishes a neat small ink entry with his brush pen, lips closed."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.04
-    asset_refs:
-      - asset_id: FANLI-OUTFIT-01-45R
-        role: character
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S55
-
-  - shot_id: S57
-    segment_id: SEG-07
-    shot_size: ECU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    silence_marker: true
-    target_net_sec: 2.2
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    hold_justification: "final_image: signature paper-ledger correction hook striking through '算力' and writing '電閘'"
-    props:
-      - prop_id: PROP-PAPER-LEDGER
-        count: 1
-        origin: "turned to last night's strategy page '爭在算力供需' from S56; brush crosses out '算力' and writes '電閘' beside it (Spec v3.2 §6.3)"
-      - prop_id: PROP-BRUSH-PEN
-        count: 1
-        origin: "held in Fanli's right hand from S56"
-    action: "Extreme close-up of the paper ledger turning to last night's line '爭在算力供需'; the dark brush strikes cleanly through '算力' and writes '電閘' beside it."
-    post_camera_motion:
-      type: digital_push_in
-      scale_end: 1.05
-    sfx:
-      - "crisp paper page turn and wet ink brush stroke"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action macro insert of an open cream paper ledger resting on a dark wool knee under soft cool dawn daylight from screen right. A dark fine-tip calligraphy brush pen draws a single clean black ink line striking through two characters and writes two crisp replacement ink characters beside them in a muted morning slate and charcoal palette. Silent outdoor morning."
-
-  - shot_id: S58
-    segment_id: SEG-07
-    shot_size: CU
-    subject_facing: right
-    outfit_id: FANLI-OUTFIT-01
-    characters: [FANLI]
-    dialogue_shot_type: single
-    emotional_peak: true
-    coverage_role: peak_hold
-    target_net_sec: 4.4
-    engine_route: wan_s2v
-    gen_mode: s2v_audio
-    props:
-      - prop_id: PROP-PAPER-LEDGER
-        count: 1
-        origin: "resting open on Fanli's knee from S57"
-    action: "Tight clean single close-up on Fanli alone in pale morning light, delivering the quiet low whisper correction hook."
-    performance_beat:
-      from: quiet_reflection
-      trigger: ledger_correction
-      to: sober_vigilance
-      intensity: L1
-      lexicon_ids: [z1_slow_blink, z4_pre_line_exhale]
-    dialogue:
-      - line_id: L24
-        speaker: FANLI
-        line: "我錯了。掐死一間廠，只需一張單。"
-        delivery_mode: on_camera
-        pause_after_sec: 0.0
-    s2v_audio_ref: "tts/L24_pad04s.wav"
-    internal_event_sec:
-      - sec: 1.5
-        kind: performance
-        note: "unhurried slow blink after quiet admission"
-      - sec: 3.1
-        kind: performance
-        note: "measured stillness on final words"
-    asset_refs:
-      - asset_id: EP001-S58-KF
-        role: first_frame
-    first_frame:
-      source: derived_shot
-      ref_shot_id: S57
-      approval_ref: PENDING-STAGE3-QC1-EP001-S58
-
-  - shot_id: S59
-    segment_id: SEG-07
-    shot_size: MCU
-    framing_flags:
-      is_insert: true
-    coverage_role: insert_detail
-    silence_marker: true
-    target_net_sec: 1.6
-    engine_route: wan
-    gen_mode: i2v_first
-    face_visible: false
-    props:
-      - prop_id: PROP-PAPER-LEDGER
-        count: 1
-        origin: "closed cleanly by Fanli's hands from S58"
-      - prop_id: PROP-BRUSH-PEN
-        count: 1
-        origin: "tucked beside closed ledger from S57"
-    action: "Fanli's hands close the paper ledger cleanly over his knee as the frame cuts decisively to black."
-    post_camera_motion:
-      type: digital_pull_out
-      scale_end: 0.96
-    sfx:
-      - "soft dry paper cover thud into clean silence"
-    asset_refs: []
-    prompt_override_reason: "Wan 2.2 non-S2V i2v_first closing insert requires Spec §A.4 English video_prompt dialect"
-    prompt_override:
-      video_prompt: "Locked live-action medium close-up under soft cool dawn daylight from screen right. A man's calm hands close a dark-bound paper ledger cleanly over his charcoal wool trouser knee beside a capped brush pen in a muted pale slate and dark charcoal palette. Silent dawn exterior."
+- shot_id: S01
+  segment_id: SEG-01
+  shot_size: WS
+  target_net_sec: 1.8
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  silence_marker: true
+  coverage_role: turn_jolt
+  props:
+  - prop_id: PROP-WHITEBOARD-SCHED
+    count: 1
+    origin: mounted on studio rear wall; specifies in-frame text '2026年11月交付排程表' with red circle on '明早 9:00' (Spec v3.2 §6.3)
+  - prop_id: PROP-NOTEBOOK-2022
+    count: 1
+    origin: curled-corner 2022 crab-pond notebook resting on Ayu's desk corner under coffee mug (EP00 Warn 2 visual bridge)
+  - prop_id: PROP-COFFEE-MUG
+    count: 1
+    origin: resting atop curled notebook on Ayu's desk corner, faint moisture ring on desk
+  action: Wide late-night studio establishing shot showing whiteboard dated November 2026 with morning 9:00 circled in red, curled old 2022 notebook under coffee mug on foreground desk corner, and dark workstation monitors glowing red.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - faint lakeside moisture air tail dissolving into quiet 60Hz studio monitor hum
+  asset_refs:
+  - asset_id: LOC-STUDIO-2026-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect; anchored to locked v3 3D scene pack LOC-STUDIO-2026-NIGHT
+  prompt_override:
+    video_prompt: Static locked 9:16 live-action camera inside a small late-night tech studio under cool blue-white monitor light from screen left and dim warm overhead practical lamp on right. On the rear whiteboard, hand-drawn schedule grid shows November 2026 with 9:00 circled in red marker. On the foreground desk corner, a worn curled-corner notebook sits pressed beneath a ceramic coffee mug with faint condensation droplets. Across the desk, dark computer monitors glow crimson in muted charcoal slate shadows. Silent room, calm steady framing.
+- shot_id: S02
+  segment_id: SEG-01
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  target_net_sec: 1.5
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  silence_marker: true
+  props:
+  - prop_id: PROP-STUDIO-MONITORS
+    count: 2
+    origin: on studio desk established in S01; displays specified crimson text '節點離線' (Spec v3.2 §6.3)
+  action: Extreme close-up on dual studio monitors flashing solid rows of red '節點離線' offline alerts in the dark room.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.06
+  sfx:
+  - sharp dual alert chime and cooling fan whine
+  asset_refs:
+  - asset_id: LOC-STUDIO-2026-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked macro live-action framing of dark dual computer monitors under cool left key glow and crimson screen bounce. Rows of crimson offline node warnings flicker steadily across matte anti-glare glass in a muted charcoal studio palette. Silent room, crisp focus on glowing red status rows.
+- shot_id: S03
+  segment_id: SEG-01
+  shot_size: MCU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  target_net_sec: 1.5
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  silence_marker: true
+  props:
+  - prop_id: PROP-AYU-PHONE
+    count: 1
+    origin: lying beside keyboard on studio desk; displays specified contract breach alert '明早 9:00 未交付，依約索賠，並自供應商名單除名。' and corner countdown '10:46:00' (Spec v3.2 §6.3)
+  action: Tight insert on smartphone screen lighting up on desk with contract penalty and supplier removal notice while corner countdown ticks 10:46:00.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - phone message buzz on wooden desk
+  asset_refs:
+  - asset_id: LOC-STUDIO-2026-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action overhead insert of a dark smartphone resting on a matte wood desk under cool blue monitor spill from screen left and warm desk rim from right. The glass screen illuminates with an urgent contract breach message and a stark red ten-hour countdown clock ticking down in muted charcoal slate shadows. Silent room.
+- shot_id: S04
+  segment_id: SEG-01
+  shot_size: MS
+  target_net_sec: 4.6
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  voice_mode: tts
+  dialogue_mode: voiceover
+  lip_sensitive: false
+  dialogue_shot_type: single
+  props:
+  - prop_id: PROP-AYU-PHONE
+    count: 1
+    origin: same smartphone on studio desk from S03, now switched to speakerphone
+  - prop_id: PROP-NOTEBOOK-2022
+    count: 1
+    origin: curled 2022 notebook resting beside phone from S01
+  action: Medium desk shot over the speakerphone and curled notebook as Ayu's tense fingers grip the desk edge while mechanical customer service voice plays from speaker.
+  dialogue:
+  - line_id: L01
+    speaker: CS_PHONE
+    line: 目前為例行維護，預計四十八小時後恢復。
+    delivery_mode: voiceover
+    pause_after_sec: 0.0
+  internal_event_sec:
+  - sec: 1.5
+    kind: performance
+    note: fingers tense against desk edge as 48 hours is spoken
+  - sec: 3.1
+    kind: audio
+    note: speakerphone line concludes over red monitor flicker
+  sfx:
+  - tinny telephone speakerphone bandpass tone
+  asset_refs:
+  - asset_id: LOC-STUDIO-2026-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first voiceover desk shot requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action medium shot across a cluttered studio desk under cool monitor glow from screen left and dim warm lamp from right. A smartphone lies illuminated on speakerphone beside a worn curled notebook; a young man's tense hands rest on the desk edge and tighten slowly as crimson screen light pulses on his knuckles in a muted dark charcoal palette.
+- shot_id: S05
+  segment_id: SEG-01
+  shot_size: MCU
+  angle_h: reverse
+  subject_facing: left
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  dialogue_shot_type: ots
+  coverage_role: turn_jolt
+  target_net_sec: 2.0
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-AYU-PHONE
+    count: 1
+    origin: in foreground desk edge from S04
+  action: Over foreground red monitor edge, Ayu whips his gaze toward the speakerphone in disbelief.
+  dialogue:
+  - line_id: L02a
+    speaker: AYU
+    line: 四十八小時？
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L02a_pad04s.wav
+  internal_event_sec:
+  - sec: 1.0
+    kind: performance
+    note: sharp head snap toward phone
+  asset_refs:
+  - asset_id: EP001-S05-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S04
+    approval_ref: PENDING-STAGE3-QC1-EP001-S05
+    keyframe_source_refs:
+    - AYU-VIEW-45
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S06
+  segment_id: SEG-01
+  shot_size: CU
+  subject_facing: left
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  dialogue_shot_type: single
+  emotional_peak: true
+  coverage_role: reaction
+  target_net_sec: 4.1
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Tight clean single close-up on Ayu (right-cheek small mole anchor) slamming his palm onto the desk as panic hits under red monitor glow.
+  dialogue:
+  - line_id: L02b
+    speaker: AYU
+    line: 明早交不出貨，賠錢、除名，一起來！
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L02b_pad04s.wav
+  internal_event_sec:
+  - sec: 1.4
+    kind: performance
+    note: jaw tightens on penalty threat
+  - sec: 2.8
+    kind: performance
+    note: shoulders surge forward on final words
+  asset_refs:
+  - asset_id: EP001-S06-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S05
+    approval_ref: PENDING-STAGE3-QC1-EP001-S06
+    keyframe_source_refs:
+    - AYU-VIEW-45
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S07
+  segment_id: SEG-02
+  shot_size: MS
+  subject_facing: left
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  silence_marker: true
+  coverage_role: turn_jolt
+  target_net_sec: 1.6
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-AYU-PHONE
+    count: 1
+    origin: snatched up from desk by Ayu after S06
+  action: Ayu snatches his phone to place an emergency order; faint cool ice-cyan light flickers across his side as ambient sound drops (-38 dBFS / 0.35s pre-shot cue for SYS-01 hard cut).
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.04
+  sfx:
+  - sys01_glitch_ignition_pulse
+  - ambient sound drop -38 dBFS 0.35s
+  asset_refs:
+  - asset_id: AYU-VIEW-45
+    role: character
+  - asset_id: LOC-STUDIO-2026-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S06
+- shot_id: S08
+  segment_id: SEG-02
+  shot_size: MS
+  angle_v: eye
+  subject_facing: right
+  outfit_id: SYS01-COAT-SCARF
+  characters:
+  - SYS01
+  - FANLI
+  sys01_in_frame: true
+  sys01_scale_mode: eye_level_in_front
+  sys01_apparition_mode: editorial_cut_in
+  silence_marker: true
+  coverage_role: turn_jolt
+  target_net_sec: 1.8
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-FANLI-TABLET
+    count: 1
+    origin: held steadily in Fanli's hands at background desk
+  action: 硬切入鏡——SYS-01 已平視站在阿嶼身側同一地平面，半透明全息投影、保留自然溫潤膚色；後方范蠡頭也不抬專注看平板，雙唇自然閉合，展現四年默契。
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.04
+  asset_refs:
+  - asset_id: SYS01-REF-FULL-FRONT
+    role: character
+  - asset_id: FANLI-OUTFIT-01-45R
+    role: character
+    owns:
+    - identity
+    never_inherit:
+    - costume
+    - studio_backdrop
+    - source_lighting
+    - card_layout
+    - overlay_text
+    - native_audio
+  - asset_id: LOC-STUDIO-2026-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S07
+- shot_id: S09
+  segment_id: SEG-02
+  shot_size: CU
+  angle_v: eye
+  subject_facing: right
+  outfit_id: SYS01-COAT-SCARF
+  characters:
+  - SYS01
+  sys01_in_frame: true
+  sys01_scale_mode: solo_cu
+  sys01_apparition_mode: already_present
+  dialogue_shot_type: single
+  coverage_role: turn_jolt
+  target_net_sec: 2.5
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: 平視近景特寫，SYS-01 保留自然溫潤膚色，神情冷靜溫和，提出常規備用雲建議。
+  dialogue:
+  - line_id: L03a
+    speaker: SYS01
+    line: 建議切換備用雲。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L03a_pad04s.wav
+  internal_event_sec:
+  - sec: 1.2
+    kind: performance
+    note: calm subtle blink during cloud recommendation
+  asset_refs:
+  - asset_id: EP001-S09-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S08
+    approval_ref: PENDING-STAGE3-QC1-EP001-S09
+    keyframe_source_refs:
+    - SYS01-REF-FULL-FRONT
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S10
+  segment_id: SEG-02
+  shot_size: MCU
+  angle_v: eye
+  subject_facing: right
+  outfit_id: SYS01-COAT-SCARF
+  characters:
+  - SYS01
+  sys01_in_frame: true
+  sys01_scale_mode: eye_level_in_front
+  sys01_apparition_mode: already_present
+  dialogue_shot_type: ots
+  target_net_sec: 3.5
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: 過阿嶼肩平視中近景，SYS-01 保留自然溫潤膚色，平靜報出當前溢價數字。
+  dialogue:
+  - line_id: L03b
+    speaker: SYS01
+    line: 當前溢價，百分之一百八十。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L03b_pad04s.wav
+  internal_event_sec:
+  - sec: 1.7
+    kind: performance
+    note: slight head poise on 180 percent premium
+  asset_refs:
+  - asset_id: EP001-S10-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S09
+    approval_ref: PENDING-STAGE3-QC1-EP001-S10
+    keyframe_source_refs:
+    - SYS01-REF-FULL-FRONT
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S11
+  segment_id: SEG-02
+  shot_size: CU
+  angle_h: reverse
+  subject_facing: left
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  dialogue_shot_type: single
+  target_net_sec: 2.6
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-AYU-PHONE
+    count: 1
+    origin: gripped in Ayu's hand from S07
+  action: Ayu blurts out urgently, thumb lowering toward the order screen without hesitation.
+  dialogue:
+  - line_id: L04
+    speaker: AYU
+    line: 買！多少都買——
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L04_pad04s.wav
+  internal_event_sec:
+  - sec: 1.3
+    kind: performance
+    note: urgent forward lean before interruption
+  asset_refs:
+  - asset_id: EP001-S11-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S10
+    approval_ref: PENDING-STAGE3-QC1-EP001-S11
+    keyframe_source_refs:
+    - AYU-VIEW-45
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S12
+  segment_id: SEG-02
+  shot_size: MCU
+  angle_h: reverse
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: ots
+  coverage_role: turn_jolt
+  target_net_sec: 1.5
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-AYU-PHONE
+    count: 1
+    origin: pressed down on desk under Fanli's steady hand from S11
+  action: Fanli steps into frame and presses Ayu's wrist steadily down onto the desk, stopping the order cleanly.
+  performance_beat:
+    from: observing
+    trigger: Ayu panic order
+    to: firm_halt
+    intensity: L2
+    lexicon_ids:
+    - z3_chin_tuck
+  dialogue:
+  - line_id: L05
+    speaker: FANLI
+    line: 別買。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L05_pad04s.wav
+  internal_event_sec:
+  - sec: 0.7
+    kind: performance
+    note: hand presses wrist down
+  asset_refs:
+  - asset_id: EP001-S12-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S11
+    approval_ref: PENDING-STAGE3-QC1-EP001-S12
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S13
+  segment_id: SEG-02
+  shot_size: CU
+  angle_h: reverse
+  subject_facing: left
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  dialogue_shot_type: single
+  target_net_sec: 2.8
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Ayu whips his gaze onto Fanli, brows tight, pushing back against the halt.
+  dialogue:
+  - line_id: L06
+    speaker: AYU
+    line: 不買？明早我破產！
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L06_pad04s.wav
+  internal_event_sec:
+  - sec: 1.4
+    kind: performance
+    note: jaw tenses on bankruptcy line
+  asset_refs:
+  - asset_id: EP001-S13-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S12
+    approval_ref: PENDING-STAGE3-QC1-EP001-S13
+    keyframe_source_refs:
+    - AYU-VIEW-45
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S14
+  segment_id: SEG-02
+  shot_size: MCU
+  angle_h: reverse
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  coverage_role: turn_jolt
+  target_net_sec: 1.7
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-FANLI-TABLET
+    count: 1
+    origin: carried from background desk in S08, now turned smoothly toward Ayu
+  action: Fanli stays unruffled and rotates his dark tablet smoothly toward Ayu.
+  performance_beat:
+    from: firm_halt
+    trigger: Ayu rebuttal
+    to: evidence_reveal
+    intensity: L1
+    lexicon_ids:
+    - z1_object_to_person
+  dialogue:
+  - line_id: L07
+    speaker: FANLI
+    line: 看時間。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L07_pad04s.wav
+  internal_event_sec:
+  - sec: 0.8
+    kind: prop
+    note: tablet turns toward Ayu
+  asset_refs:
+  - asset_id: EP001-S14-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S13
+    approval_ref: PENDING-STAGE3-QC1-EP001-S14
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S15
+  segment_id: SEG-02
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  target_net_sec: 1.8
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  silence_marker: true
+  props:
+  - prop_id: PROP-FANLI-TABLET
+    count: 1
+    origin: turned toward Ayu in S14; displays specified offline log showing 7 independent small factories going dark at the exact same second (Spec v3.2 §6.3)
+  action: 'Extreme close-up of the tablet log: seven independent small-factory nodes switch off simultaneously at the exact same second timestamp.'
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.06
+  sfx:
+  - subtle low sub-bass realisation thrum
+  asset_refs:
+  - asset_id: LOC-STUDIO-2026-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action macro insert of a matte black tablet screen under cool studio key light from screen left. Seven horizontal node log entries drop offline in synchronized crimson markers at the exact same second timestamp across dark slate glass in a muted charcoal palette. Silent room.
+- shot_id: S16
+  segment_id: SEG-02
+  shot_size: CU
+  subject_facing: left
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  coverage_role: reaction
+  silence_marker: true
+  target_net_sec: 1.5
+  engine_route: flow
+  gen_mode: i2v_first
+  props: []
+  action: Ayu freezes completely, pupils darting across the seven simultaneous timestamps, lips closed in sudden realization.
+  internal_event_sec:
+  - sec: 0.7
+    kind: performance
+    note: eyes freeze on identical timestamps
+  asset_refs:
+  - asset_id: AYU-2026-ROOT
+    role: character
+  - asset_id: LOC-STUDIO-2026-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S15
+- shot_id: S17
+  segment_id: SEG-02
+  shot_size: CU
+  angle_h: reverse
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  emotional_peak: true
+  coverage_role: peak_hold
+  target_net_sec: 3.8
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Tight clean single close-up on Fanli delivering the cold small-payoff diagnosis with steady unhurried eyes.
+  performance_beat:
+    from: evidence_reveal
+    trigger: Ayu freezes
+    to: cold_verdict
+    intensity: L2
+    lexicon_ids:
+    - z1_steady_hold
+    - z3_quiet_part_speak
+  dialogue:
+  - line_id: L08
+    speaker: FANLI
+    line: 掐的不是你。是明早那張名單。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L08_pad04s.wav
+  internal_event_sec:
+  - sec: 1.8
+    kind: performance
+    note: measured beat between sentences
+  asset_refs:
+  - asset_id: EP001-S17-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S16
+    approval_ref: PENDING-STAGE3-QC1-EP001-S17
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-STUDIO-2026-NIGHT
+- shot_id: S18
+  segment_id: SEG-03
+  shot_size: WS
+  target_net_sec: 1.8
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  silence_marker: true
+  coverage_role: turn_jolt
+  props:
+  - prop_id: PROP-IRON-GATE
+    count: 1
+    origin: rusted metal roller shutter of West-city dead server room pulled halfway open
+  action: 'Wide night exterior: car headlights sweep along a wet industrial road onto the half-open rusted iron gate of the West-city dead server room.'
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - distant tire roll on damp asphalt and engine idle stop
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect; anchored to locked v3 3D scene pack LOC-WEST-SERVER-NIGHT
+  prompt_override:
+    video_prompt: Locked live-action wide shot at night under cool sodium-blue street light from screen left. Twin car headlights sweep across damp concrete pavement toward a rusted metal roller shutter pulled halfway up on an aging industrial server building, warm dim tungsten work light spilling from inside in a muted charcoal slate palette. Silent exterior.
+- shot_id: S19
+  segment_id: SEG-03
+  shot_size: MS
+  subject_facing: left
+  outfit_id: LAOZHOU-WORKWEAR
+  characters:
+  - LAOZHOU
+  silence_marker: true
+  coverage_role: reaction
+  target_net_sec: 1.6
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-IRON-GATE
+    count: 1
+    origin: half-open doorway established in S18
+  - prop_id: PROP-BROOM
+    count: 1
+    origin: held crosswise by Lao Zhou blocking the doorway
+  action: Under the half-open iron gate, Lao Zhou plants his feet blocking the doorway with a worn bamboo broom, lips tightly closed.
+  internal_event_sec:
+  - sec: 0.8
+    kind: performance
+    note: Lao Zhou plants broom handle across threshold
+  asset_refs:
+  - asset_id: LAOZHOU-VIEW-45L
+    role: character
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S18
+- shot_id: S20
+  segment_id: SEG-03
+  shot_size: CU
+  subject_facing: left
+  outfit_id: LAOZHOU-WORKWEAR
+  characters:
+  - LAOZHOU
+  dialogue_shot_type: single
+  target_net_sec: 4.3
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-BROOM
+    count: 1
+    origin: gripped upright by Lao Zhou from S19
+  action: Tight single close-up on Lao Zhou refusing flatly at the server-room threshold.
+  dialogue:
+  - line_id: L09
+    speaker: LAOZHOU
+    line: 舊卡跑不動新模型。別拿我當炮灰。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L09_pad04s.wav
+  internal_event_sec:
+  - sec: 1.5
+    kind: performance
+    note: slight defensive head shake
+  - sec: 3.0
+    kind: performance
+    note: jaw hardens on final warning
+  asset_refs:
+  - asset_id: EP001-S20-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S19
+    approval_ref: PENDING-STAGE3-QC1-EP001-S20
+    keyframe_source_refs:
+    - LAOZHOU-VIEW-45L
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S21
+  segment_id: SEG-03
+  shot_size: MCU
+  angle_h: reverse
+  subject_facing: right
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  dialogue_shot_type: ots
+  target_net_sec: 2.5
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Over Lao Zhou's shoulder, Ayu steps closer at the threshold, pleading earnestly.
+  dialogue:
+  - line_id: L10
+    speaker: AYU
+    line: 周叔，就試一次——
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L10_pad04s.wav
+  internal_event_sec:
+  - sec: 1.2
+    kind: performance
+    note: forward lean pressing the plea
+  asset_refs:
+  - asset_id: EP001-S21-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S20
+    approval_ref: PENDING-STAGE3-QC1-EP001-S21
+    keyframe_source_refs:
+    - AYU-VIEW-45
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S22
+  segment_id: SEG-03
+  shot_size: CU
+  angle_h: reverse
+  subject_facing: left
+  outfit_id: LAOZHOU-WORKWEAR
+  characters:
+  - LAOZHOU
+  dialogue_shot_type: single
+  target_net_sec: 4.3
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-BROOM
+    count: 1
+    origin: still held by Lao Zhou from S20
+  action: Close-up on Lao Zhou's weathered face cutting Ayu off with bitter past memory.
+  dialogue:
+  - line_id: L11
+    speaker: LAOZHOU
+    line: 試？我上次試，試掉半條命。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L11_pad04s.wav
+  internal_event_sec:
+  - sec: 1.4
+    kind: performance
+    note: bitter scoff on first word
+  - sec: 2.9
+    kind: performance
+    note: eyes dart momentarily toward side desk
+  asset_refs:
+  - asset_id: EP001-S22-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S21
+    approval_ref: PENDING-STAGE3-QC1-EP001-S22
+    keyframe_source_refs:
+    - LAOZHOU-VIEW-45L
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S23
+  segment_id: SEG-03
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  silence_marker: true
+  target_net_sec: 3.1
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  hold_justification: 'performance_hold: silent flesh-and-blood stakes beat (university tuition bill, part 1/2, 5.6s combined with S24 per Hybrid Formula §3.7)'
+  props:
+  - prop_id: PROP-TUITION-BILL
+    count: 1
+    origin: resting on Lao Zhou's side desk corner; specifies in-frame text '大學學費催繳單' (Spec v3.2 §6.3)
+  - prop_id: PROP-SETTLEMENT-STACK
+    count: 1
+    origin: thick stack of platform settlement notices pinning down the tuition bill on Lao Zhou's desk
+  action: 'Silent desk corner detail: a creased university tuition overdue notice pinned under a heavy stack of platform settlement letters.'
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - quiet fluorescent hum and distant night rain air
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action macro insert of a dusty metal desk corner under warm overhead tungsten desk light from top right and cool night shadow on left. A creased paper university tuition overdue notice sits pinned beneath a thick stack of official platform settlement letters in a muted dusty amber and charcoal palette. Silent room.
+- shot_id: S24
+  segment_id: SEG-03
+  shot_size: CU
+  coverage_role: reaction
+  silence_marker: true
+  target_net_sec: 2.5
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  props:
+  - prop_id: PROP-BROOM
+    count: 1
+    origin: bamboo broom handle gripped by Lao Zhou since S19
+  action: Silent close-up on Lao Zhou's calloused fingers tightening around the bamboo broom handle until knuckles turn pale.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.04
+  sfx:
+  - soft dry bamboo creak under tightened grip
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first faceless hands insert requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action close-up on an older man's weathered hands gripping a worn bamboo broom handle under cool left doorway spill and warm dim tungsten back-fill. His fingers flex inward and tighten firmly until the skin over his knuckles pales in a desaturated charcoal and amber film palette. Silent room.
+- shot_id: S25
+  segment_id: SEG-03
+  shot_size: MLS
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  silence_marker: true
+  target_net_sec: 2.4
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-OLD-SERVER-RACK
+    count: 1
+    origin: oldest dust-covered GPU rack row along the far wall of West-city server room
+  action: Fanli walks unhurriedly past a row of dusty silent server racks and stops quietly beside the oldest unit, lips closed.
+  internal_event_sec:
+  - sec: 1.2
+    kind: performance
+    note: Fanli slows and stops at the oldest rack
+  asset_refs:
+  - asset_id: FANLI-OUTFIT-01-45R
+    role: character
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S24
+- shot_id: S26
+  segment_id: SEG-03
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  silence_marker: true
+  target_net_sec: 1.6
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  props:
+  - prop_id: PROP-OLD-SERVER-RACK
+    count: 1
+    origin: oldest rack rear panel observed by Fanli in S25 (fair-play foreshadowing for 70s reversal)
+  action: Extreme close-up on the dust-caked legacy rear interface connector on the oldest server rack.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action macro detail of a dust-covered legacy steel interface port on the rear chassis of an old server rack under dim cool left spill and faint overhead tungsten rim. Fine dust rests undisturbed over metallic pins in a muted dark charcoal steel palette. Silent room.
+- shot_id: S27
+  segment_id: SEG-03
+  shot_size: MCU
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  target_net_sec: 2.9
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-OLD-SERVER-RACK
+    count: 1
+    origin: behind Fanli from S25
+  action: Fanli turns back calmly from the dusty rack toward Lao Zhou and states the platform's vulnerability.
+  performance_beat:
+    from: inspecting_rack
+    trigger: legacy_interface_spotted
+    to: calm_leverage
+    intensity: L1
+    lexicon_ids:
+    - z1_object_to_person
+  dialogue:
+  - line_id: L12
+    speaker: FANLI
+    line: 平台明早，要交穩定報告。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L12_pad04s.wav
+  internal_event_sec:
+  - sec: 1.4
+    kind: performance
+    note: turns gaze calmly back to Lao Zhou
+  asset_refs:
+  - asset_id: EP001-S27-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S26
+    approval_ref: PENDING-STAGE3-QC1-EP001-S27
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S28
+  segment_id: SEG-03
+  shot_size: CU
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  emotional_peak: true
+  coverage_role: peak_hold
+  target_net_sec: 2.6
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Tight clean single close-up on Fanli holding Lao Zhou's gaze and naming who is truly afraid.
+  performance_beat:
+    from: calm_leverage
+    trigger: Lao Zhou silence
+    to: decisive_pressure
+    intensity: L2
+    lexicon_ids:
+    - z1_steady_hold
+    - z3_chin_tuck
+  dialogue:
+  - line_id: L13
+    speaker: FANLI
+    line: 它比你更怕這批卡亮。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L13_pad04s.wav
+  internal_event_sec:
+  - sec: 1.3
+    kind: performance
+    note: subtle chin tuck sealing the argument
+  asset_refs:
+  - asset_id: EP001-S28-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S27
+    approval_ref: PENDING-STAGE3-QC1-EP001-S28
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S29
+  segment_id: SEG-03
+  shot_size: MS
+  angle_h: reverse
+  subject_facing: left
+  outfit_id: LAOZHOU-WORKWEAR
+  characters:
+  - LAOZHOU
+  coverage_role: reaction
+  silence_marker: true
+  target_net_sec: 2.2
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-BROOM
+    count: 1
+    origin: lowered and leaned against concrete wall by Lao Zhou (same broom since S19)
+  action: Lao Zhou stares back at Fanli in silence, then slowly leans the bamboo broom against the wall, lips closed.
+  internal_event_sec:
+  - sec: 1.1
+    kind: prop
+    note: broom leans down against concrete wall
+  sfx:
+  - bamboo broom handle clacking gently against concrete wall
+  asset_refs:
+  - asset_id: LAOZHOU-VIEW-45L
+    role: character
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S28
+- shot_id: S30
+  segment_id: SEG-04
+  shot_size: MS
+  target_net_sec: 1.6
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  silence_marker: true
+  coverage_role: turn_jolt
+  props:
+  - prop_id: PROP-MAIN-BREAKER
+    count: 1
+    origin: heavy wall-mounted power breaker switch beside server racks
+  - prop_id: PROP-OLD-SERVER-RACK
+    count: 1
+    origin: first row of racks established in S25
+  action: Heavy hand pulls the main breaker lever down; one row of server rack indicators flickers awake along the dark aisle.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - heavy mechanical breaker clunk and cooling fan spin-up
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action medium shot inside a dim server room under cool left doorway spill and warm overhead tungsten light. A weathered hand pulls a heavy industrial breaker lever downward; along the adjacent dusty rack row, small indicator lamps flicker awake one by one in muted dark steel shadows. Silent speech.
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S29
+- shot_id: S31
+  segment_id: SEG-04
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  silence_marker: true
+  target_net_sec: 1.6
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  props:
+  - prop_id: PROP-SERVER-MONITOR
+    count: 1
+    origin: console monitor beside racks; displays specified full-red error '節點同步失敗' (Spec v3.2 §6.3)
+  action: Instantly the monitoring console floods bright crimson with full-screen '節點同步失敗' failure warnings.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.06
+  sfx:
+  - harsh sync-failure error beep
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action macro insert of an industrial monitoring screen under cool left ambient shadow and bright crimson console bounce. Full-screen red synchronization failure warnings flood across the dark glass surface in a desaturated charcoal steel palette. Silent room.
+- shot_id: S32
+  segment_id: SEG-04
+  shot_size: MCU
+  angle_v: eye
+  subject_facing: right
+  outfit_id: SYS01-COAT-SCARF
+  characters:
+  - SYS01
+  sys01_in_frame: true
+  sys01_scale_mode: eye_level_in_front
+  sys01_apparition_mode: editorial_cut_in
+  dialogue_shot_type: single
+  target_net_sec: 3.5
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: 硬切平視中近景，SYS-01 站位於暗紅機房同一地平面，保留自然溫潤膚色，冷靜回報同步失敗與剩餘時間不足。
+  dialogue:
+  - line_id: L14a
+    speaker: SYS01
+    line: 同步失敗。剩餘時間不足。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L14a_pad04s.wav
+  internal_event_sec:
+  - sec: 1.6
+    kind: performance
+    note: level gaze pause between status sentences
+  asset_refs:
+  - asset_id: EP001-S32-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S31
+    approval_ref: PENDING-STAGE3-QC1-EP001-S32
+    keyframe_source_refs:
+    - SYS01-REF-FULL-FRONT
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S33
+  segment_id: SEG-04
+  shot_size: CU
+  angle_v: eye
+  subject_facing: right
+  outfit_id: SYS01-COAT-SCARF
+  characters:
+  - SYS01
+  sys01_in_frame: true
+  sys01_scale_mode: solo_cu
+  sys01_apparition_mode: already_present
+  dialogue_shot_type: ots
+  target_net_sec: 3.3
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: 過阿嶼肩平視近景特寫，SYS-01 保留自然溫潤膚色，語調平穩宣告交付成功率跌破一成二。
+  dialogue:
+  - line_id: L14b
+    speaker: SYS01
+    line: 交付成功率，低於一成二。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L14b_pad04s.wav
+  internal_event_sec:
+  - sec: 1.6
+    kind: performance
+    note: subtle micro-pause before 12 percent verdict
+  asset_refs:
+  - asset_id: EP001-S33-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S32
+    approval_ref: PENDING-STAGE3-QC1-EP001-S33
+    keyframe_source_refs:
+    - SYS01-REF-FULL-FRONT
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S34
+  segment_id: SEG-04
+  shot_size: MCU
+  angle_h: reverse
+  subject_facing: left
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  dialogue_shot_type: single
+  target_net_sec: 4.2
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Low-level MCU as Ayu sinks into a crouch beside the rack under red console glow, eyes hollow as he calls out to Fanli.
+  dialogue:
+  - line_id: L15
+    speaker: AYU
+    line: 老范。這次……你真算錯了。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L15_pad04s.wav
+  internal_event_sec:
+  - sec: 1.5
+    kind: performance
+    note: exhales heavily on hesitation pause
+  - sec: 2.9
+    kind: performance
+    note: eyes drop as conviction breaks
+  asset_refs:
+  - asset_id: EP001-S34-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S33
+    approval_ref: PENDING-STAGE3-QC1-EP001-S34
+    keyframe_source_refs:
+    - AYU-VIEW-45
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S35
+  segment_id: SEG-04
+  shot_size: CU
+  angle_h: reverse
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  emotional_peak: true
+  coverage_role: reaction
+  silence_marker: true
+  target_net_sec: 2.1
+  engine_route: flow
+  gen_mode: i2v_first
+  props: []
+  action: Fanli remains completely silent with closed lips, steady gaze locked cleanly past the red monitor onto the oldest rack.
+  performance_beat:
+    from: silent_pressure
+    trigger: Ayu despair
+    to: focused_observation
+    intensity: L1
+    lexicon_ids:
+    - z1_sharp_lock
+    - z3_closed_still_lips
+  internal_event_sec:
+  - sec: 1.0
+    kind: performance
+    note: unhurried gaze locks onto oldest rack
+  asset_refs:
+  - asset_id: FANLI-OUTFIT-01-45R
+    role: character
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S34
+- shot_id: S36
+  segment_id: SEG-05
+  shot_size: CU
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  target_net_sec: 3.4
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Tight single close-up on Fanli breaking silence with a crisp engineering directive.
+  performance_beat:
+    from: focused_observation
+    trigger: legacy_path_confirmed
+    to: crisp_command
+    intensity: L2
+    lexicon_ids:
+    - z3_chin_tuck
+  dialogue:
+  - line_id: L16
+    speaker: FANLI
+    line: 舊接口。用去年的驅動。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L16_pad04s.wav
+  internal_event_sec:
+  - sec: 1.6
+    kind: performance
+    note: steady cadence between short clauses
+  asset_refs:
+  - asset_id: EP001-S36-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S35
+    approval_ref: PENDING-STAGE3-QC1-EP001-S36
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S37
+  segment_id: SEG-05
+  shot_size: MCU
+  angle_h: reverse
+  subject_facing: left
+  outfit_id: LAOZHOU-WORKWEAR
+  characters:
+  - LAOZHOU
+  dialogue_shot_type: ots
+  coverage_role: turn_jolt
+  target_net_sec: 2.0
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Over Fanli's shoulder, Lao Zhou protests instinctively.
+  dialogue:
+  - line_id: L17
+    speaker: LAOZHOU
+    line: 那是淘汰的——
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L17_pad04s.wav
+  internal_event_sec:
+  - sec: 1.0
+    kind: performance
+    note: brows furrow in objection
+  asset_refs:
+  - asset_id: EP001-S37-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S36
+    approval_ref: PENDING-STAGE3-QC1-EP001-S37
+    keyframe_source_refs:
+    - LAOZHOU-VIEW-45L
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S38
+  segment_id: SEG-05
+  shot_size: CU
+  angle_h: reverse
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  target_net_sec: 3.3
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Tight clean single close-up on Fanli answering immediately with quiet precision.
+  performance_beat:
+    from: crisp_command
+    trigger: Lao Zhou objection
+    to: incisive_logic
+    intensity: L2
+    lexicon_ids:
+    - z1_steady_hold
+  dialogue:
+  - line_id: L18
+    speaker: FANLI
+    line: 淘汰的，才沒人動過手腳。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L18_pad04s.wav
+  internal_event_sec:
+  - sec: 1.6
+    kind: performance
+    note: unblinking steady beat on key word
+  asset_refs:
+  - asset_id: EP001-S38-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S37
+    approval_ref: PENDING-STAGE3-QC1-EP001-S38
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S39
+  segment_id: SEG-05
+  shot_size: MS
+  target_net_sec: 1.8
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  silence_marker: true
+  coverage_role: turn_jolt
+  props:
+  - prop_id: PROP-OLD-SERVER-RACK
+    count: 1
+    origin: oldest rack from S25/S26
+  - prop_id: PROP-LEGACY-CABLE
+    count: 1
+    origin: pulled from spare tray and plugged firmly into dusty legacy port
+  action: Lao Zhou's hands plug the legacy connector firmly into the dusty rear port; rack status LEDs ripple from red to amber to green.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - firm metallic connector click and rising turbine hum
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action medium shot under cool left doorway spill and dim tungsten top light. Calloused hands plug a thick dark data cable firmly into a dusty legacy server port; across the steel rack row, indicator lights shift sequentially from crimson to amber to crisp green in a desaturated charcoal steel palette. Silent speech.
+- shot_id: S40
+  segment_id: SEG-05
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  silence_marker: true
+  target_net_sec: 1.6
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  props:
+  - prop_id: PROP-SERVER-MONITOR
+    count: 1
+    origin: same console monitor from S31; displays progress bar climbing and stalling at '40%' (Spec v3.2 §6.3)
+  action: Monitor progress bar climbs upward then stalls dead at 40% while half the server racks remain unpowered.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - rising digital chime flattening into stalled hum
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action macro insert of the monitoring console screen under dim tungsten fill and cool green screen glow. A luminous progress bar climbs rapidly across dark glass and halts abruptly at forty percent in a muted charcoal steel palette. Silent room.
+- shot_id: S41
+  segment_id: SEG-05
+  shot_size: MCU
+  subject_facing: right
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  dialogue_shot_type: single
+  coverage_role: turn_jolt
+  target_net_sec: 2.7
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Ayu rises sharply beside the console staring at the stalled 40% meter, voice taut.
+  dialogue:
+  - line_id: L19
+    speaker: AYU
+    line: 不夠。還是不夠！
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L19_pad04s.wav
+  internal_event_sec:
+  - sec: 1.3
+    kind: performance
+    note: head turns urgently toward Fanli
+  asset_refs:
+  - asset_id: EP001-S41-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S40
+    approval_ref: PENDING-STAGE3-QC1-EP001-S41
+    keyframe_source_refs:
+    - AYU-VIEW-45
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S42
+  segment_id: SEG-05
+  shot_size: CU
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  target_net_sec: 3.4
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Tight single close-up on Fanli looking straight at Lao Zhou and calling the strategic public-monitor checkmate.
+  performance_beat:
+    from: calm_calculation
+    trigger: 40_percent_stall
+    to: strategic_checkmate
+    intensity: L2
+    lexicon_ids:
+    - z1_sharp_lock
+  dialogue:
+  - line_id: L20
+    speaker: FANLI
+    line: 燈，全開。走公開監測。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L20_pad04s.wav
+  internal_event_sec:
+  - sec: 1.6
+    kind: performance
+    note: measured beat before public-monitoring stroke
+  asset_refs:
+  - asset_id: EP001-S42-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S41
+    approval_ref: PENDING-STAGE3-QC1-EP001-S42
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S43
+  segment_id: SEG-05
+  shot_size: MCU
+  angle_h: reverse
+  subject_facing: left
+  outfit_id: LAOZHOU-WORKWEAR
+  characters:
+  - LAOZHOU
+  dialogue_shot_type: ots
+  target_net_sec: 3.0
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Over Fanli's shoulder, Lao Zhou recoils in alarm at going fully visible.
+  dialogue:
+  - line_id: L21
+    speaker: LAOZHOU
+    line: 全開？他們明天就——
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L21_pad04s.wav
+  internal_event_sec:
+  - sec: 1.4
+    kind: performance
+    note: tense inhalation cut short
+  asset_refs:
+  - asset_id: EP001-S43-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S42
+    approval_ref: PENDING-STAGE3-QC1-EP001-S43
+    keyframe_source_refs:
+    - LAOZHOU-VIEW-45L
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S44
+  segment_id: SEG-05
+  shot_size: CU
+  angle_h: reverse
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  emotional_peak: true
+  coverage_role: turn_jolt
+  target_net_sec: 2.3
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props: []
+  action: Tight clean single close-up on Fanli holding steady eye contact and delivering the decisive strategic punchline.
+  performance_beat:
+    from: strategic_checkmate
+    trigger: Lao Zhou fear
+    to: absolute_conviction
+    intensity: L2
+    lexicon_ids:
+    - z1_steady_hold
+    - z2_brow_settle
+  dialogue:
+  - line_id: L22
+    speaker: FANLI
+    line: 讓所有人看見。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L22_pad04s.wav
+  internal_event_sec:
+  - sec: 1.1
+    kind: performance
+    note: brows settle in calm certainty
+  asset_refs:
+  - asset_id: EP001-S44-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S43
+    approval_ref: PENDING-STAGE3-QC1-EP001-S44
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-WEST-SERVER-NIGHT
+- shot_id: S45
+  segment_id: SEG-05
+  shot_size: WS
+  target_net_sec: 1.8
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  silence_marker: true
+  coverage_role: turn_jolt
+  props:
+  - prop_id: PROP-MAIN-BREAKER
+    count: 1
+    origin: final breaker switch on power panel next to S30 breaker
+  - prop_id: PROP-OLD-SERVER-RACK
+    count: 1
+    origin: all remaining server rack banks across the hall
+  action: Lao Zhou yanks the final heavy breaker lever down; every overhead bank and server aisle roars alive in full emerald light.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.06
+  sfx:
+  - heavy breaker slam followed by full-room server roar
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action wide shot down a cavernous server hall under cool left doorway spill. A final heavy breaker handle slams downward; overhead banks ignite sequentially and hundreds of rack indicators light up bright emerald green across dark steel aisles in a restrained charcoal film palette. Silent speech.
+- shot_id: S46
+  segment_id: SEG-05
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  silence_marker: true
+  target_net_sec: 1.6
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  props:
+  - prop_id: PROP-SERVER-MONITOR
+    count: 1
+    origin: same console monitor from S40; displays live '公開監測頁面' surging to 100% full green (Spec v3.2 §6.3)
+  action: Public monitoring dashboard goes live; throughput bar rockets past 40% to 100% and floods the entire monitor bright green.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.06
+  sfx:
+  - clean harmonic lock tone over full server hum
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action macro insert of the console monitor under dark steel shadow and vivid emerald screen luminance. The public monitoring throughput bar surges cleanly to one hundred percent and turns the entire matte screen solid green in a crisp natural film palette. Silent room.
+- shot_id: S47
+  segment_id: SEG-05
+  shot_size: CU
+  subject_facing: right
+  outfit_id: AYU-CASUAL-2026
+  characters:
+  - AYU
+  coverage_role: reaction
+  silence_marker: true
+  target_net_sec: 1.6
+  engine_route: flow
+  gen_mode: i2v_first
+  props: []
+  action: 'Reaction 1/3 (Partner): Green monitor glow washes across Ayu''s face; his Adam''s apple bobs once as he stares speechless with lips closed.'
+  internal_event_sec:
+  - sec: 0.8
+    kind: performance
+    note: subtle swallow in speechless relief
+  asset_refs:
+  - asset_id: AYU-VIEW-45
+    role: character
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S46
+- shot_id: S48
+  segment_id: SEG-05
+  shot_size: CU
+  subject_facing: left
+  outfit_id: LAOZHOU-WORKWEAR
+  characters:
+  - LAOZHOU
+  coverage_role: reaction
+  silence_marker: true
+  target_net_sec: 2.0
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-TUITION-BILL
+    count: 1
+    origin: same university tuition bill on Lao Zhou's desk from S23, now turned face-down
+  action: 'Reaction 2/3 (Lao Zhou): Lao Zhou reaches out and quietly turns the tuition bill face-down on the desk, eyes subtly reddening, lips closed.'
+  internal_event_sec:
+  - sec: 1.0
+    kind: prop
+    note: hand flips tuition bill face-down
+  asset_refs:
+  - asset_id: LAOZHOU-VIEW-45L
+    role: character
+  - asset_id: LOC-WEST-SERVER-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S47
+- shot_id: S49
+  segment_id: SEG-06
+  shot_size: MS
+  subject_facing: right
+  outfit_id: MANAGER-SUIT
+  characters:
+  - MANAGER
+  coverage_role: reaction
+  silence_marker: true
+  target_net_sec: 1.8
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-WINE-GLASS
+    count: 1
+    origin: held raised mid-toast in Platform Manager's right hand at upscale banquet table
+  - prop_id: PROP-MANAGER-PHONE
+    count: 1
+    origin: vibrating beside dinner plate on white tablecloth
+  action: 'Reaction 3/3 (Opponent): Hard cut to upscale banquet; Platform Manager lifts a crystal wine glass mid-toast as his phone buzzes on the table, lips closed.'
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - soft crystal clink ambient interrupted by sharp phone buzz
+  asset_refs:
+  - asset_id: MANAGER-VIEW-45R
+    role: character
+  - asset_id: LOC-BANQUET-HALL-NIGHT
+    role: scene
+- shot_id: S50
+  segment_id: SEG-06
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  silence_marker: true
+  target_net_sec: 1.6
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  props:
+  - prop_id: PROP-MANAGER-PHONE
+    count: 1
+    origin: same smartphone on banquet table from S49; displays specified alert '清退節點滿載運行中（公開監測）' (Spec v3.2 §6.3)
+  action: Extreme close-up on the Manager's phone screen flashing the alert that purged nodes are running at full load on public monitoring.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  asset_refs:
+  - asset_id: LOC-BANQUET-HALL-NIGHT
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action macro insert of a sleek black smartphone resting on crisp white banquet linen under warm amber chandelier light from top left. An urgent high-priority monitoring alert glows clearly across the dark glass surface in muted warm brass and charcoal shadows. Silent room.
+- shot_id: S51
+  segment_id: SEG-06
+  shot_size: CU
+  subject_facing: right
+  outfit_id: MANAGER-SUIT
+  characters:
+  - MANAGER
+  coverage_role: reaction
+  silence_marker: true
+  target_net_sec: 1.6
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-WINE-GLASS
+    count: 1
+    origin: same wine glass from S49, frozen inches from Manager's lips
+  action: Crystal wine glass halts abruptly at the Platform Manager's lips; his polite smile freezes cold, lips closed.
+  internal_event_sec:
+  - sec: 0.8
+    kind: performance
+    note: wine glass stops dead and smile stiffens
+  asset_refs:
+  - asset_id: MANAGER-VIEW-45R
+    role: character
+  - asset_id: LOC-BANQUET-HALL-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S50
+- shot_id: S52
+  segment_id: SEG-06
+  shot_size: MLS
+  subject_facing: right
+  outfit_id: MANAGER-SUIT
+  characters:
+  - MANAGER
+  silence_marker: true
+  coverage_role: turn_jolt
+  target_net_sec: 1.8
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-WINE-GLASS
+    count: 1
+    origin: set down firmly on white tablecloth from S51
+  - prop_id: PROP-MANAGER-PHONE
+    count: 1
+    origin: picked up from table and raised to Manager's ear
+  action: Platform Manager sets the wine glass down, walks calmly to the dark floor-to-ceiling window, and places a call, lips closed until line connects.
+  post_camera_motion: digital_tracking
+  sfx:
+  - glass set firmly on linen and quiet muffled footsteps
+  asset_refs:
+  - asset_id: MANAGER-VIEW-45R
+    role: character
+  - asset_id: LOC-BANQUET-HALL-NIGHT
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S51
+- shot_id: S53
+  segment_id: SEG-06
+  shot_size: MCU
+  subject_facing: right
+  outfit_id: MANAGER-SUIT
+  characters:
+  - MANAGER
+  dialogue_shot_type: single
+  target_net_sec: 3.5
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-MANAGER-PHONE
+    count: 1
+    origin: held to Manager's ear at window from S52
+  action: Medium close-up by dark window overlooking night city lights; Manager speaks in an even, chilling tone into his phone.
+  dialogue:
+  - line_id: L23a
+    speaker: MANAGER
+    line: 趙處。城西那間死機房——
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L23a_pad04s.wav
+  internal_event_sec:
+  - sec: 1.7
+    kind: performance
+    note: measured beat naming the target server room
+  asset_refs:
+  - asset_id: EP001-S53-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S52
+    approval_ref: PENDING-STAGE3-QC1-EP001-S53
+    keyframe_source_refs:
+    - MANAGER-VIEW-45R
+    - LOC-BANQUET-HALL-NIGHT
+- shot_id: S54
+  segment_id: SEG-06
+  shot_size: CU
+  subject_facing: right
+  outfit_id: MANAGER-SUIT
+  characters:
+  - MANAGER
+  dialogue_shot_type: single
+  emotional_peak: true
+  coverage_role: peak_hold
+  target_net_sec: 3.3
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-MANAGER-PHONE
+    count: 1
+    origin: held to Manager's ear from S53
+  action: Tight clean single close-up on Platform Manager's cold half-lit profile issuing the dawn compliance inspection order.
+  dialogue:
+  - line_id: L23b
+    speaker: MANAGER
+    line: 明早六點，查它的消防、用電。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L23b_pad04s.wav
+  internal_event_sec:
+  - sec: 1.6
+    kind: performance
+    note: cold flat gaze through window reflection
+  asset_refs:
+  - asset_id: EP001-S54-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S53
+    approval_ref: PENDING-STAGE3-QC1-EP001-S54
+    keyframe_source_refs:
+    - MANAGER-PROFILE-R
+    - LOC-BANQUET-HALL-NIGHT
+- shot_id: S55
+  segment_id: SEG-07
+  shot_size: MS
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  silence_marker: true
+  coverage_role: reaction
+  target_net_sec: 2.2
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-OUTDOOR-FAUCET
+    count: 1
+    origin: metal faucet mounted on exterior concrete wall outside West-city server room at dawn
+  action: Pale dawn outside the server room (solitary solo scene, Fanli completely alone). Fanli cups cold running water under the outdoor faucet and splashes his face, clear droplets trickling off his chin, lips closed.
+  internal_event_sec:
+  - sec: 1.1
+    kind: performance
+    note: cold water splash and droplets falling from chin
+  sfx:
+  - crisp cold faucet water splashing into concrete basin
+  asset_refs:
+  - asset_id: FANLI-OUTFIT-01-45R
+    role: character
+  - asset_id: LOC-WEST-SERVER-EXT-DAWN
+    role: scene
+- shot_id: S56
+  segment_id: SEG-07
+  shot_size: MLS
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  silence_marker: true
+  coverage_role: turn_jolt
+  target_net_sec: 2.0
+  engine_route: flow
+  gen_mode: i2v_first
+  props:
+  - prop_id: PROP-PAPER-LEDGER
+    count: 1
+    origin: drawn from Fanli's dark coat inner pocket; open to daily-living page with neat ink entries '昨夜車資、宵夜、老周的一包菸' (Spec v3.2 §6.3)
+  - prop_id: PROP-BRUSH-PEN
+    count: 1
+    origin: drawn from Fanli's inner coat pocket alongside paper ledger
+  action: Fanli sits alone on the damp concrete steps, opens his paper ledger to the tidy daily-living expenses page, and finishes a neat small ink entry with his brush pen, lips closed.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.04
+  asset_refs:
+  - asset_id: FANLI-OUTFIT-01-45R
+    role: character
+  - asset_id: LOC-WEST-SERVER-EXT-DAWN
+    role: scene
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S55
+- shot_id: S57
+  segment_id: SEG-07
+  shot_size: ECU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  silence_marker: true
+  target_net_sec: 2.2
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  hold_justification: 'final_image: signature paper-ledger correction hook striking through ''算力'' and writing ''電閘'''
+  props:
+  - prop_id: PROP-PAPER-LEDGER
+    count: 1
+    origin: turned to last night's strategy page '爭在算力供需' from S56; brush crosses out '算力' and writes '電閘' beside it (Spec v3.2 §6.3)
+  - prop_id: PROP-BRUSH-PEN
+    count: 1
+    origin: held in Fanli's right hand from S56
+  action: Extreme close-up of the paper ledger turning to last night's line '爭在算力供需'; the dark brush strikes cleanly through '算力' and writes '電閘' beside it.
+  post_camera_motion:
+    type: digital_push_in
+    scale_end: 1.05
+  sfx:
+  - crisp paper page turn and wet ink brush stroke
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-EXT-DAWN
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action macro insert of an open cream paper ledger resting on a dark wool knee under soft cool dawn daylight from screen right. A dark fine-tip calligraphy brush pen draws a single clean black ink line striking through two characters and writes two crisp replacement ink characters beside them in a muted morning slate and charcoal palette. Silent outdoor morning.
+- shot_id: S58
+  segment_id: SEG-07
+  shot_size: CU
+  subject_facing: right
+  outfit_id: FANLI-OUTFIT-01
+  characters:
+  - FANLI
+  dialogue_shot_type: single
+  emotional_peak: true
+  coverage_role: peak_hold
+  target_net_sec: 4.4
+  engine_route: wan_s2v
+  gen_mode: s2v_audio
+  props:
+  - prop_id: PROP-PAPER-LEDGER
+    count: 1
+    origin: resting open on Fanli's knee from S57
+  action: Tight clean single close-up on Fanli alone in pale morning light, delivering the quiet low whisper correction hook.
+  performance_beat:
+    from: quiet_reflection
+    trigger: ledger_correction
+    to: sober_vigilance
+    intensity: L1
+    lexicon_ids:
+    - z1_slow_blink
+    - z4_pre_line_exhale
+  dialogue:
+  - line_id: L24
+    speaker: FANLI
+    line: 我錯了。掐死一間廠，只需一張單。
+    delivery_mode: on_camera
+    pause_after_sec: 0.0
+  s2v_audio_ref: tts/L24_pad04s.wav
+  internal_event_sec:
+  - sec: 1.5
+    kind: performance
+    note: unhurried slow blink after quiet admission
+  - sec: 3.1
+    kind: performance
+    note: measured stillness on final words
+  asset_refs:
+  - asset_id: EP001-S58-KF
+    role: first_frame
+  first_frame:
+    source: derived_shot
+    ref_shot_id: S57
+    approval_ref: PENDING-STAGE3-QC1-EP001-S58
+    keyframe_source_refs:
+    - FANLI-OUTFIT-01-45R
+    - LOC-WEST-SERVER-EXT-DAWN
+- shot_id: S59
+  segment_id: SEG-07
+  shot_size: MCU
+  framing_flags:
+    is_insert: true
+  coverage_role: insert_detail
+  silence_marker: true
+  target_net_sec: 1.6
+  engine_route: wan
+  gen_mode: i2v_first
+  face_visible: false
+  props:
+  - prop_id: PROP-PAPER-LEDGER
+    count: 1
+    origin: closed cleanly by Fanli's hands from S58
+  - prop_id: PROP-BRUSH-PEN
+    count: 1
+    origin: tucked beside closed ledger from S57
+  action: Fanli's hands close the paper ledger cleanly over his knee as the frame cuts decisively to black.
+  post_camera_motion:
+    type: digital_pull_out
+    scale_end: 0.96
+  sfx:
+  - soft dry paper cover thud into clean silence
+  asset_refs:
+  - asset_id: LOC-WEST-SERVER-EXT-DAWN
+    role: scene
+  prompt_override_reason: Wan 2.2 non-S2V i2v_first closing insert requires Spec §A.4 English video_prompt dialect
+  prompt_override:
+    video_prompt: Locked live-action medium close-up under soft cool dawn daylight from screen right. A man's calm hands close a dark-bound paper ledger cleanly over his charcoal wool trouser knee beside a capped brush pen in a muted pale slate and dark charcoal palette. Silent dawn exterior.
