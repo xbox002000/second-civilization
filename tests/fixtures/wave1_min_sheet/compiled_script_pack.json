@@ -1,0 +1,375 @@
+{
+  "schema_version": "3.0",
+  "episode_id": "FIXTURE-WAVE1-MIN",
+  "production_mode": "demo",
+  "accelerator": "L4",
+  "compiled_by": "tools/compile_script_pack.py 1.0.0+v3.2",
+  "segments": [
+    {
+      "segment_id": "SEG-01",
+      "scene_id": "LOC-FIXTURE-STUDY",
+      "light_card_ref": "LK-FIXTURE-MORNING",
+      "time_layer": "2026",
+      "segment_pacing_profile": "confrontation",
+      "axis_plan": "180-deg desk axis: FANLI screen-left facing right, PARTNER screen-right facing left",
+      "lighting_base": "Cool morning window key light from screen left, subtle warm desk lamp fill on right",
+      "atmosphere": "Muted charcoal slate and warm oak natural film palette",
+      "default_outfit_id": "FANLI-OUTFIT-01",
+      "ambience": {
+        "source": "library_roomtone",
+        "asset_id": "study_morning_roomtone_48k",
+        "target_db": -26.0
+      },
+      "light_lock_id": "LK-FIXTURE-MORNING"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S1",
+      "segment_id": "SEG-01",
+      "shot_size": "WS",
+      "target_net_sec": 2.4,
+      "engine_route": "flow",
+      "subject_facing": "right",
+      "characters": [
+        "FANLI"
+      ],
+      "props": [
+        {
+          "prop_id": "PROP-FOLDER-01",
+          "count": 1,
+          "origin": "resting closed on desk before scene start"
+        }
+      ],
+      "silence_marker": true,
+      "action": "Fanli steps beside the oak desk from screen left and sets his hand near the sealed folder.",
+      "internal_event_sec": [
+        {
+          "sec": 1.2,
+          "kind": "performance",
+          "note": "hand rests beside folder"
+        }
+      ],
+      "asset_refs": [
+        {
+          "asset_id": "LOC-FIXTURE-STUDY",
+          "role": "scene"
+        },
+        {
+          "asset_id": "FANLI-OUTFIT-01-45R",
+          "role": "character"
+        }
+      ],
+      "video_refs": [
+        {
+          "kind": "previs",
+          "fps": 24.0,
+          "frames": 73
+        }
+      ],
+      "scene_id": "LOC-FIXTURE-STUDY",
+      "light_card_ref": "LK-FIXTURE-MORNING",
+      "outfit_id": "FANLI-OUTFIT-01",
+      "gen_mode": "i2v_first",
+      "control_method": "L1_prompt",
+      "trim_policy": "standard_0.5s",
+      "lip_sensitive": false,
+      "face_lock_level": "standard",
+      "voice_mode": "none",
+      "dialogue_mode": "none",
+      "ambient_source": "post_roomtone",
+      "movement": {
+        "type": "static",
+        "speed": "slow",
+        "amplitude": "small",
+        "motivation": "fixed_staging"
+      },
+      "camera_psychology": "stable_control",
+      "framing_flags": {
+        "is_ots": false,
+        "is_reverse": false,
+        "is_two_shot": false,
+        "is_insert": false
+      },
+      "first_frame": {
+        "source": "generated"
+      },
+      "image_prompt": "9:16 實拍關鍵幀，WS。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。范蠡（自然黑長髮後收露額、前額／右鬢留 1-2 縷細軟垂絲、頸後低於耳垂線啞光黑繩低束 5-8cm 短小髮尾）。Fanli steps beside the oak desk from screen left and sets his hand near the sealed folder。色調質感：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD介面框、美顏濾鏡。",
+      "video_prompt": "寫實電影實拍，約2.4秒。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。固定機位沉穩構圖。Fanli steps beside the oak desk from screen left and sets his hand near the sealed folder。無對白，雙唇自然閉合。色調：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD、plastic airbrushed skin, beauty filter, exaggerated theatrical expression, stiff wax-figure stare, wide commercial smile。"
+    },
+    {
+      "shot_id": "S2",
+      "segment_id": "SEG-01",
+      "shot_size": "ECU",
+      "named_shot": "ecu-detail-insert",
+      "coverage_role": "insert_detail",
+      "target_net_sec": 1.6,
+      "engine_route": "flow",
+      "props": [
+        {
+          "prop_id": "PROP-FOLDER-01",
+          "count": 1,
+          "origin": "same sealed folder established on desk in S1"
+        }
+      ],
+      "silence_marker": true,
+      "action": "Fanli's fingertips slide the sealed folder three inches across the matte oak surface.",
+      "movement": {
+        "type": "static",
+        "speed": "slow",
+        "amplitude": "small"
+      },
+      "post_camera_motion": {
+        "type": "digital_push_in",
+        "scale_end": 1.05
+      },
+      "asset_refs": [
+        {
+          "asset_id": "S2-KF-APPROVED",
+          "role": "first_frame"
+        }
+      ],
+      "scene_id": "LOC-FIXTURE-STUDY",
+      "light_card_ref": "LK-FIXTURE-MORNING",
+      "outfit_id": "FANLI-OUTFIT-01",
+      "control_method": "L1_prompt",
+      "framing_flags": {
+        "is_insert": true,
+        "is_ots": false,
+        "is_reverse": false,
+        "is_two_shot": false
+      },
+      "gen_mode": "i2v_first",
+      "trim_policy": "standard_0.5s",
+      "lip_sensitive": false,
+      "face_lock_level": "standard",
+      "voice_mode": "none",
+      "dialogue_mode": "none",
+      "ambient_source": "post_roomtone",
+      "camera_psychology": "stable_control",
+      "first_frame": {
+        "source": "derived_shot",
+        "ref_shot_id": "S1"
+      },
+      "image_prompt": "9:16 實拍關鍵幀，ECU。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。Fanli's fingertips slide the sealed folder three inches across the matte oak surface。色調質感：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD介面框、美顏濾鏡。",
+      "video_prompt": "寫實電影實拍，約1.6秒。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。固定機位沉穩構圖。Fanli's fingertips slide the sealed folder three inches across the matte oak surface。無對白，雙唇自然閉合。色調：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD、plastic airbrushed skin, beauty filter, exaggerated theatrical expression, stiff wax-figure stare, wide commercial smile。"
+    },
+    {
+      "shot_id": "S3",
+      "segment_id": "SEG-01",
+      "shot_size": "MCU",
+      "angle_h": "reverse",
+      "subject_facing": "left",
+      "outfit_id": "PARTNER-SUIT",
+      "dialogue_shot_type": "ots",
+      "target_net_sec": 2.8,
+      "engine_route": "wan_s2v",
+      "props": [
+        {
+          "prop_id": "PROP-FOLDER-01",
+          "count": 1,
+          "origin": "slid toward partner edge of desk in S2"
+        }
+      ],
+      "action": "Over Fanli's shoulder, partner looks down at the folder then lifts gaze toward Fanli.",
+      "dialogue": [
+        {
+          "line_id": "F01",
+          "speaker": "PARTNER",
+          "line": "這份原始紀錄，你從哪裡拿到的？",
+          "delivery_mode": "on_camera",
+          "pause_after_sec": 0.2
+        }
+      ],
+      "s2v_audio_ref": "tts/F01_pad04s.wav",
+      "internal_event_sec": [
+        1.4
+      ],
+      "asset_refs": [
+        {
+          "asset_id": "S3-KF-APPROVED",
+          "role": "first_frame"
+        }
+      ],
+      "first_frame": {
+        "source": "derived_shot",
+        "ref_shot_id": "S2",
+        "approved": true
+      },
+      "scene_id": "LOC-FIXTURE-STUDY",
+      "light_card_ref": "LK-FIXTURE-MORNING",
+      "gen_mode": "s2v_audio",
+      "control_method": "L1_prompt",
+      "trim_policy": "pad_0.4s",
+      "lip_sensitive": true,
+      "face_lock_level": "strict",
+      "voice_mode": "tts",
+      "dialogue_mode": "on_camera",
+      "ambient_source": "post_roomtone",
+      "movement": {
+        "type": "static",
+        "speed": "slow",
+        "amplitude": "small",
+        "motivation": "fixed_staging"
+      },
+      "camera_psychology": "stable_control",
+      "framing_flags": {
+        "is_ots": true,
+        "is_reverse": true,
+        "is_two_shot": false,
+        "is_insert": false
+      },
+      "image_prompt": "9:16 實拍關鍵幀，MCU。視角 reverse。預留約10%構圖餘量。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。Over Fanli's shoulder, partner looks down at the folder then lifts gaze toward Fanli。色調質感：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD介面框、美顏濾鏡。",
+      "video_prompt": "寫實電影實拍，固定機位（MCU，約2.8秒）。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。由平靜表情開始說話，臉部與眼神自然克制。Over Fanli's shoulder, partner looks down at the folder then lifts gaze toward Fanli。色調：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD、美顏濾鏡、塑膠肌。"
+    },
+    {
+      "shot_id": "S4",
+      "segment_id": "SEG-01",
+      "shot_size": "CU",
+      "subject_facing": "right",
+      "characters": [
+        "FANLI"
+      ],
+      "dialogue_shot_type": "single",
+      "emotional_peak": true,
+      "coverage_role": "peak_hold",
+      "target_net_sec": 3.4,
+      "engine_route": "wan_s2v",
+      "props": [],
+      "action": "Fanli keeps calm posture, dips his chin slightly, and replies steadily.",
+      "performance_beat": {
+        "from": "listening",
+        "trigger": "partner question",
+        "to": "measured verdict",
+        "intensity": "L2",
+        "lexicon_ids": [
+          "z3_chin_tuck"
+        ]
+      },
+      "dialogue": [
+        {
+          "line_id": "F02",
+          "speaker": "FANLI",
+          "line": "你先看第三頁的簽名日期。",
+          "delivery_mode": "on_camera",
+          "pause_after_sec": 0.3
+        }
+      ],
+      "s2v_audio_ref": "tts/F02_pad04s.wav",
+      "internal_event_sec": [
+        {
+          "sec": 1.6,
+          "kind": "performance",
+          "note": "subtle chin tuck before closing word"
+        }
+      ],
+      "asset_refs": [
+        {
+          "asset_id": "S4-KF-APPROVED",
+          "role": "first_frame"
+        }
+      ],
+      "first_frame": {
+        "source": "derived_shot",
+        "ref_shot_id": "S3",
+        "approved": true
+      },
+      "scene_id": "LOC-FIXTURE-STUDY",
+      "light_card_ref": "LK-FIXTURE-MORNING",
+      "outfit_id": "FANLI-OUTFIT-01",
+      "gen_mode": "s2v_audio",
+      "control_method": "L1_prompt",
+      "trim_policy": "pad_0.4s",
+      "lip_sensitive": true,
+      "face_lock_level": "strict",
+      "voice_mode": "tts",
+      "dialogue_mode": "on_camera",
+      "ambient_source": "post_roomtone",
+      "movement": {
+        "type": "static",
+        "speed": "slow",
+        "amplitude": "small",
+        "motivation": "fixed_staging"
+      },
+      "camera_psychology": "stable_control",
+      "framing_flags": {
+        "is_ots": false,
+        "is_reverse": false,
+        "is_two_shot": false,
+        "is_insert": false
+      },
+      "image_prompt": "9:16 實拍關鍵幀，CU。預留約10%構圖餘量。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。范蠡（自然黑長髮後收露額、前額／右鬢留 1-2 縷細軟垂絲、頸後低於耳垂線啞光黑繩低束 5-8cm 短小髮尾）。朝畫面右側，右眉無疤（clean anatomical right brow）。Fanli keeps calm posture, dips his chin slightly, and replies steadily。色調質感：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD介面框、美顏濾鏡。",
+      "video_prompt": "寫實電影實拍，固定機位（CU，約3.4秒）。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。由平靜表情開始說話，臉部與眼神自然克制。Fanli keeps calm posture, dips his chin slightly, and replies steadily。微表情：下巴微收半寸（開口反問前壓穩氣場，DEMO-02 S4 簽名）。色調：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD、美顏濾鏡、塑膠肌。"
+    },
+    {
+      "shot_id": "S5",
+      "segment_id": "SEG-01",
+      "shot_size": "MCU",
+      "subject_facing": "right",
+      "characters": [
+        "FANLI"
+      ],
+      "dialogue_shot_type": "single",
+      "target_net_sec": 3.2,
+      "engine_route": "h3",
+      "gen_mode": "ref2v",
+      "props": [],
+      "action": "Fanli holds steady gaze across the desk and delivers a crisp short closing line.",
+      "dialogue": [
+        {
+          "line_id": "F03",
+          "speaker": "FANLI",
+          "line": "時間對不上。",
+          "delivery_mode": "on_camera",
+          "pause_after_sec": 0.2
+        }
+      ],
+      "internal_event_sec": [
+        1.5
+      ],
+      "asset_refs": [
+        {
+          "asset_id": "S5-KF-APPROVED",
+          "role": "first_frame"
+        },
+        {
+          "asset_id": "FANLI-OUTFIT-01-CU",
+          "role": "character"
+        },
+        {
+          "asset_id": "FANLI-OUTFIT-01-45R",
+          "role": "character"
+        }
+      ],
+      "scene_id": "LOC-FIXTURE-STUDY",
+      "light_card_ref": "LK-FIXTURE-MORNING",
+      "outfit_id": "FANLI-OUTFIT-01",
+      "control_method": "L1_prompt",
+      "trim_policy": "standard_0.5s",
+      "lip_sensitive": true,
+      "face_lock_level": "strict",
+      "voice_mode": "tts",
+      "dialogue_mode": "on_camera",
+      "ambient_source": "post_roomtone",
+      "movement": {
+        "type": "static",
+        "speed": "slow",
+        "amplitude": "small",
+        "motivation": "fixed_staging"
+      },
+      "camera_psychology": "stable_control",
+      "framing_flags": {
+        "is_ots": false,
+        "is_reverse": false,
+        "is_two_shot": false,
+        "is_insert": false
+      },
+      "first_frame": {
+        "source": "derived_shot",
+        "ref_shot_id": "S4"
+      },
+      "image_prompt": "9:16 實拍關鍵幀，MCU。光源：Cool morning window key light from screen left, subtle warm desk lamp fill on right。范蠡（自然黑長髮後收露額、前額／右鬢留 1-2 縷細軟垂絲、頸後低於耳垂線啞光黑繩低束 5-8cm 短小髮尾）。朝畫面右側，右眉無疤（clean anatomical right brow）。Fanli holds steady gaze across the desk and delivers a crisp short closing line。色調質感：Muted charcoal slate and warm oak natural film palette。避免：任何文字、浮動面板、圓形光環、HUD介面框、美顏濾鏡。",
+      "video_prompt": "subject_definitions: <Picture 1> S5-KF-APPROVED (first_frame); <Picture 2> FANLI-OUTFIT-01-CU (character); <Picture 3> FANLI-OUTFIT-01-45R (character).\nsummary: [Identity and lighting locked] MCU shot — Fanli holds steady gaze across the desk and delivers a crisp short closing line.\nretention_analysis: face=fully_preserved, outfit=fully_preserved, lighting=fully_preserved.\ndetailed_description: Under Cool morning window key light from screen left, subtle warm desk lamp fill on right, static locked camera frames the scene. Fanli holds steady gaze across the desk and delivers a crisp short closing line. Speaks quietly on camera: <d>[Chinese] 時間對不上。</d> authentic natural skin texture with subtle pores, restrained understated facial movement, lifelike subtle breathing. Color palette: Muted charcoal slate and warm oak natural film palette.\noverall_soundscape: study_morning_roomtone_48k.\nnon_diegetic_music: N/A"
+    }
+  ]
+}

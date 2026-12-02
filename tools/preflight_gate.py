@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.9.8
+preflight_gate.py — Workflow V2.4 Preflight Validation Gate (QC-0), GATE_VERSION 2.4.1+v3.10.0
 Implements AMD-01/04/05 v3/06/07 + V2.3 increments + V2.4 increments:
   - V14 Coverage & Short-Video Pacing Rule Group (Appendix D: R1a/b/c, R2, R3, R4, R5a/b, R7, R8, R9, Dead-Air)
   - INSERT_ECU_DURATION Advisory (Creator direction 2026-11-28: INSERT/ECU net > 2.0s without justification -> WARN)
@@ -10,6 +10,10 @@ Implements AMD-01/04/05 v3/06/07 + V2.3 increments + V2.4 increments:
     V3_DIALOGUE_DURATION (--durations), V3_SILENCE_MARKER, V3_PROP_FIELDS,
     V3_SCENE_LIGHT_CONSISTENCY, V3_DIALOGUE_SHOT_TYPE (traceable director_waiver),
     V3_VIDEO_REF_FPS (video refs locked to 24.0 fps on the 17k+5 frame grid)
+  - Workflow v3.2 OPT-01 Option A alignments (2026-12-01 Creator-approved):
+    Wan S2V legal routing branch (ROUTING_LOCK + LIP_SENSITIVE_DIALOGUE for engine_route='wan_s2v' or gen_mode='s2v_audio'),
+    fixed-camera Option A (movement.motivation='fixed_staging' or explicit post_camera_motion for MOVE_MOTIVATION & SEGMENT_KINETIC;
+    internal_event_sec[] performance/prop/audio nodes for COVERAGE_DEAD_AIR)
 
 Usage:
   python3 preflight_gate.py <script_pack.json> [--mode normal|demo] [--coverage-strict] [--v3] [--durations durations.json] [--json]
@@ -30,7 +34,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 
-GATE_VERSION = "2.4.1+v3.9.8"
+GATE_VERSION = "2.4.1+v3.10.0"
 
 
 # ---------------------------------------------------------------------------
@@ -39,7 +43,7 @@ GATE_VERSION = "2.4.1+v3.9.8"
 
 CU_MCU_SIZES = {"CU", "MCU", "ECU"}
 MS_LS_SIZES = {"MS", "LS", "ELS", "WS", "MLS"}
-VIDEO_ENGINES = {"h3", "flow", "wan"}
+VIDEO_ENGINES = {"h3", "flow", "wan", "wan_s2v"}
 
 # Shot-size closeness rank (larger = closer) — legacy + v2.4 normalized
 SHOT_SIZE_RANK: Dict[str, int] = {
@@ -79,7 +83,7 @@ PACING_PROFILES: Dict[str, Dict[str, Any]] = {
     "release_bridge": {"asl": (2.8, 3.8), "non_dial_cap": 4.0, "dead_soft": 3.5, "dead_hard": 4.5, "high_tension": False},
 }
 
-# v2.4 movement.motivation controlled vocabulary & compatible camera_psychology (Appendix D.1.1)
+# v2.4 movement.motivation controlled vocabulary & compatible camera_psychology (Appendix D.1.1 + v3.2 OPT-01 Option A)
 MOTIVATION_PSYCH_COMPAT: Dict[str, Set[str]] = {
     "emotional_intensify":    {"intimate_drift", "stable_control", "predator_stalk"},
     "spatial_reveal":         {"cold_observe", "predator_stalk", "handheld_anxiety"},
@@ -87,7 +91,34 @@ MOTIVATION_PSYCH_COMPAT: Dict[str, Set[str]] = {
     "action_follow":          {"handheld_anxiety", "predator_stalk", "subjective_pov"},
     "power_lock":             {"stable_control", "cold_observe"},
     "rhythm_jolt":            {"handheld_anxiety", "predator_stalk", "intimate_drift"},
+    "fixed_staging":          {"stable_control", "cold_observe", "intimate_drift"},
 }
+
+# v3.2 §5.2c Wan S2V calm-expression onset markers (checked on positive video_prompt only)
+S2V_CALM_ONSET_ZH = (
+    "由平靜表情開始說話", "由平静表情开始说话",
+    "從平靜表情開始說話", "从平静表情开始说话",
+    "平靜表情起勢", "平静表情起势",
+    "平靜起勢", "平静起势",
+    "以平靜表情起勢", "以平静表情起势",
+    "由平靜神情開始說話", "由平静神情开始说话",
+    "從平靜神情開始說話", "从平静神情开始说话",
+    "中性平靜表情起勢", "中性平静表情起势",
+    "平靜表情開始", "平静表情开始",
+)
+S2V_CALM_ONSET_EN_PATTERNS = (
+    re.compile(
+        r"\b(?:begin|begins|beginning|start|starts|starting|open|opens|opening|onset)\b"
+        r"[^.!?\n]{0,48}?\b(?:calm|neutral|composed)\s+(?:neutral\s+|calm\s+)?expression\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:calm|neutral|composed)\s+(?:neutral\s+|calm\s+)?expression\b"
+        r"[^.!?\n]{0,48}?\b(?:begin|begins|start|starts|speak|speaks|speaking|onset)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\b(?:calm|neutral)[-_ ]?expression[-_ ]?onset\b|\bcalm[-_ ]?onset\b", re.IGNORECASE),
+)
 
 # v2.4 AMD-05 v3 SYS-01 text/panel/HUD banned terms (checked outside Avoid:/避免：)
 SYS01_PANEL_BANNED_ZH = [
@@ -160,6 +191,14 @@ ROLE_DEFAULT_CONTRACTS: Dict[str, Dict[str, List[str]]] = {
             "identity_override",
             "native_audio",
         ],
+    },
+    "audio": {
+        "owns": ["lip_sync_audio"],
+        "never_inherit": ["native_audio"],
+    },
+    "tts_audio": {
+        "owns": ["lip_sync_audio"],
+        "never_inherit": ["native_audio"],
     },
 }
 
@@ -718,6 +757,126 @@ def _check_voice_locked(speaker: str) -> Optional[str]:
     return "MISSING"
 
 
+def _is_wan_s2v_shot(engine: str, gen_mode: str) -> bool:
+    """True when a shot routes through Wan S2V (Spec v3.2 §5.2)."""
+    return engine == "wan_s2v" or gen_mode == "s2v_audio"
+
+
+def _has_s2v_calm_onset(prompt: str) -> bool:
+    """Check positive video_prompt (excluding Avoid:/避免：) for v3.2 §5.2c calm-expression onset wording."""
+    pos = _strip_avoid_clause(prompt or "")
+    if not pos:
+        return False
+    for phrase in S2V_CALM_ONSET_ZH:
+        if phrase in pos:
+            return True
+    for pat in S2V_CALM_ONSET_EN_PATTERNS:
+        if pat.search(pos):
+            return True
+    return False
+
+
+def _has_bound_tts_audio(shot: Dict[str, Any], raw_refs: List[Dict[str, Any]]) -> bool:
+    """Check that a Wan S2V shot binds a locked TTS audio file or its 0.4s padded file."""
+    for key in ("s2v_audio_ref", "tts_audio_ref", "audio_ref", "padded_audio_ref"):
+        val = shot.get(key)
+        if isinstance(val, str) and val.strip():
+            return True
+        if isinstance(val, dict):
+            for subk in ("padded_path", "path", "asset_id", "file"):
+                if _norm_str(val.get(subk)):
+                    return True
+    for ref in raw_refs:
+        role = _norm_str(ref.get("role")).lower()
+        mkind = _norm_str(ref.get("media_kind")).lower()
+        if role in {"audio", "tts_audio"} or mkind == "audio":
+            if _norm_str(ref.get("asset_id")) or _norm_str(ref.get("path")):
+                return True
+    dial = shot.get("dialogue")
+    if isinstance(dial, list):
+        on_cam_entries = [
+            e for e in dial
+            if isinstance(e, dict) and _norm_str(e.get("delivery_mode")).lower() != "voiceover"
+        ]
+        if on_cam_entries and all(
+            any(_norm_str(e.get(k)) for k in ("padded_audio_ref", "padded_audio_path", "tts_audio_ref", "audio_ref", "audio_path"))
+            for e in on_cam_entries
+        ):
+            return True
+    return False
+
+
+POST_CAMERA_MOTION_TYPES = {
+    "digital_push_in",
+    "digital_pull_out",
+    "digital_zoom_in",
+    "digital_zoom_out",
+    "digital_pan_left",
+    "digital_pan_right",
+    "digital_tilt_up",
+    "digital_tilt_down",
+    "digital_tracking",
+}
+_POST_CAMERA_SCALE_TYPES = {
+    "digital_push_in",
+    "digital_pull_out",
+    "digital_zoom_in",
+    "digital_zoom_out",
+}
+
+
+def _has_post_camera_motion(shot: Dict[str, Any]) -> bool:
+    """True when shot explicitly declares an active post-production camera motion (OPT-01 Option A).
+
+    Only whitelisted motion types count (string form or dict ``type`` field).
+    Scale-type motions (push/pull/zoom) count only in dict form with a numeric
+    ``scale_end`` > 0; string form is accepted only for pan/tilt/tracking
+    types, and booleans never count as a motion declaration.
+    """
+    val = shot.get("post_camera_motion")
+    if val is None or isinstance(val, bool):
+        return False
+    if isinstance(val, str):
+        sval = val.strip().lower()
+        return sval in POST_CAMERA_MOTION_TYPES and sval not in _POST_CAMERA_SCALE_TYPES
+    if isinstance(val, dict):
+        if val.get("enabled") is False:
+            return False
+        ptype = _norm_str(val.get("type")).lower()
+        if ptype not in POST_CAMERA_MOTION_TYPES:
+            return False
+        if ptype in _POST_CAMERA_SCALE_TYPES:
+            scale_end = val.get("scale_end")
+            if isinstance(scale_end, bool) or not isinstance(scale_end, (int, float)):
+                return False
+            if not scale_end > 0:
+                return False
+        return True
+    return False
+
+
+def _extract_internal_event_secs(shot: Dict[str, Any], dur: float) -> List[float]:
+    """Extract valid internal_event_sec[] timestamps strictly inside (0, dur).
+    Supports numeric entries (e.g. 1.5) and structured nodes ({sec|t|time_sec, kind, note}).
+    Booleans, NaN, infinities, and out-of-range values are ignored."""
+    raw = shot.get("internal_event_sec")
+    if not isinstance(raw, list):
+        return []
+    pts: List[float] = []
+    for item in raw:
+        val: Any = item
+        if isinstance(item, dict):
+            val = item.get("sec")
+            if val is None:
+                val = item.get("t")
+            if val is None:
+                val = item.get("time_sec")
+        fval = _as_finite_float(val)
+        if fval is not None and 0.0 < fval < dur:
+            pts.append(fval)
+    return sorted(pts)
+
+
 # ---------------------------------------------------------------------------
 # Core Validator
 # ---------------------------------------------------------------------------
@@ -824,15 +983,84 @@ def validate_script_pack(
         ff_refs = refs_by_role["first_frame"]
         previs_refs = refs_by_role["previs_video"]
         is_cpu_card = gen_mode == "cpu_card" or engine == "ffmpeg_card"
+        is_wan_s2v = _is_wan_s2v_shot(engine, gen_mode)
+        voice_mode = _norm_str(shot.get("voice_mode")).lower()
         shot_accel = _norm_str(shot.get("accelerator") or accelerator).upper()
 
         # ------------------------------------------------------------------
-        # Rule a: ROUTING_LOCK (AMD-01 + AMD-07)
+        # Rule a: ROUTING_LOCK (AMD-01 + AMD-07 + v3.2 OPT-01 Wan S2V branch)
         # ------------------------------------------------------------------
         needs_routing_lock = lip_sensitive or (
             face_lock == "strict" and shot_size in CU_MCU_SIZES
         )
-        if needs_routing_lock:
+        if is_wan_s2v:
+            reasons = []
+            if engine not in {"wan_s2v", "wan"}:
+                reasons.append(f"engine_route='{engine or 'missing'}' is incompatible with Wan S2V route (expected 'wan_s2v' or 'wan')")
+            if gen_mode not in {"s2v_audio", ""}:
+                reasons.append(f"gen_mode='{gen_mode}' is incompatible with Wan S2V route (expected 's2v_audio')")
+            non_ff_image_refs: List[str] = []
+            for ref in raw_refs:
+                r_role = _norm_str(ref.get("role")).lower()
+                r_kind = _norm_str(ref.get("media_kind")).lower() or (
+                    "video" if r_role == "previs_video"
+                    else ("audio" if r_role in {"audio", "tts_audio"} else "image")
+                )
+                if r_kind == "image" and r_role != "first_frame":
+                    non_ff_image_refs.append(_norm_str(ref.get("asset_id")) or r_role)
+            if len(ff_refs) != 1:
+                reasons.append(f"first_frame keyframe count={len(ff_refs)} (Wan S2V requires exactly 1 approved keyframe)")
+            ff_meta = shot.get("first_frame")
+            has_kf_evidence = isinstance(ff_meta, dict) and (
+                ff_meta.get("approved") is True
+                or bool(_norm_str(ff_meta.get("approval_ref")))
+                or bool(_norm_str(ff_meta.get("locked_manifest")))
+            )
+            if isinstance(ff_meta, dict) and ff_meta.get("approved") is False:
+                reasons.append("first_frame.approved=false (Wan S2V requires an approved keyframe)")
+            elif not has_kf_evidence:
+                reasons.append("Wan S2V requires approved keyframe evidence: first_frame.approved=true or approval_ref/locked_manifest")
+            if non_ff_image_refs:
+                reasons.append(
+                    f"stacked extra image refs {non_ff_image_refs} forbidden on Wan S2V (v3.2 §1.2 single-keyframe no-stacking rule)"
+                )
+            if voice_mode != "tts":
+                reasons.append(f"voice_mode='{voice_mode or 'missing'}' (Wan S2V requires locked 'tts' audio)")
+            if not _has_bound_tts_audio(shot, raw_refs):
+                reasons.append("missing bound locked TTS audio or 0.4s padded audio file (s2v_audio_ref / tts_audio_ref / dialogue[].padded_audio_ref / audio asset_ref)")
+            if reasons:
+                waived = bool(shot.get("creator_waiver_signed", False)) or pack_waiver
+                if waived:
+                    waiver_reason = _norm_str(
+                        shot.get("demo_waiver_reason") or pack.get("demo_waiver_reason")
+                    )
+                    if "[ROUTING_WAIVED]" not in stamps:
+                        stamps.append("[ROUTING_WAIVED]")
+                    findings.append(
+                        Finding(
+                            level="PASS",
+                            rule="ROUTING_LOCK",
+                            shot_id=sid,
+                            stamp="[ROUTING_WAIVED]",
+                            message=(
+                                f"[ROUTING_WAIVED] Creator waiver signed; bypassed Wan S2V routing lock: {', '.join(reasons)}"
+                                + (f" (reason: {waiver_reason})" if waiver_reason else "")
+                            ),
+                        )
+                    )
+                else:
+                    findings.append(
+                        Finding(
+                            level="FAIL",
+                            rule="ROUTING_LOCK",
+                            shot_id=sid,
+                            message=(
+                                f"Wan S2V route (engine_route={engine or 'unset'}, gen_mode={gen_mode or 'unset'}) "
+                                f"violates v3.2 routing lock: {', '.join(reasons)}"
+                            ),
+                        )
+                    )
+        elif needs_routing_lock:
             reasons = []
             if gen_mode != "ref2v":
                 reasons.append(f"gen_mode='{gen_mode}' (required 'ref2v')")
@@ -918,7 +1146,7 @@ def validate_script_pack(
                 )
             else:
                 is_zh, cjk_n, lat_n = _is_chinese_prose(vid_prompt)
-                if is_zh and not (is_v24 and engine == "flow"):
+                if is_zh and not ((is_v24 and engine == "flow") or is_wan_s2v):
                     if engine == "h3":
                         # Check H3 structure markers even if prose is ZH; on <2.4 reject ZH prose
                         if not is_v24:
@@ -1058,8 +1286,41 @@ def validate_script_pack(
                                     )
                                 )
 
-        if lip_sensitive:
-            spoken_lines: List[str] = []
+        if is_wan_s2v:
+            if lip_sensitive:
+                spoken_lines: List[str] = []
+                if isinstance(dialogue, list):
+                    for entry in dialogue:
+                        if isinstance(entry, dict):
+                            line_txt = _norm_str(entry.get("line"))
+                            dmode = _norm_str(entry.get("delivery_mode")).lower()
+                            if line_txt and dmode != "voiceover":
+                                spoken_lines.append(line_txt)
+                        elif isinstance(entry, str) and entry.strip():
+                            spoken_lines.append(entry.strip())
+                if not spoken_lines:
+                    findings.append(
+                        Finding(
+                            level="FAIL",
+                            rule="LIP_SENSITIVE_DIALOGUE",
+                            shot_id=sid,
+                            message="Wan S2V lip_sensitive=true shot has no on-camera dialogue text in dialogue[].",
+                        )
+                    )
+            if not _has_s2v_calm_onset(vid_prompt):
+                findings.append(
+                    Finding(
+                        level="FAIL",
+                        rule="LIP_SENSITIVE_DIALOGUE",
+                        shot_id=sid,
+                        message=(
+                            "Wan S2V positive video_prompt lacks required calm-expression onset marker "
+                            "(Spec v3.2 §5.2c: e.g. '由平靜表情開始說話' / '平靜表情起勢' / 'begins speaking from a calm neutral expression')."
+                        ),
+                    )
+                )
+        elif lip_sensitive:
+            spoken_lines = []
             if isinstance(dialogue, list):
                 for entry in dialogue:
                     if isinstance(entry, dict):
@@ -1373,7 +1634,8 @@ def validate_script_pack(
                 apath = _norm_str(ref.get("path"))
                 role = _norm_str(ref.get("role")).lower()
                 media_kind = _norm_str(ref.get("media_kind")).lower() or (
-                    "video" if role == "previs_video" else "image"
+                    "video" if role == "previs_video"
+                    else ("audio" if role in {"audio", "tts_audio"} else "image")
                 )
                 if media_kind == "image":
                     image_refs_count += 1
@@ -1751,7 +2013,11 @@ def validate_script_pack(
             if net_sec is None:
                 net_sec = 0.0
             trim_policy = _norm_str(shot.get("trim_policy") or "standard_0.5s").lower()
-            trim_buf = 1.0 if trim_policy == "standard_0.5s" else (0.5 if trim_policy == "tail_only" else 0.0)
+            trim_buf = (
+                1.0 if trim_policy == "standard_0.5s"
+                else (0.5 if trim_policy == "tail_only"
+                      else (0.4 if trim_policy in {"pad_0.4s", "s2v_pad_0.4s"} else 0.0))
+            )
             gen_sec = net_sec + trim_buf
             cov_role = _norm_str(shot.get("coverage_role")).lower()
 
@@ -1833,6 +2099,19 @@ def validate_script_pack(
                                 message=f"H3 on {shot_accel} grid length {grid_f}f ({grid_sec:.2f}s) exceeds 6.5s short-drama quality cap.",
                             )
                         )
+            elif is_wan_s2v:
+                if gen_sec > 4.81:
+                    findings.append(
+                        Finding(
+                            level="WARN",
+                            rule="V1_DURATION_ENVELOPE",
+                            shot_id=sid,
+                            message=(
+                                f"Wan S2V gen_sec={gen_sec:.2f}s exceeds single-pass 4.81s (77f @16fps) envelope "
+                                "(Spec v3.2 §5.7: split line or plan Extend pass)."
+                            ),
+                        )
+                    )
             elif engine == "wan" and gen_sec > 6.0:
                 findings.append(
                     Finding(
@@ -2572,13 +2851,25 @@ def _validate_coverage_rules(
                         )
                     )
 
-            # R5a: kinetic tracking
-            is_kinetic = (mtype != "static") or (ctrl == "L4_post_25d") or bool(s.get("post_camera_motion"))
+            # R5a: kinetic tracking (v3.2 OPT-01 Option A: fixed_staging or explicit post_camera_motion satisfies)
+            has_post_cam = _has_post_camera_motion(s)
+            is_fixed_staging = (mmot == "fixed_staging")
+            is_kinetic = (mtype != "static") or (ctrl == "L4_post_25d") or has_post_cam or is_fixed_staging
             if is_kinetic:
                 kinetic_count += 1
 
-            # R5b: COVERAGE_MOVE_MOTIVATION
-            if not mmot or mmot not in MOTIVATION_PSYCH_COMPAT:
+            # R5b: COVERAGE_MOVE_MOTIVATION (OPT-01 Option A: 'fixed_staging' or explicit post_camera_motion satisfies)
+            if not mmot:
+                if not has_post_cam:
+                    findings.append(
+                        Finding(
+                            level=hard_level,
+                            rule="COVERAGE_MOVE_MOTIVATION",
+                            shot_id=sid,
+                            message=f"Missing or invalid movement.motivation='{mmot}' (must be one of {sorted(MOTIVATION_PSYCH_COMPAT.keys())} or declare explicit post_camera_motion).",
+                        )
+                    )
+            elif mmot not in MOTIVATION_PSYCH_COMPAT:
                 findings.append(
                     Finding(
                         level=hard_level,
@@ -2596,6 +2887,8 @@ def _validate_coverage_rules(
                     conflict = True
                 if mmot == "emotional_intensify" and mtype in {"pull-out", "zoom-out"}:
                     conflict = True
+                if mmot == "fixed_staging" and mtype != "static" and not has_post_cam:
+                    conflict = True
                 if conflict:
                     findings.append(
                         Finding(
@@ -2606,14 +2899,11 @@ def _validate_coverage_rules(
                         )
                     )
 
-            # Dead-Air (§2b.3)
+            # Dead-Air (§2b.3 + OPT-01 Option A: internal_event_sec[] performance/prop/audio nodes satisfy)
             has_vfx = bool(s.get("vfx_beats"))
             has_overlay = bool(s.get("visual_text_overlay"))
-            if mtype == "static" and not has_vfx and not has_overlay and not bool(s.get("post_camera_motion")):
-                ev_raw = s.get("internal_event_sec") or []
-                ev_pts = sorted(
-                    [float(x) for x in ev_raw if isinstance(x, (int, float)) and 0.0 < float(x) < dur]
-                )
+            if mtype == "static" and not has_vfx and not has_overlay and not has_post_cam:
+                ev_pts = _extract_internal_event_secs(s, dur)
                 marks = [0.0] + ev_pts + [dur]
                 max_gap = max((marks[i + 1] - marks[i] for i in range(len(marks) - 1)), default=dur)
                 if max_gap > dead_hard:
@@ -2622,7 +2912,7 @@ def _validate_coverage_rules(
                             level=hard_level,
                             rule="COVERAGE_DEAD_AIR",
                             shot_id=sid,
-                            message=f"Static shot max event-free gap={max_gap:.2f}s exceeds {profile} hard Dead-Air cap {dead_hard:.1f}s.",
+                            message=f"Static shot max event-free gap={max_gap:.2f}s exceeds {profile} hard Dead-Air cap {dead_hard:.1f}s (add internal_event_sec[] performance/prop/audio nodes or post_camera_motion).",
                         )
                     )
                 elif max_gap > dead_soft:
@@ -3844,6 +4134,257 @@ def run_selftest() -> int:
                 if isinstance(ln, dict):
                     ln["pause_after_sec"] = True
     assert_v3("T96_v3_pause_bool", p96, {"V3_DIALOGUE_DURATION"})
+
+    # T97-T114: Wave 1 OPT-01 Option A (v3.2 Wan S2V routing branch + fixed-camera Option A)
+    def _build_v32_s2v_fixed_pack() -> Dict[str, Any]:
+        p = copy.deepcopy(v24_base)
+        p["schema_version"] = "3.0"
+        p["segments"][0]["scene_id"] = "LOC-ALLEY-NIGHT"
+        p["segments"][0]["light_lock_id"] = "LK-ALLEY-NIGHT"
+        for s in p["shots"]:
+            s["scene_id"] = "LOC-ALLEY-NIGHT"
+            s["light_card_ref"] = "LK-ALLEY-NIGHT"
+            s["props"] = []
+            has_dial = isinstance(s.get("dialogue"), list) and len(s["dialogue"]) > 0
+            if not has_dial:
+                s["silence_marker"] = True
+            else:
+                s["dialogue_shot_type"] = "single"
+        # Convert final dialogue shot S4 to Wan S2V v3.2 compliant route:
+        # single approved keyframe (no stacking), bound 0.4s padded TTS audio, calm-onset positive prompt, NO embedded line text
+        s4 = p["shots"][5]
+        s4["engine_route"] = "wan_s2v"
+        s4["gen_mode"] = "s2v_audio"
+        s4["trim_policy"] = "pad_0.4s"
+        s4["voice_mode"] = "tts"
+        s4["s2v_audio_ref"] = "tts/D2_pad04s.wav"
+        s4["asset_refs"] = [{"asset_id": "S4-APPROVED-KF", "role": "first_frame"}]
+        s4["first_frame"] = {"source": "derived_shot", "ref_shot_id": "S3a", "approved": True}
+        s4["video_prompt"] = (
+            "寫實電影實拍，固定機位特寫。冷藍夜巷光與右側淡青反光，由平靜表情開始說話，"
+            "范蠡微微收下顎眼神定住、呼吸平穩自然，暗炭色調。避免：文字、美顏濾鏡。"
+        )
+        return p
+
+    def assert_full(
+        name: str,
+        pack: Dict[str, Any],
+        expect_pass: bool,
+        durations: Optional[Dict[str, float]] = None,
+        expect_rule: Optional[str] = None,
+        expect_warn: Optional[str] = None,
+    ) -> None:
+        nonlocal all_ok
+        fs, st = validate_script_pack(pack, durations=durations, v3_mode=True)
+        fails = [f for f in fs if f.level == "FAIL"]
+        warns = [f for f in fs if f.level == "WARN"]
+        fail_rules = {f.rule for f in fails}
+        warn_rules = {f.rule for f in warns}
+        passed = len(fails) == 0
+        ok = True
+        detail = ""
+        if passed != expect_pass:
+            ok = False
+            detail = f"expected pass={expect_pass}, got pass={passed} (fail_rules={sorted(fail_rules)})"
+        elif expect_rule and expect_rule not in fail_rules:
+            ok = False
+            detail = f"expected fail rule {expect_rule} in {sorted(fail_rules)}"
+        elif expect_warn and expect_warn not in warn_rules:
+            ok = False
+            detail = f"expected warn rule {expect_warn} in {sorted(warn_rules)}"
+        if not ok:
+            all_ok = False
+        print(
+            f"  [{'OK' if ok else 'ASSERT_FAIL'}] {name}: fails={sorted(fail_rules)} warns={sorted(warn_rules)} stamps={st}"
+            + (f" -- {detail}" if detail else "")
+        )
+
+    v32_durs = {"D1": 1.6, "D2": 2.4}
+
+    # T97: Wan S2V full v3.2 compliant (single keyframe + padded audio + ZH calm onset, no embedded dialogue text) -> PASS
+    assert_full("T97_opt01_wan_s2v_compliant_pass", _build_v32_s2v_fixed_pack(), expect_pass=True, durations=v32_durs)
+
+    # T98: gen_mode='s2v_audio' on engine='wan' + dialogue-level padded_audio_ref + EN calm onset -> PASS
+    p98 = _build_v32_s2v_fixed_pack()
+    p98["shots"][5]["engine_route"] = "wan"
+    p98["shots"][5]["gen_mode"] = "s2v_audio"
+    del p98["shots"][5]["s2v_audio_ref"]
+    p98["shots"][5]["dialogue"][0]["padded_audio_ref"] = "tts/D2_pad04s.wav"
+    p98["shots"][5]["video_prompt"] = (
+        "Live-action 9:16 fixed CU. Cool twilight and soft cyan bounce from right. "
+        "Fanli begins speaking from a calm neutral expression with subtle breathing and steady gaze. "
+        "Muted dark charcoal palette. Avoid: text."
+    )
+    assert_full("T98_opt01_wan_s2v_en_gen_mode_pass", p98, expect_pass=True, durations=v32_durs)
+
+    # T99: Wan S2V missing first_frame keyframe -> FAIL [ROUTING_LOCK]
+    p99 = _build_v32_s2v_fixed_pack()
+    p99["shots"][5]["asset_refs"] = []
+    assert_full("T99_opt01_wan_s2v_missing_keyframe_fail", p99, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T100: Wan S2V stacking character ref onto keyframe (§1.2 不疊傳) -> FAIL [ROUTING_LOCK]
+    p100 = _build_v32_s2v_fixed_pack()
+    p100["shots"][5]["asset_refs"].append({"asset_id": "FANLI-OUTFIT-02-CU", "role": "character"})
+    assert_full("T100_opt01_wan_s2v_stacked_char_ref_fail", p100, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T101: Wan S2V with 2 first_frame keyframes -> FAIL [ROUTING_LOCK]
+    p101 = _build_v32_s2v_fixed_pack()
+    p101["shots"][5]["asset_refs"].append({"asset_id": "S4-SECOND-KF", "role": "first_frame"})
+    assert_full("T101_opt01_wan_s2v_double_keyframe_fail", p101, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T102: Wan S2V missing bound TTS / 0.4s padded audio ref -> FAIL [ROUTING_LOCK]
+    p102 = _build_v32_s2v_fixed_pack()
+    del p102["shots"][5]["s2v_audio_ref"]
+    assert_full("T102_opt01_wan_s2v_missing_audio_fail", p102, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T103: Wan S2V missing calm-expression onset marker -> FAIL [LIP_SENSITIVE_DIALOGUE]
+    p103 = _build_v32_s2v_fixed_pack()
+    p103["shots"][5]["video_prompt"] = "寫實電影實拍，固定機位特寫。冷藍夜巷光，范蠡眼神定住開口，暗炭色調。避免：文字。"
+    assert_full("T103_opt01_wan_s2v_missing_calm_onset_fail", p103, expect_pass=False, durations=v32_durs, expect_rule="LIP_SENSITIVE_DIALOGUE")
+
+    # T104: Wan S2V calm-onset marker placed only inside Avoid:/避免： clause -> FAIL [LIP_SENSITIVE_DIALOGUE]
+    p104 = _build_v32_s2v_fixed_pack()
+    p104["shots"][5]["video_prompt"] = "寫實電影實拍，冷藍夜巷光，范蠡特寫，暗炭色調。避免：文字、由平靜表情開始說話。"
+    assert_full("T104_opt01_wan_s2v_calm_onset_in_avoid_fail", p104, expect_pass=False, durations=v32_durs, expect_rule="LIP_SENSITIVE_DIALOGUE")
+
+    # T105: H3 Ref2VA fallback still locked (omitting embedded dialogue text in prompt -> FAIL [LIP_SENSITIVE_DIALOGUE])
+    p105 = _build_v32_s2v_fixed_pack()
+    p105["shots"][5]["engine_route"] = "h3"
+    p105["shots"][5]["gen_mode"] = "ref2v"
+    p105["shots"][5]["trim_policy"] = "standard_0.5s"
+    p105["shots"][5]["asset_refs"] = [
+        {"asset_id": "S4-FIRST", "role": "first_frame"},
+        {"asset_id": "FANLI-OUTFIT-02-CU", "role": "character"},
+        {"asset_id": "FANLI-OUTFIT-02-45R", "role": "character"},
+    ]
+    p105["shots"][5]["video_prompt"] = (
+        "subject_definitions: <Picture 1> S4 frame; <Picture 2> Fanli CU; <Picture 3> Fanli 45R.\n"
+        "summary: Fanli speaks.\n"
+        "retention_analysis: face=preserved.\n"
+        "detailed_description: Under cool blue twilight, Fanli begins speaking from a calm neutral expression in muted dark tones.\n"
+        "overall_soundscape: Quiet alley hum.\n"
+        "non_diegetic_music: N/A"
+    )
+    assert_full("T105_opt01_h3_ref2va_still_locked_fail", p105, expect_pass=False, durations=v32_durs, expect_rule="LIP_SENSITIVE_DIALOGUE")
+
+    # T106: All-static v3.2 segment with movement.motivation='fixed_staging' + internal_event_sec[] -> PASS (0 FAIL)
+    p106 = _build_v32_s2v_fixed_pack()
+    for s in p106["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small", "motivation": "fixed_staging"}
+        s["camera_psychology"] = "stable_control"
+        dur_s = float(s.get("target_net_sec", 2.0))
+        if dur_s > 1.8:
+            s["internal_event_sec"] = [round(dur_s * 0.5, 2)]
+    assert_full("T106_opt01_fixed_staging_all_static_pass", p106, expect_pass=True, durations=v32_durs)
+
+    # T107: Static segment satisfied via explicit post_camera_motion (motivation omitted) -> PASS
+    p107 = _build_v32_s2v_fixed_pack()
+    for s in p107["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = {"type": "digital_push_in", "scale_end": 1.05}
+    assert_full("T107_opt01_post_camera_motion_satisfies_pass", p107, expect_pass=True, durations=v32_durs)
+
+    # T108: No-op post_camera_motion ('none') without motivation -> FAIL [COVERAGE_MOVE_MOTIVATION] & [COVERAGE_SEGMENT_KINETIC]
+    p108 = _build_v32_s2v_fixed_pack()
+    for s in p108["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = {"type": "none"}
+        s["internal_event_sec"] = [1.0, 2.0]
+    assert_full("T108_opt01_noop_post_camera_motion_fail", p108, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_SEGMENT_KINETIC")
+
+    # T109: fixed_staging with conflicting camera_psychology ('handheld_anxiety') -> PASS with WARN [COVERAGE_MOVE_MOTIVATION]
+    p109 = copy.deepcopy(p106)
+    p109["shots"][0]["camera_psychology"] = "handheld_anxiety"
+    assert_full("T109_opt01_fixed_staging_psych_conflict_warn", p109, expect_pass=True, durations=v32_durs, expect_warn="COVERAGE_MOVE_MOTIVATION")
+
+    # T110: COVERAGE_DEAD_AIR satisfied positively by numeric internal_event_sec[] on 3.0s hook static shot -> PASS
+    p110 = copy.deepcopy(p106)
+    p110["shots"][4]["target_net_sec"] = 3.0
+    p110["shots"][4]["internal_event_sec"] = [1.5]
+    assert_full("T110_opt01_dead_air_internal_events_numeric_pass", p110, expect_pass=True, durations=v32_durs)
+
+    # T111: COVERAGE_DEAD_AIR satisfied positively by structured internal_event_sec[] nodes -> PASS
+    p111 = copy.deepcopy(p106)
+    p111["shots"][4]["target_net_sec"] = 3.0
+    p111["shots"][4]["internal_event_sec"] = [{"sec": 1.4, "kind": "performance", "note": "范蠡抬眼看右側微光"}]
+    assert_full("T111_opt01_dead_air_internal_events_structured_pass", p111, expect_pass=True, durations=v32_durs)
+
+    # T112: 3.0s hook static fixed_staging shot WITHOUT internal_event_sec[] -> FAIL [COVERAGE_DEAD_AIR]
+    p112 = copy.deepcopy(p106)
+    p112["shots"][4]["target_net_sec"] = 3.0
+    p112["shots"][4].pop("internal_event_sec", None)
+    assert_full("T112_opt01_dead_air_fixed_staging_no_events_fail", p112, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_DEAD_AIR")
+
+    # T113: Boolean masquerading as timestamp in internal_event_sec[] -> FAIL [COVERAGE_DEAD_AIR]
+    p113 = copy.deepcopy(p106)
+    p113["shots"][4]["target_net_sec"] = 3.0
+    p113["shots"][4]["internal_event_sec"] = [True]
+    assert_full("T113_opt01_dead_air_bool_event_rejected_fail", p113, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_DEAD_AIR")
+
+    # T114: Mismatched engine_route='h3' with gen_mode='s2v_audio' -> FAIL [ROUTING_LOCK]
+    p114 = _build_v32_s2v_fixed_pack()
+    p114["shots"][5]["engine_route"] = "h3"
+    p114["shots"][5]["gen_mode"] = "s2v_audio"
+    assert_full("T114_opt01_h3_s2v_mismatch_fail", p114, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T115: gen_mode='s2v_audio' with engine_route missing -> FAIL [ROUTING_LOCK] (S2V pairing enforced)
+    p115 = _build_v32_s2v_fixed_pack()
+    del p115["shots"][5]["engine_route"]
+    p115["shots"][5]["gen_mode"] = "s2v_audio"
+    assert_full("T115_opt01_s2v_missing_engine_fail", p115, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T116: engine='wan_s2v' with gen_mode='ref2v' -> FAIL [ROUTING_LOCK] (S2V pairing enforced)
+    p116 = _build_v32_s2v_fixed_pack()
+    p116["shots"][5]["engine_route"] = "wan_s2v"
+    p116["shots"][5]["gen_mode"] = "ref2v"
+    assert_full("T116_opt01_s2v_wrong_gen_mode_fail", p116, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T117: Legal Wan S2V shot but first_frame carries no approval evidence -> FAIL [ROUTING_LOCK]
+    p117 = _build_v32_s2v_fixed_pack()
+    p117["shots"][5]["first_frame"] = {"source": "derived_shot", "ref_shot_id": "S3a"}
+    assert_full("T117_opt01_s2v_unapproved_keyframe_fail", p117, expect_pass=False, durations=v32_durs, expect_rule="ROUTING_LOCK")
+
+    # T118: Legal Wan S2V shot with first_frame.approved=true -> PASS (positive control for keyframe-evidence rule)
+    p118 = _build_v32_s2v_fixed_pack()
+    p118["shots"][5]["first_frame"] = {"source": "derived_shot", "ref_shot_id": "S3a", "approved": True}
+    assert_full("T118_opt01_s2v_approved_keyframe_pass", p118, expect_pass=True, durations=v32_durs)
+
+    # T119: Unknown post_camera_motion type ('spin_360') does not satisfy kinetic/motivation -> FAIL [COVERAGE_SEGMENT_KINETIC]
+    p119 = _build_v32_s2v_fixed_pack()
+    for s in p119["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = {"type": "spin_360"}
+        s["internal_event_sec"] = [1.0, 2.0]
+    assert_full("T119_opt01_unknown_post_camera_motion_fail", p119, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_SEGMENT_KINETIC")
+
+    # T120: String-form whitelisted non-scale post_camera_motion ('digital_tracking') satisfies like T107 -> PASS
+    p120 = _build_v32_s2v_fixed_pack()
+    for s in p120["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = "digital_tracking"
+    assert_full("T120_opt01_string_post_camera_motion_pass", p120, expect_pass=True, durations=v32_durs)
+
+    # T121: Boolean post_camera_motion (true) never counts as a motion declaration -> FAIL [COVERAGE_SEGMENT_KINETIC]
+    p121 = _build_v32_s2v_fixed_pack()
+    for s in p121["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = True
+        s["internal_event_sec"] = [1.0, 2.0]
+    assert_full("T121_opt01_bool_post_camera_motion_fail", p121, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_SEGMENT_KINETIC")
+
+    # T122: String-form scale-type post_camera_motion ('digital_push_in') lacks scale_end -> FAIL [COVERAGE_SEGMENT_KINETIC]
+    p122 = _build_v32_s2v_fixed_pack()
+    for s in p122["shots"]:
+        s["movement"] = {"type": "static", "speed": "slow", "amplitude": "small"}
+        s["camera_psychology"] = "cold_observe"
+        s["post_camera_motion"] = "digital_push_in"
+        s["internal_event_sec"] = [1.0, 2.0]
+    assert_full("T122_opt01_string_scale_motion_fail", p122, expect_pass=False, durations=v32_durs, expect_rule="COVERAGE_SEGMENT_KINETIC")
 
     print(f"=== SELFTEST {'PASSED' if all_ok else 'FAILED'} ===")
     return 0 if all_ok else 1
