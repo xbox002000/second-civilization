@@ -1,6 +1,6 @@
 # 專案現況總表（PROJECT STATUS）
 
-最後更新：2026-12-01（PR #11–#24 已合併，含六支冒煙全數結案、規格 v3.2／DESIGN v1.5 定稿與 Preflight V3 定版 `f429c984`；Wave 0 PR #25 已完成治理複審，Creator 已授權 ChatGPT 執行合併）。本頁是全專案的單一現況來源；細節見各規格與備忘錄。
+最後更新：2026-12-04（增補 ADR-018 方案 E 基礎修訂——採納 EP04+ 零解碼對白寫作紀律、LOCKED M1 劇本與現階段後期影片維持原狀、`FANLI_MIND` 維持 DRAFT 並改於本修訂落地後始啟動 Phase 2 盲測；前次更新 2026-12-01：PR #11–#24 已合併，含六支冒煙全數結案、規格 v3.2／DESIGN v1.5 定稿與 Preflight V3 定版 `f429c984`；Wave 0 PR #25 已完成治理複審，Creator 已授權 ChatGPT 執行合併）。本頁是全專案的單一現況來源；細節見各規格與備忘錄。
 
 ## 一句話現況
 
@@ -20,6 +20,7 @@ DEMO-02 v2 修復版已完成其自身三道閘門與成片驗收；**M1 四集�
 | SYS-01 定妝 | Creator 豆包角色卡為基準（短鮑伯＋黑大衣＋紅圍巾）；9 張單視角無損裁切 PNG 與 `bible/anchors/SYS01.yaml` 已 LOCKED；專屬聲線仍待試聽拍板 | 2026-11-28 |
 | Seedance | 只借鑑方法層，不列入生產存取；主力維持 H3 | 2026-11-28 |
 | 三層心智架構 | 基底＝FANLI_MIND（DRAFT，待 Phase 2 盲測升 v1.0）／認知層＝ONE 框架（僅影響如何思考）／世界層＝丁元英視角（世界運作邏輯，非台詞聲音）；`MIND_LOAD_CONTRACT.md` 載入契約強制配套；不入 Canon | 2026-12-01（ADR-017） |
+| 范蠡語言刻度與對白可讀性（方案 E） | 採納方案 E 為 EP04+ 寫作紀律（表層全白話・骨相留古意＋前置明牌＋雙向對撞翻譯＋對象雙語域＋SYS-01 雙軌分離；否決方案 B 師徒問答與 C1 AI 事後翻譯）；八二開重定為表層十成零解碼口語＋二分短句節奏與具象意象，雙禁現代／古裝黑話；**不溯及 LOCKED M1（EP00–EP03）**；`FANLI_MIND` 維持 DRAFT，須於本修訂落地後始啟動 Phase 2 盲測 | 2026-12-04（ADR-018） |
 
 ## 已完成管線實證（DEMO-02 v2 修復版，2026-11-28 全流程託管實跑）
 
@@ -62,6 +63,12 @@ PR #23 已合併（`d7be06c`：六支冒煙結案＋規格 v3.2＋DESIGN v1.5）
 - **第一季劇情框架**：`docs/production/STORY_FRAMEWORK_V1.md` 為 ACCEPTED 劇情基準，但不等於 Canon；第一季 24 集，M3＝EP13–18、M4＝EP19–20、M5＝EP22–24，EP21 功能待定。
 - **M1 入庫與鎖稿狀態**：四集正稿已在 `scripts/`，最終閘門紀錄見 `docs/production/GATE_REPORT_M1_v1.md`；四份現行版本均標示 LOCKED。鎖稿批次來源 commit：`12a48bdacb7097d650504358c3d73d822110a770`；EP01 v2 修正版獨立盲讀複核 PASS（Warn ×2）。素材線只准引用 main 上、閘門報告列出的四份鎖定版本。
 - EP01 v1（含 `docs/memos/EP01_PRODUCTION_WORKFLOW.md` 與 `ASSETS_MANIFEST.yaml` 標記封存之 v1 資產）封存為學習件；EP01 v2 是現行 LOCKED 正稿。**LOCKED 僅代表劇本版本鎖定，不代表全季開拍、發布或其他技術 Gate 通過。**
+
+## 寫作與心智基線同步（2026-12-04，ADR-018）
+
+- **採納方案 E（EP04+ 寫作紀律）**：Creator 於 2026-12-04 核准 `ADR-018`（指示「先打好基礎」「現階段後期影片部分先不管、用舊有的」），採納方案 E（表層全白話・骨相留古意＋前置明牌＋雙向對撞翻譯＋對象雙語域＋SYS-01 雙軌分離），明確否決方案 B（師徒問答）與 C1（SYS-01 事後翻譯）。
+- **M1 鎖稿與現階段影片產線不動**：ADR-018 嚴格向前適用於 EP04+、第一季中後段、第二季及人設短評；LOCKED M1 四集（EP00–EP03）劇本、TTS 與現階段後期影片產線維持原狀。
+- **Phase 2 盲測執行順序**：`FANLI_MIND` 維持 `DRAFT` 狀態；須待本批 §6 基礎修訂（`FANLI_MIND_SPEC_v0.1_DRAFT.md` §2/§6、`FANLI_MIND.yaml`、`FANLI_MIND_PROMPT.md`、`FANLI_MIND_EXAMPLES.yaml` v0.2.1-calibrated、`GATE_M_CHECKLIST.md`、`HYBRID_FORMULA_V1.md` §4）落地後，再啟動 Phase 2 盲測，達 §4.4 門檻並經 Creator 最終鎖定後方升 v1.0。
 
 ## Canon 修訂（2026-12-01）
 

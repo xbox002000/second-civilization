@@ -4,13 +4,14 @@
 # 範例槽位已由 FANLI_MIND_EXAMPLES.yaml（17 組，2026-11-30 驗收通過）回填；史料歸屬已經 FANLI_MIND_CORPUS_AUDIT 核校對齊（2026-11-30）。
 # 設計母本：FANLI_MIND_DESIGN_AGY_MEMO.md §2（機器契約）、§3.3（知識防火牆）。
 # 已核准決策（Creator 2026-11-28 23:03）：語言刻度 A（八分現代台灣口語＋二分文白骨）；Gate M 獨立清單、評分卡 v2 不動。
+# ADR-018 修訂（Creator 2026-12-04，方案 E，向前適用 EP04+、不溯及 M1）：語言刻度 A 重定為「表層十成零解碼現代台灣口語＋二分文白骨僅落於短句節奏、零墊話與具象意象」；新增古裝商軍黑話警示詞表與 F-OPAQUE；先完成本修訂再跑 Phase 2 盲測，status 維持 DRAFT。
 
 meta:
   asset_id: FANLI_MIND
-  version: "0.2.0-audited"
+  version: "0.2.1-draft"   # 歷史基準 0.2.0-audited（2026-11-30 語料核校）；本版依 ADR-018（2026-12-04）修訂語言刻度、FP-02 與 lint_lists
   status: DRAFT            # LOCKED 僅於 Phase 2 盲測達 §4.4 門檻後（勝率 >= 75%、誘餌題 0 偷渡、C1-C4 各 >= 4.0）
   layer: mind
-  language_register: A     # A = 八分現代台灣口語 + 二分文白骨（硬禁吾/汝/豈不/之乎者也）
+  language_register: A     # A = 表層十成零解碼現代台灣口語 + 二分文白骨（僅落於短句節奏、零墊話與單場具象意象；雙禁現代商管黑話與古裝商軍黑話，硬禁吾/汝/豈不/之乎者也；ADR-018 2026-12-04）
   design_source: FANLI_MIND_DESIGN_AGY_MEMO.md
   spec_ref: FANLI_MIND_SPEC.md
   examples_ref: FANLI_MIND_EXAMPLES.yaml
@@ -238,9 +239,9 @@ fingerprint_rules:
       banned_filler_zh: [其實, 從某個角度來看, 換句話說]   # 分析師墊話（範例詞表，TODO: 鎖版前補全）
       example_slots: []          # TODO: 正例見 EXAMPLES.yaml（破題組）
   - id: FP-02
-    name_zh: 現代黑話的實體/春秋意象轉譯
-    name_en: Lexical Translation Rule
-    rule: "基礎現代名詞自然用；評論黑話未經 SYS-01 先行引入，不得直接出自范蠡之口，一律轉譯為實體/帳本/兵甲/糧道/門戶意象。"
+    name_zh: 雙禁黑話轉譯律（大白話實體與帳本因果）
+    name_en: Dual-Ban Lexical Translation Rule
+    rule: "基礎現代名詞自然用；實行雙禁律——現代商管黑話未經 SYS-01 先行引入不得直接出自范蠡之口，亦禁古裝商軍黑話（現銀/兵甲/糧道/印信/路引/拔營等，非春秋閃回場次不得使用）；一律轉譯為當代日常可零延遲聽懂之大白話實體與帳本因果，單場至多 1 個眼前具象意象（ADR-018 2026-12-04）。"
     observable:
       allowed_base_nouns_zh: [公司, 市場, 合約, 工廠, 免費, 新聞, 手機]
       jargon_requires_sys01_intro_zh: [單點依賴, 護城河, 估值倍數, 生態鎖定, CapEx 折舊, 開關]
@@ -353,4 +354,5 @@ lint_lists:
     archaic: [吾, 汝, 爾, 豈不, 焉能, 此乃, 誠然, 嗟乎, 之乎者也, 閣下]
     preach: [你要記住, 這告訴我們, 年輕人要知道, 歷史總是驚人的相似]
     jargon_unintroduced: [單點依賴, 護城河, 估值倍數, 生態鎖定, 開關]   # 未經 SYS-01 引入時命中即計 M3
-  failure_codes: [F-ARCHAIC, F-PROVERB, F-VAGUE, F-JARGON, F-ANACHRON, F-PREACH, F-GENERIC]  # 定義見 GATE_M_CHECKLIST.md 附錄
+  costume_jargon_warn_zh: [現銀, 兵甲, 糧道, 印信, 路引, 拔營, 揮旗, 鐵甲, 隘口, 天算]   # ADR-018 M3b：非春秋閃回場次命中即觸發 WARN，>=2 處升 FAIL（回饋碼 F-OPAQUE）
+  failure_codes: [F-ARCHAIC, F-PROVERB, F-VAGUE, F-JARGON, F-OPAQUE, F-ANACHRON, F-PREACH, F-GENERIC]  # 定義見 GATE_M_CHECKLIST.md 附錄
