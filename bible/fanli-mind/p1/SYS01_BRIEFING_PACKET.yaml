@@ -9,7 +9,7 @@ packet_meta:
   episode_id: null               # TODO
   prepared_by: null              # TODO: 組包者（Phase 3 人工 / Phase 5 腳本）
   prepared_at: null              # TODO: ISO 8601
-  mind_version: null             # TODO: 對應 FANLI_MIND 版本，如 "FANLI_MIND@v0.1"
+  mind_version: null             # TODO: 對應 FANLI_MIND 版本，如 "FANLI_MIND@v1.0"
   stage: null                    # TODO: angle（插槽 1）或 dialogue（插槽 2）；兩階段組包內容不同，見 notes
 
 # ── ① 當集事件事實（必須餵入）────────────────────────────────────

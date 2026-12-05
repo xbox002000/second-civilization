@@ -1,15 +1,18 @@
 # FANLI_MIND_EXAMPLES.yaml — 范蠡人格範例庫（正反例）
 # 建置：Neon 主筆（小樣 2 組＋A 批 8 組＋B 批 7 組，共 17 組），Muse 逐組驗收全數 PASS（2026-11-30）。
 # 情境皆為虛構情境、數字為情境給定值，不得與真實事件數據混用。
-# 狀態：v0.2.1-calibrated（2026-12-04 依 ADR-018 方案 E 完成去古裝黑話校準並新增 2 組晦澀跳步對照；原 2026-11-30 v0.9.0-content-complete 為歷史基準，所有歷史範例算子與註解完整保留）；待 Phase 2 盲測通過後，隨 FANLI_MIND 一起鎖 v1.0（目前維持 DRAFT）。
+# 狀態：v1.0-LOCKED（2026-12-06 隨 FANLI_MIND 正式鎖版；2026-12-04 Phase 2 盲測 Creator 投票 8/8 PASS、四維均分全 >=4.0、紅線零失誤；歷史基準：2026-11-30 v0.9.0-content-complete → 2026-12-04 v0.2.1-calibrated 依 ADR-018 方案 E 去古裝黑話校準並新增 EX-18/EX-19，所有歷史範例算子與註解完整保留）。
 # EX-01、EX-02 的 signal_patterns 為入庫時由 Muse 依註解補註；其餘為主筆原稿經 Muse 驗收；EX-18、EX-19 為 ADR-018 新增之「晦澀跳步反例 → 零解碼白話正例」對照組。
 
 meta:
   asset_id: FANLI_MIND_EXAMPLES
-  version: "v0.2.1-calibrated"
+  version: "v1.0-LOCKED"
+  status: "v1.0-LOCKED"
+  locked_date: "2026-12-06"
+  blindtest_evidence: "2026-12-04 Phase 2 盲測 Creator 投票 8/8 PASS、四維均分全 >=4.0、紅線零失誤"
   calibrated_date: "2026-12-04"
   calibration_reason: "依 ADR-018（方案 E）將原 17 組範例中密集使用古裝商軍黑話或未引入術語之正例（EX-01/02/03/04/05/06/07/08/09/10/11/12/13/14/17）校準為表層零解碼現代台灣口語，維持全部原始算子邏輯與註解不變；另新增 EX-18、EX-19 兩組「晦澀跳步反例 → 零解碼白話正例」對照"
-  previous_version: "0.9.0-content-complete"
+  previous_version: "v0.2.1-calibrated"
   total_groups: 19
   built: "2026-11-30"
   writer: Neon (Gemini Tasks)
