@@ -258,7 +258,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S04
-    approval_ref: PENDING-STAGE3-QC1-EP001-S05
+    approval_ref: QC1-EP001-20261203-S05
     keyframe_source_refs:
     - AYU-VIEW-45
     - LOC-STUDIO-2026-NIGHT
@@ -297,7 +297,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S05
-    approval_ref: PENDING-STAGE3-QC1-EP001-S06
+    approval_ref: QC1-EP001-20261203-S06
     keyframe_source_refs:
     - AYU-VIEW-45
     - LOC-STUDIO-2026-NIGHT
@@ -411,7 +411,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S08
-    approval_ref: PENDING-STAGE3-QC1-EP001-S09
+    approval_ref: QC1-EP001-20261203-S09
     keyframe_source_refs:
     - SYS01-REF-FULL-FRONT
     - LOC-STUDIO-2026-NIGHT
@@ -449,7 +449,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S09
-    approval_ref: PENDING-STAGE3-QC1-EP001-S10
+    approval_ref: QC1-EP001-20261203-S10
     keyframe_source_refs:
     - SYS01-REF-FULL-FRONT
     - LOC-STUDIO-2026-NIGHT
@@ -487,7 +487,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S10
-    approval_ref: PENDING-STAGE3-QC1-EP001-S11
+    approval_ref: QC1-EP001-20261203-S11
     keyframe_source_refs:
     - AYU-VIEW-45
     - LOC-STUDIO-2026-NIGHT
@@ -533,7 +533,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S11
-    approval_ref: PENDING-STAGE3-QC1-EP001-S12
+    approval_ref: QC1-EP001-20261203-S12
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-STUDIO-2026-NIGHT
@@ -568,7 +568,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S12
-    approval_ref: PENDING-STAGE3-QC1-EP001-S13
+    approval_ref: QC1-EP001-20261203-S13
     keyframe_source_refs:
     - AYU-VIEW-45
     - LOC-STUDIO-2026-NIGHT
@@ -614,7 +614,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S13
-    approval_ref: PENDING-STAGE3-QC1-EP001-S14
+    approval_ref: QC1-EP001-20261203-S14
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-STUDIO-2026-NIGHT
@@ -712,7 +712,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S16
-    approval_ref: PENDING-STAGE3-QC1-EP001-S17
+    approval_ref: QC1-EP001-20261203-S17
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-STUDIO-2026-NIGHT
@@ -809,7 +809,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S19
-    approval_ref: PENDING-STAGE3-QC1-EP001-S20
+    approval_ref: QC1-EP001-20261203-S20
     keyframe_source_refs:
     - LAOZHOU-VIEW-45L
     - LOC-WEST-SERVER-NIGHT
@@ -844,7 +844,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S20
-    approval_ref: PENDING-STAGE3-QC1-EP001-S21
+    approval_ref: QC1-EP001-20261203-S21
     keyframe_source_refs:
     - AYU-VIEW-45
     - LOC-WEST-SERVER-NIGHT
@@ -885,7 +885,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S21
-    approval_ref: PENDING-STAGE3-QC1-EP001-S22
+    approval_ref: QC1-EP001-20261203-S22
     keyframe_source_refs:
     - LAOZHOU-VIEW-45L
     - LOC-WEST-SERVER-NIGHT
@@ -1038,7 +1038,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S26
-    approval_ref: PENDING-STAGE3-QC1-EP001-S27
+    approval_ref: QC1-EP001-20261203-S27
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-WEST-SERVER-NIGHT
@@ -1082,7 +1082,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S27
-    approval_ref: PENDING-STAGE3-QC1-EP001-S28
+    approval_ref: QC1-EP001-20261203-S28
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-WEST-SERVER-NIGHT
@@ -1210,7 +1210,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S31
-    approval_ref: PENDING-STAGE3-QC1-EP001-S32
+    approval_ref: QC1-EP001-20261203-S32
     keyframe_source_refs:
     - SYS01-REF-FULL-FRONT
     - LOC-WEST-SERVER-NIGHT
@@ -1248,7 +1248,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S32
-    approval_ref: PENDING-STAGE3-QC1-EP001-S33
+    approval_ref: QC1-EP001-20261203-S33
     keyframe_source_refs:
     - SYS01-REF-FULL-FRONT
     - LOC-WEST-SERVER-NIGHT
@@ -1286,7 +1286,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S33
-    approval_ref: PENDING-STAGE3-QC1-EP001-S34
+    approval_ref: QC1-EP001-20261203-S34
     keyframe_source_refs:
     - AYU-VIEW-45
     - LOC-WEST-SERVER-NIGHT
@@ -1363,7 +1363,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S35
-    approval_ref: PENDING-STAGE3-QC1-EP001-S36
+    approval_ref: QC1-EP001-20261203-S36
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-WEST-SERVER-NIGHT
@@ -1399,7 +1399,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S36
-    approval_ref: PENDING-STAGE3-QC1-EP001-S37
+    approval_ref: QC1-EP001-20261203-S37
     keyframe_source_refs:
     - LAOZHOU-VIEW-45L
     - LOC-WEST-SERVER-NIGHT
@@ -1441,7 +1441,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S37
-    approval_ref: PENDING-STAGE3-QC1-EP001-S38
+    approval_ref: QC1-EP001-20261203-S38
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-WEST-SERVER-NIGHT
@@ -1531,7 +1531,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S40
-    approval_ref: PENDING-STAGE3-QC1-EP001-S41
+    approval_ref: QC1-EP001-20261203-S41
     keyframe_source_refs:
     - AYU-VIEW-45
     - LOC-WEST-SERVER-NIGHT
@@ -1572,7 +1572,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S41
-    approval_ref: PENDING-STAGE3-QC1-EP001-S42
+    approval_ref: QC1-EP001-20261203-S42
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-WEST-SERVER-NIGHT
@@ -1607,7 +1607,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S42
-    approval_ref: PENDING-STAGE3-QC1-EP001-S43
+    approval_ref: QC1-EP001-20261203-S43
     keyframe_source_refs:
     - LAOZHOU-VIEW-45L
     - LOC-WEST-SERVER-NIGHT
@@ -1652,7 +1652,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S43
-    approval_ref: PENDING-STAGE3-QC1-EP001-S44
+    approval_ref: QC1-EP001-20261203-S44
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-WEST-SERVER-NIGHT
@@ -1914,7 +1914,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S52
-    approval_ref: PENDING-STAGE3-QC1-EP001-S53
+    approval_ref: QC1-EP001-20261203-S53
     keyframe_source_refs:
     - MANAGER-VIEW-45R
     - LOC-BANQUET-HALL-NIGHT
@@ -1953,7 +1953,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S53
-    approval_ref: PENDING-STAGE3-QC1-EP001-S54
+    approval_ref: QC1-EP001-20261203-S54
     keyframe_source_refs:
     - MANAGER-PROFILE-R
     - LOC-BANQUET-HALL-NIGHT
@@ -2093,7 +2093,7 @@ shots:
   first_frame:
     source: derived_shot
     ref_shot_id: S57
-    approval_ref: PENDING-STAGE3-QC1-EP001-S58
+    approval_ref: QC1-EP001-20261203-S58
     keyframe_source_refs:
     - FANLI-OUTFIT-01-45R
     - LOC-WEST-SERVER-EXT-DAWN
