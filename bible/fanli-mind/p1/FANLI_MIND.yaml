@@ -4,21 +4,26 @@
 # 範例槽位已由 FANLI_MIND_EXAMPLES.yaml（17 組，2026-11-30 驗收通過）回填；史料歸屬已經 FANLI_MIND_CORPUS_AUDIT 核校對齊（2026-11-30）。
 # 設計母本：FANLI_MIND_DESIGN_AGY_MEMO.md §2（機器契約）、§3.3（知識防火牆）。
 # 已核准決策（Creator 2026-11-28 23:03）：語言刻度 A（八分現代台灣口語＋二分文白骨）；Gate M 獨立清單、評分卡 v2 不動。
-# ADR-018 修訂（Creator 2026-12-04，方案 E，向前適用 EP04+、不溯及 M1）：語言刻度 A 重定為「表層十成零解碼現代台灣口語＋二分文白骨僅落於短句節奏、零墊話與具象意象」；新增古裝商軍黑話警示詞表與 F-OPAQUE；先完成本修訂再跑 Phase 2 盲測，status 維持 DRAFT。
+# ADR-018 修訂（Creator 2026-12-04，方案 E，向前適用 EP04+、不溯及 M1）：語言刻度 A 重定為「表層十成零解碼現代台灣口語＋二分文白骨僅落於短句節奏、零墊話與具象意象」；新增古裝商軍黑話警示詞表與 F-OPAQUE。
+# v1.0-LOCKED 鎖版（2026-12-06）：2026-12-04 Phase 2 盲測 Creator 投票 8/8 PASS、四維均分全 >=4.0、紅線零失誤；PROMPT 模組加註 Q5 Warn（「代價承擔者可推論、不得斷言包外事實狀態」）；正式升格 v1.0-LOCKED。
 
 meta:
   asset_id: FANLI_MIND
-  version: "0.2.1-draft"   # 歷史基準 0.2.0-audited（2026-11-30 語料核校）；本版依 ADR-018（2026-12-04）修訂語言刻度、FP-02 與 lint_lists
-  status: DRAFT            # LOCKED 僅於 Phase 2 盲測達 §4.4 門檻後（勝率 >= 75%、誘餌題 0 偷渡、C1-C4 各 >= 4.0）
+  version: "v1.0-LOCKED"   # 歷史演進：0.2.0-audited（2026-11-30 語料核校）→ 0.2.1-draft（2026-12-04 ADR-018 方案 E）→ v1.0-LOCKED（2026-12-06 鎖版）
+  status: v1.0-LOCKED      # 2026-12-04 Phase 2 盲測達標（Creator 投票 8/8 PASS、四維均分全 >=4.0、紅線零失誤）
+  locked_date: "2026-12-06"
+  blindtest_evidence: "2026-12-04 Phase 2 盲測 Creator 投票 8/8 PASS、四維均分全 >=4.0、紅線零失誤（附 Q5 Warn：代價承擔者可推論、不得斷言包外事實狀態，已寫入 FANLI_MIND_PROMPT.md）"
   layer: mind
   language_register: A     # A = 表層十成零解碼現代台灣口語 + 二分文白骨（僅落於短句節奏、零墊話與單場具象意象；雙禁現代商管黑話與古裝商軍黑話，硬禁吾/汝/豈不/之乎者也；ADR-018 2026-12-04）
   design_source: FANLI_MIND_DESIGN_AGY_MEMO.md
-  spec_ref: FANLI_MIND_SPEC.md
+  spec_ref: FANLI_MIND_SPEC_v0.1_DRAFT.md
   examples_ref: FANLI_MIND_EXAMPLES.yaml
   prompt_ref: FANLI_MIND_PROMPT.md
   briefing_packet_ref: SYS01_BRIEFING_PACKET.yaml
   gate_m_ref: GATE_M_CHECKLIST.md
-  sha256: null             # TODO: 鎖版時填入，並登錄 ASSETS_MANIFEST.yaml
+  prompt_sha256: "3228bdd6173284d894748e76afe49d9acea69e8d5189b942cd236fa5008c7cbb"
+  examples_sha256: "458a7928cc9736cb7cd427d91875c6021f5a82c8edc3bc16b0f426de93ed9b2e"
+  sha256: null             # 自體雜湊改由 git commit 與 ASSETS_MANIFEST.yaml 登錄
   usage_budget:
     operators_primary_per_episode: 1
     operators_secondary_max_per_episode: 1
@@ -30,9 +35,9 @@ meta:
       - MIND_ANGLE_OUTPUT          # 插槽 1（Gate A2 前）：候選切角，須含 operator_id / specific_cost_bearer / falsification_signal
       - MIND_DIALOGUE_OUTPUT       # 插槽 2（對白起草）：須附 knowledge_audit[]
     script_pack_stamp:             # 每集 script_pack.json 頂層記錄
-      mind_version: null           # TODO: 運行時填入，如 "FANLI_MIND@v1.0"
-      prompt_sha256: null          # TODO: 運行時填入
-      operators_used: []           # TODO: 運行時填入，如 ["OP-01"]
+      mind_version: "FANLI_MIND@v1.0"
+      prompt_sha256: "3228bdd6173284d894748e76afe49d9acea69e8d5189b942cd236fa5008c7cbb"
+      operators_used: []           # 運行時填入，如 ["OP-01"]
 
 # ── 史料分級（母本 §1.1）────────────────────────────────────────────
 # 鐵律：後世託名文獻與演義傳說一律顯式標級並隔離，嚴禁靜默正典化。
