@@ -10,7 +10,7 @@
 
 | Prop ID | 名稱 | 階層 | 狀態 | 允許時代 | 禁用時代 | 參考圖數 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`PROP-SWORD-01`** | 范蠡春秋青銅越劍 | `hero` | **LOCKED** | `春秋` | `2022`, `2026` | 3 張（三態） |
+| **`PROP-SWORD-01`** | 范蠡春秋青銅越劍 | `hero` | **LOCKED** | `春秋` | `2026` | 3 張（三態） |
 | **`PROP-SWORD-02`** | 越王禮制青銅賜劍 | `insert` | **LOCKED** | `春秋` | `2022`, `2026` | 1 張（捧賜態） |
 | **`PROP-BAMBOO-01`** | 春秋無字素面竹簡 | `recurring` | **LOCKED** | `春秋` | `2022`, `2026` | 2 張（展開／半捲） |
 | **`PROP-COIN-01`** | 古銅方孔圓錢（現代信物） | `recurring` | `PENDING` *(P2)* | `2022`, `2026` | `春秋` | 0（EP-01 不擋；嚴禁裁 R2C2） |
@@ -30,7 +30,7 @@ used_in_episodes: ["EP-01:S00", "EP-01:S13(OUTFIT-03)"]
 linked_outfits: ["FANLI-OUTFIT-02", "FANLI-OUTFIT-03"]
 
 allowed_eras: ["春秋"]
-forbidden_eras: ["2022", "2026"]
+forbidden_eras: ["2026"]  # 依 2026-12-01 Creator 裁決（docs/CANON.md）：2022 抵達後青銅短劍保留並藏於船棚樑下，故移除 2022
 forbidden_outfits: ["FANLI-OUTFIT-01"]
 
 dimensions_cm: "全長約 58–62 cm；劍身 46–50 cm；劍柄 10–12 cm；鞘寬 4.5–5 cm"
