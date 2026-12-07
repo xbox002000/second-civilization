@@ -1,0 +1,35 @@
+pool_id: "HS-2026W50-002"
+captured_at: "2026-12-07T16:00:00+08:00"
+event_time: "2026-12-03T00:00:00+08:00"
+data_cutoff_at: "2026-12-07T16:00:00+08:00"
+domain_bucket: "A_COMPUTE_DIRECT"
+sensitivity: "GREEN"
+mainland_novel_safe: true
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "DeepSeek 12 月 3 日公布《AI 系統性風險管理政策摘要》：最強模型若達前沿風險等級，須先證明有內部安全邊際，否則不公開權重——開放權重招牌第一次寫下保留條款。"
+sources:
+  - {id: "SRC01", tier: "L2", publisher: "Reuters（經 AsiaOne 轉載）", url: "https://www.asiaone.com/china/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount", published_at: "2026-12-04", paywalled: false, snapshot_note: "Reuters 2026-12-03 北京報導；L1 原文為 DeepSeek 官網 Transparency Center 十二月版 PDF，ai-oriens 與 sanctity.ai 已全文讀取"}
+  - {id: "SRC02", tier: "L2", publisher: "Bloomberg（經 emergent.sh 引述 AI Weekly）", url: "https://emergent.sh/news/deepseek-risk-policy-may-block-open-weights", published_at: "2026-12-04", paywalled: false, snapshot_note: "三級制與 L3 扣留條款，與 Reuters 報導一致"}
+  - {id: "SRC03", tier: "L2", publisher: "Moneycontrol", url: "https://www.moneycontrol.com/technology/deepseek-may-restrict-free-downloads-of-advanced-ai-models-over-safety-concerns-what-we-know-article-14095782.html", published_at: "2026-12-04", paywalled: false, snapshot_note: "四風險域與三級制細節，與 Reuters、Bloomberg 一致"}
+
+fact_claims:
+  - {id: "C01", claim: "DeepSeek 2026-12-03 發布《AI Systemic Risk Management Policy Summary》（2026 年 12 月版，12 頁），分四風險域（網路攻擊、化學／生物、有害操縱、失控）與三級（L1／L2／L3）。", sources: ["SRC01", "SRC02"]}
+  - {id: "C02", claim: "L3（達前沿參考集水準）模型在紅線分析證明有內部文件化的安全邊際之前，不得公開發布權重；L2 須先做紅線分析、緩解措施、去防護評估與委員會明確批准。", sources: ["SRC01", "SRC02"]}
+  - {id: "C03", claim: "開放權重候選模型須以去防護（bare model）狀態重測能力與傾向；設 AI 科技倫理委員會（至少 7 人，1 主席 2 副主席），L2 以上開放權重須其批准；政策至少每年覆核一次。", sources: ["SRC01", "SRC03"]}
+
+interest_structure:
+  mover: "DeepSeek：自訂開源節奏的規則，把是否公開權重從默認承諾變成個案裁量"
+  beneficiary: "DeepSeek 託管服務（權重不公開時，用量仍走其網頁與 API）與第三方安全評估業"
+  cost_bearer: "依賴 DeepSeek 免費權重部署的下游開發者與託管商；若未來旗艦被扣留，須改走 API 或換模型"
+  switch_or_gate: "倫理委員會核准＋紅線分析的安全邊際文件"
+  exit_option: "服務通道與權重通道分開決策：模型可上 API 而不公開權重"
+
+mechanism_core: "以開放聞名的玩家為自家最強產品寫下可不公開的保留條款：用分級、委員會與去防護實測，把公開承諾的免費公共品第一次裝上可執行的收回閘門。"
+
+hypotheses:
+  - {claim: "DeepSeek 下一代旗艦發布時將首次援引本政策扣留或分段釋出權重，市場出現 DeepSeek 也不再全開源的定價重估。", falsification_signal: "下一代旗艦仍如期全量公開權重且未援引本政策", check_by: "2027-06-30"}
+
+red_team_counter: "政策未點名任何現有模型屬哪一級，也未公開前沿參考集如何選定，L3 門檻由 DeepSeek 內部掌握；可能是實質自我約束，也可能只是回應監管與安全壓力的姿態文件，須以後續發布實例驗證。"
+usage_log: []

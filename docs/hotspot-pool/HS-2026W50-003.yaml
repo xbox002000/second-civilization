@@ -1,0 +1,35 @@
+pool_id: "HS-2026W50-003"
+captured_at: "2026-12-07T16:00:00+08:00"
+event_time: "2026-12-01T00:00:00+08:00"
+data_cutoff_at: "2026-12-07T16:00:00+08:00"
+domain_bucket: "A_COMPUTE_DIRECT"
+sensitivity: "GREEN"
+mainland_novel_safe: true
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "DeepSeek 12 月 1 日開源 DeepInfer 華為昇騰 950DT 生產級推理碼並公布實測：單一叢集日服 1,550 億 tokens，昇騰卡每小時營收 17.6 美元、約 Nvidia SM100 的 37%。"
+sources:
+  - {id: "SRC01", tier: "L1", publisher: "DeepSeek（GitHub 官方倉庫）", url: "https://github.com/deepseek-ai/DeepInfer", published_at: "2026-12-01", paywalled: false, snapshot_note: "259 檔 Ascend 生產碼提交；12-02 補 inference_deployment_qa.md（155 兆 tokens／日；950DT 每卡小時營收 US$17.6 vs SM100 US$47.5）"}
+  - {id: "SRC02", tier: "L2", publisher: "CASRAI（彙整 SCMP／財新／聯合早報報導）", url: "http://casrai.org/news/deepseek-deepinfer-huawei-ascend-950dt-inference-code-2026", published_at: "2026-12-03", paywalled: false, snapshot_note: "SCMP 12-02 與聯合早報 12-03 實測數字一致；SCMP／財新原文未直接開啟"}
+  - {id: "SRC03", tier: "L3", publisher: "DEV Community（技術解析）", url: "https://dev.to/paullovelace/deepseek-just-open-sourced-its-production-inference-code-for-huawei-ascend-chips-138-tokenssec-4ice", published_at: "2026-12-05", paywalled: false, snapshot_note: "僅作數字交叉核對；倉庫結構與缺件清單（無完整 KV 快取、分離式服務、負載均衡）與官方 Q&A 一致"}
+
+fact_claims:
+  - {id: "C01", claim: "DeepSeek 2026-12-01 向 GitHub 推送 DeepInfer 259 檔提交，加入華為昇騰 950DT 生產級推理支援（Apache 2.0），12-02 補 inference_deployment_qa.md。", sources: ["SRC01", "SRC02"]}
+  - {id: "C02", claim: "DeepInfer 部署指南稱單一生產叢集每日服務 DeepSeek-V4.1-Flash 達 1,550 億 tokens（多廠商加速器合計）。", sources: ["SRC01", "SRC02"]}
+  - {id: "C03", claim: "官方 Q&A 實測：950DT-PC16 UBL128 叢集（平均輸入約 9.8 萬 tokens）首 token 中位 277ms、單流輸出 138 tokens／秒；離峰定價下每卡小時營收 US$17.6，Nvidia SM100 為 US$47.5（約 37%）。", sources: ["SRC01", "SRC02"]}
+
+interest_structure:
+  mover: "DeepSeek：開源自家生產推理棧，把第二條硬體路徑變成公開選項"
+  beneficiary: "擁有昇騰硬體的部署方（可直接用 DeepSeek 同款框架跑 V4.1-Flash）與華為昇騰生態"
+  cost_bearer: "以非 Nvidia 棧跑不動旗艦模型為護城河的既有推理服務商"
+  switch_or_gate: "框架是否覆蓋該硬體（CANN 9.3＋aarch64）與生產級核心算子"
+  exit_option: "公開碼只含離線推理，不含完整 KV 快取、分離式服務與負載均衡；要完整線上服務仍須自建"
+
+mechanism_core: "把自家生產環境怎麼跑開源成可複用的第二條路：當最強模型能在非主流硬體上以可驗證的成本跑起來，硬體封鎖的定價權就被削弱一截；開源的不是模型，是生產力本身。"
+
+hypotheses:
+  - {claim: "2027 年上半年將出現第三方以 DeepInfer＋昇騰對外提供 DeepSeek 模型託管服務，報價明顯低於 Nvidia 棧。", falsification_signal: "半年內無任何公開的第三方昇騰託管服務，或實測成本顯著高於官方數字", check_by: "2027-06-30"}
+
+red_team_counter: "全部數字皆為 DeepSeek 自家部署的廠商自報數據、無獨立審計；公開碼缺 KV 快取與負載均衡等關鍵件，數字來自完整內部系統而非可下載的程式碼，第三方能否複現同等成本仍待驗證。"
+usage_log: []
