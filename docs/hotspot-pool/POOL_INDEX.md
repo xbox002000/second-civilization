@@ -97,6 +97,6 @@ usage_log: []                                # 例：["NOVEL:CH19-22", "VIDEO:EP
 
 | `pool_id` | 擷取週次 | `domain_bucket` | 來源 Tier | `shelf_life_tier` | `sensitivity` | `mainland_novel_safe` | `status` | `surface_peg`（時效殼） | `mechanism_core`（機制核） | `usage_log` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- | :--- |
-| `HS-2026W50-001` | 2026-W50 | *(TBD)* | *(TBD)* | *(TBD)* | *(TBD)* | *(TBD)* | `PENDING_FIRST_SCAN` | *(待 2026-12-07 首班填入)* | *(待 2026-12-07 首班填入)* | `[]` |
-| `HS-2026W50-002` | 2026-W50 | *(TBD)* | *(TBD)* | *(TBD)* | *(TBD)* | *(TBD)* | `PENDING_FIRST_SCAN` | *(待 2026-12-07 首班填入)* | *(待 2026-12-07 首班填入)* | `[]` |
-| `HS-2026W50-003` | 2026-W50 | *(TBD)* | *(TBD)* | *(TBD)* | *(TBD)* | *(TBD)* | `PENDING_FIRST_SCAN` | *(待 2026-12-07 首班填入)* | *(待 2026-12-07 首班填入)* | `[]` |
+| `HS-2026W50-001` | 2026-W50 | `A_COMPUTE_DIRECT` | L1（BIS FAQ）＋2×L2 | `S3_EVERGREEN` | `AMBER` | `false` | `READY` | 美國 BIS 澄清遠端存取新規：90 天寬限只保既有遠端算力、不保實體出貨 | 管制點從實體貨物移到遠端存取量：總量門檻＋個案核准閘，逼依賴方限期選邊 | `[]` |
+| `HS-2026W50-002` | 2026-W50 | `A_COMPUTE_DIRECT` | 3×L2（Reuters／Bloomberg／Moneycontrol） | `S3_EVERGREEN` | `GREEN` | `true` | `READY` | DeepSeek 公布系統性風險政策：前沿模型無安全邊際即不公開權重 | 開放承諾裝上可執行的收回閘門：分級＋委員會＋去防護實測 | `[]` |
+| `HS-2026W50-003` | 2026-W50 | `A_COMPUTE_DIRECT` | L1（GitHub 官方倉庫）＋L2 | `S3_EVERGREEN` | `GREEN` | `true` | `READY` | DeepSeek 開源 DeepInfer 昇騰 950DT 生產推理碼：單叢集日服 1,550 億 tokens | 開源生產環境本身：第二條硬體路徑削弱封鎖定價權 | `[]` |
