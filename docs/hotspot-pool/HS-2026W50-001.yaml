@@ -1,0 +1,36 @@
+pool_id: "HS-2026W50-001"
+captured_at: "2026-12-07T16:00:00+08:00"
+event_time: "2026-12-01T00:00:00+08:00"
+data_cutoff_at: "2026-12-07T16:00:00+08:00"
+domain_bucket: "A_COMPUTE_DIRECT"
+sensitivity: "AMBER"
+mainland_novel_safe: false
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "美國商務部 BIS 12 月 1 日澄清遠端存取新規：90 天寬限只給已在提供遠端算力的資料中心，實體晶片出貨一律不適用，12 月 21 日前未到貨的在途貨也失去豁免。"
+sources:
+  - {id: "SRC01", tier: "L1", publisher: "美國商務部產業安全局 BIS", url: "https://www.bis.gov/media/documents/faq-12.1.2026.pdf", published_at: "2026-12-01", paywalled: false, snapshot_note: "Remote Access Rule FAQ 全文已讀；寬限至 2027-02-17、儲備條款至 2026-12-21"}
+  - {id: "SRC02", tier: "L2", publisher: "Covington & Burling", url: "https://www.cov.com/en/news-and-insights/insights/2026/12/us-department-of-commerce-publishes-interim-final-rule-addressing-remote-access-to-advanced-semiconductors-and-rescinding-the-ai-diffusion-rule", published_at: "2026-12-01", paywalled: false, snapshot_note: "IFR 四項要點：五國領照、§744.24 終端用途管制、AI Diffusion Rule 廢止"}
+  - {id: "SRC03", tier: "L2", publisher: "Taiwan News", url: "https://www.taiwannews.com.tw/news/6485502", published_at: "2026-12-07", paywalled: false, snapshot_note: "台灣研議加嚴先進晶片出口管制；華碩、仁寶否認接獲停出貨要求"}
+
+fact_claims:
+  - {id: "C01", claim: "2026-11-19 BIS 臨時最終規則《遠端存取先進半導體》（RIN 0694-AK50）生效，廢止 AI Diffusion Rule；向 D:5 實體提供逾 1,200 萬 aggregate TPP 遠端算力的資料中心須取得授權（EAR §744.24）。", sources: ["SRC01", "SRC02"]}
+  - {id: "C02", claim: "BIS 2026-12-01 FAQ：90 天寬限（至 2027-02-17）僅適用 11-19 當日已在提供此類遠端存取的資料中心，須以 advisory opinion 申請續行；寬限絕不適用實體晶片出口、再出口或境內移轉。", sources: ["SRC01"]}
+  - {id: "C03", claim: "儲備條款僅適用 11-19 當日已在途且依實際訂單出貨的實體晶片，且須於 2026-12-21 前完成交付；不適用遠端存取服務。", sources: ["SRC01"]}
+  - {id: "C04", claim: "同規則要求向印尼、馬來西亞、新加坡、泰國、巴西出口先進運算物項須領照，以防轉運。", sources: ["SRC02"]}
+
+interest_structure:
+  mover: "美國商務部 BIS：堵住以第三地資料中心遠端算力繞道出口管制的漏洞"
+  beneficiary: "已合規或已取照的大型雲廠與合規服務商"
+  cost_bearer: "依賴第三地遠端算力的 D:5 實體用戶，以及須重做資金來源與股權盡調才能出貨的供應鏈廠商"
+  switch_or_gate: "1,200 萬 aggregate TPP 門檻＋BIS advisory opinion 個案核准"
+  exit_option: "門檻以下（≤1,200 萬 TPP）或僅作商用推薦系統且完成申報者可豁免；其餘須 90 天內取照或停供"
+
+mechanism_core: "規則制定者把管制點從實體貨物移到遠端存取量：設總量門檻加個案核准閘，寬限期只保既有服務、不保新進者與實體出貨，迫使依賴方在期限內選邊（取照、降量、停供）。"
+
+hypotheses:
+  - {claim: "2027-02-17 寬限到期前後，第三地資料中心將出現降量至門檻下或切斷 D:5 客戶的重組；未取照而續供者遭 BIS 後續出口限制。", falsification_signal: "2027-02-17 後無資料中心被點名或重組，BIS 普遍放行 advisory opinion", check_by: "2027-03-31"}
+
+red_team_counter: "日經 12-02 報導台灣組裝廠 AI 伺服器出貨停滯，但華碩與仁寶隨後否認接獲停出貨要求，供應鏈實質衝擊程度仍有爭議；本卡 FACT 僅錨定 BIS 規則文本，不採納停貨傳聞為事實。"
+usage_log: []
