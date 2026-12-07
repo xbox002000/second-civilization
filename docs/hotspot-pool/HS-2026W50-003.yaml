@@ -8,16 +8,16 @@ mainland_novel_safe: true
 shelf_life_tier: "S3_EVERGREEN"
 status: "READY"
 
-surface_peg: "DeepSeek 12 月 1 日開源 DeepInfer 華為昇騰 950DT 生產級推理碼並公布實測：單一叢集日服 1,550 億 tokens，昇騰卡每小時營收 17.6 美元、約 Nvidia SM100 的 37%。"
+surface_peg: "DeepSeek 12 月 1 日開源 DeepInfer 華為昇騰 950DT 生產級推理碼並公布實測：單一叢集日服 155 兆 tokens，昇騰卡每小時營收 17.6 美元、約 Nvidia SM100 的 37%。"
 sources:
-  - {id: "SRC01", tier: "L1", publisher: "DeepSeek（GitHub 官方倉庫）", url: "https://github.com/deepseek-ai/DeepInfer", published_at: "2026-12-01", paywalled: false, snapshot_note: "259 檔 Ascend 生產碼提交；12-02 補 inference_deployment_qa.md（155 兆 tokens／日；950DT 每卡小時營收 US$17.6 vs SM100 US$47.5）"}
+  - {id: "SRC01", tier: "L1", publisher: "DeepSeek（GitHub 官方倉庫）", url: "https://github.com/deepseek-ai/DeepInfer", published_at: "2026-12-01", paywalled: false, snapshot_note: "doc/inference_deployment_qa.md 隨 2026-12-01 的 259 檔提交（70081482）同步更新（155 兆 tokens／日；950DT 每卡小時營收 US$17.6 vs SM100 US$47.5）；12-02（68f0edbe）僅 1 檔初始化修補"}
   - {id: "SRC02", tier: "L2", publisher: "CASRAI（彙整 SCMP／財新／聯合早報報導）", url: "http://casrai.org/news/deepseek-deepinfer-huawei-ascend-950dt-inference-code-2026", published_at: "2026-12-03", paywalled: false, snapshot_note: "SCMP 12-02 與聯合早報 12-03 實測數字一致；SCMP／財新原文未直接開啟"}
   - {id: "SRC03", tier: "L3", publisher: "DEV Community（技術解析）", url: "https://dev.to/paullovelace/deepseek-just-open-sourced-its-production-inference-code-for-huawei-ascend-chips-138-tokenssec-4ice", published_at: "2026-12-05", paywalled: false, snapshot_note: "僅作數字交叉核對；倉庫結構與缺件清單（無完整 KV 快取、分離式服務、負載均衡）與官方 Q&A 一致"}
 
 fact_claims:
-  - {id: "C01", claim: "DeepSeek 2026-12-01 向 GitHub 推送 DeepInfer 259 檔提交，加入華為昇騰 950DT 生產級推理支援（Apache 2.0），12-02 補 inference_deployment_qa.md。", sources: ["SRC01", "SRC02"]}
-  - {id: "C02", claim: "DeepInfer 部署指南稱單一生產叢集每日服務 DeepSeek-V4.1-Flash 達 1,550 億 tokens（多廠商加速器合計）。", sources: ["SRC01", "SRC02"]}
-  - {id: "C03", claim: "官方 Q&A 實測：950DT-PC16 UBL128 叢集（平均輸入約 9.8 萬 tokens）首 token 中位 277ms、單流輸出 138 tokens／秒；離峰定價下每卡小時營收 US$17.6，Nvidia SM100 為 US$47.5（約 37%）。", sources: ["SRC01", "SRC02"]}
+  - {id: "C01", claim: "DeepSeek 2026-12-01 向 GitHub 推送 DeepInfer 259 檔提交（70081482），加入華為昇騰 950DT 生產級推理支援（Apache 2.0）並同步更新 doc/inference_deployment_qa.md；12-02（68f0edbe）僅 1 檔初始化修補。", sources: ["SRC01", "SRC02"]}
+  - {id: "C02", claim: "DeepInfer 部署指南稱單一生產叢集每日服務 DeepSeek-V4.1-Flash 達 155 兆 tokens（多廠商加速器合計）。", sources: ["SRC01", "SRC02"]}
+  - {id: "C03", claim: "官方 Q&A 正文載明：離峰定價下 950DT-PC16 UBL128 叢集每卡小時營收 US$17.6，Nvidia SM100 為 US$47.5（約 37%）；另據 DeepSeek 同步公開實測（經 SRC02／SRC03 彙整），平均輸入約 9.8 萬 tokens 下首 token 中位 277ms、單流輸出 138 tokens／秒。", sources: ["SRC01", "SRC02", "SRC03"]}
 
 interest_structure:
   mover: "DeepSeek：開源自家生產推理棧，把第二條硬體路徑變成公開選項"
