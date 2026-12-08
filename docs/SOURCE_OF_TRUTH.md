@@ -1,19 +1,19 @@
 # 《第二次文明》共同依據｜Source of Truth
 
-- 版本：v1.2
-- 更新：2026-12-06
-- 狀態：**治理規則生效（ADR-019／ADR-020 同步）；2022 抵達地點、第一接觸原型與核心人物正式姓名（D3）已定案，2023 行政程序及四年生活細節仍分層標示**
+- 版本：v1.3（變更來源：ADR-021）
+- 更新：2026-12-08
+- 狀態：**治理規則生效（ADR-019／ADR-020／ADR-021 同步）；2022 抵達地點、第一接觸原型與核心人物正式姓名（D3）已定案，小說雙版本 SSOT 路徑（`docs/novel/tw-master/` 為繁體母本唯一真相源、`docs/novel/cn-mainland/` 為自動產出衍生版）已入法，2023 行政程序及四年生活細節仍分層標示**
 - 目的：讓 Creator、Writer、Researcher、Director、Editor 與 Agent 使用同一套 Canon、人物連續性、事實分層與製作規格，避免各自依賴不同聊天紀錄或舊稿。
 
 ## 1. 唯一權威順序
 
 發生矛盾時，依下列優先序處理。低順位文件不得自行推翻高順位文件。
 
-1. **Creator 明確決策與已接受 ADR**：最高權威（含 `ADR-019` 真名規則、`ADR-020` 雙速同源架構與三硬閘委任治理）。未寫入 ADR 的聊天想法不得自動成為正式設定。
+1. **Creator 明確決策與已接受 ADR**：最高權威（含 `ADR-019` 真名規則、`ADR-020` 雙速同源架構與三硬閘委任治理、`ADR-021` 小說台灣線 A1 與雙版本殼核分離治理）。未寫入 ADR 的聊天想法不得自動成為正式設定。
 2. **`docs/CANON.md`**：世界觀與角色硬設定。
 3. **`docs/story-bible/TIMELINE_2022_2026.md`**：時間順序、人物在各時點知道什麼、做過什麼，以及尚未決定的空白。不得增加與 Canon 衝突的新設定。
 4. **現實燃料層（Hotspot Pool）**：`docs/hotspot-pool/POOL_INDEX.md` 及 `HS-YYYYWww-NNN.yaml`。只保存 `FACT`／`INFERENCE`／`HYPOTHESIS`（不掛 `FICTION`），帶敏感三燈與 `mainland_novel_safe` 標籤，作為小說與影視雙線之統一事實輸入源。
-5. **小說卷鎖定正稿（劇情真相第一表達）**：`docs/novel/` 經卷鎖定之網路小說正稿（ADR-020）。位在 Canon／時間線之下、105s 短劇改編劇本之上；不得違反 Canon／時間線或擅補未決空白（§4）。
+5. **小說卷鎖定正稿（劇情真相第一表達）**：經卷鎖定之網路小說正稿（ADR-020／ADR-021）。採雙版本「殼核分離」治理（變更來源 `ADR-021`）：**`docs/novel/tw-master/` 為繁體母本唯一真相源**（故事核心層 100% 鎖定等價；既有簡體 Ch.1–5 待定稿轉正後歸檔 `docs/novel/archive/` 標 `SUPERSEDED`，Ch.6 起直寫繁體）；**`docs/novel/cn-mainland/` 為由腳本依 `glossary_tw2cn.yaml` 與 `DELTA_REGISTRY.yaml` 自動產出之大陸簡體脫敏衍生版**（嚴禁直接人工改寫或反向覆寫繁體母本）。位在 Canon／時間線之下、105s 短劇改編劇本之上；不得違反 Canon／時間線或擅補未決空白（§4）。
 6. **人物與系統聖經**：`docs/FAN_LI_PERSONA.md`、`docs/AI_SYSTEM_DESIGN.md`、`bible/fanli-mind/`（v1.0-LOCKED）、`bible/voices/FANLI.yaml`、`docs/production/CHARACTER_SLATE_v1.md`、角色／服裝／資產錨點。負責人物表現與視覺／聲音連續性。
 7. **已核准的製作規格與 105s 改編劇本**：`docs/production/WORKFLOW_V3.md`、`docs/production/STORYBOARD-SPEC-V3.md`、`docs/production/DESIGN-V15-AMENDMENT.md`、`scripts/`。105s 短劇屬改編層，允許為視聽壓縮做結構調整，但差異必須顯式記錄為 `ADAPTATION_DELTA`，**不得回頭覆寫小說正稿**，亦不得改寫故事 Canon（已 LOCKED 之 M1 四集劇本本文維持原狀不動）。
 8. **故事提案與劇本公式**：`docs/SEASON_1_STORY_ENGINE.md`、`docs/production/SCRIPT_FORMULA_V1.md`、分集大綱與試稿。除非明確核准並透過 ADR／Canon 更新，否則均為提案。
@@ -79,7 +79,7 @@
 5. 更新 `docs/PROJECT_STATUS.md`，並在 PR 說明決策來源與驗證狀態。
 
 ### 現行授權與三硬閘分工（2026-12-05 授權，ADR-020 D9）
-- **Creator 僅守三道不可授權硬閘**：**① 對外發布（含影片上架、小說開書首發、公開帳號發聲）② 平台簽約（含版權與改編權條款）③ 花錢（任何突破零現金支出之費用）**。
+- **Creator 僅守三道不可授權硬閘**：**① 對外發布（含影片上架、小說開書首發、公開帳號發聲；其中台灣線開書首發總包經 Creator 一次性核准後，已鎖定卷一正稿授權 Muse 按週一／三／五排程自動發布，見 `ADR-021` TW-3）② 平台簽約（含版權與改編權條款，以及 CxC／Penana 條款原文核銷）③ 花錢（任何突破零現金支出之費用）**。
 - **委任決策範圍**：凡不觸及上述三硬閘之創作推進、角色命名、治理文件入法、熱點池分級（`GREEN` 直入 `READY`、`AMBER` 依 ADR-019 收斂）、小說存稿抽檢與影片中段 QC，均由 **Muse＋agy 交叉定案推進並依 §6 流程入庫**，須於 ADR／報告中明載決策來源與驗證狀態；遇備忘與 repo 現況衝突時，停止該項並標註衝突點，不得靜默覆寫。
 
 ## 7. 核心文件入口
@@ -100,6 +100,8 @@
 | 三層心智載入契約（ADR-017 v1.1） | `docs/production/MIND_LOAD_CONTRACT.md` |
 | 熱點候選池索引（D8） | `docs/hotspot-pool/POOL_INDEX.md` |
 | 第一季小說分卷細綱（D2） | `docs/novel/SEASON1_VOLUME_OUTLINE_v1.md` |
+| 小說繁體母本唯一真相源（ADR-021） | `docs/novel/tw-master/` |
+| 小說大陸簡體自動產出衍生版（禁直改，ADR-021） | `docs/novel/cn-mainland/` |
 | 製作工作流 | `docs/production/WORKFLOW_V3.md` |
 | 冒煙測試 | `docs/production/SMOKE_RUNBOOK_V3.md` |
 
