@@ -1,16 +1,16 @@
 # 專案現況總表（PROJECT STATUS）
 
-最後更新：2026-12-08（**ADR-021 小說台灣線 A1 拍板入法**：Creator 拍板台灣線四項開關全照推薦［TW-1＝A1 全量公開、TW-2＝A 首發僅開 CxC／Penana 後議、TW-3＝A 開書核准後已鎖稿授權按排程自動發布、TW-4＝A Ch.4–5 定稿後 Ch.1–5 轉繁入 `tw-master/`、Ch.6 起直寫繁體］，`SOURCE_OF_TRUTH.md` 升格 v1.3 納入雙版本 SSOT 路徑；既有小說進度為 Ch.1–3 Rev1 已合入 `main`、Ch.4–5 初稿已入庫待冷讀與 Rev1，Hotspot Pool W50 首班 `HS-2026W50-001~003` 已入庫；2026-12-06 基礎層收尾入法總包已落地［ADR-017 增補、`ADR-019`、`ADR-020`、`FANLI_MIND` v1.0-LOCKED、程長樂 `CHAR-N01`、D2 細綱］，EP-01 組裝仍依 2026-12-06 裁示暫擱置）。本頁是全專案的單一現況來源；細節見各規格與備忘錄。
+最後更新：2026-12-08（**ADR-021 小說台灣線 A1 拍板入法與 TW-4 第一棒落地**：Creator 拍板台灣線四項開關全照推薦［TW-1＝A1 全量公開、TW-2＝A 首發僅開 CxC／Penana 後議、TW-3＝A 開書核准後已鎖稿授權按排程自動發布、TW-4＝A Ch.4–5 定稿後 Ch.1–5 轉繁入 `tw-master/`、Ch.6 起直寫繁體］，`SOURCE_OF_TRUTH.md` 升格 v1.3 納入雙版本 SSOT 路徑；小說進度已推進至 **Ch.4–5 Rev1 完成待冷讀複核、Ch.1–5 轉繁入 `docs/novel/tw-master/vol1/`（原簡體歸檔 `docs/novel/archive/legacy-cn-drafts-20261207/` 標 `SUPERSEDED`）、Ch.6 繁體首寫草稿入 `tw-master/vol1/` 待冷讀**，Hotspot Pool W50 首班 `HS-2026W50-001~003` 已入庫；2026-12-06 基礎層收尾入法總包已落地［ADR-017 增補、`ADR-019`、`ADR-020`、`FANLI_MIND` v1.0-LOCKED、程長樂 `CHAR-N01`、D2 細綱］，EP-01 組裝仍依 2026-12-06 裁示暫擱置）。本頁是全專案的單一現況來源；細節見各規格與備忘錄。
 
 ## 一句話現況
 
-**小說台灣線 A1 方案已拍板入法（2026-12-08，`ADR-021`），正推進存稿至 18 章開連載**：Creator 拍板台灣線以自有站 `novel.rocki.org`（主）＋CxC（輔）全量公開先行、全程現金支出 `$0`、`SOURCE_OF_TRUTH` 升格 **v1.3** 確立 `docs/novel/tw-master/` 為繁體母本唯一真相源（`docs/novel/cn-mainland/` 為自動產出衍生版）。小說目前已完成 Ch.1–3 黃金三章 Rev1（PR #37/#38）與 Ch.4–5 橋接初稿（PR #40），待完成 Ch.4–5 獨立冷讀＋Rev1 後即批次轉繁入 `tw-master/`，Ch.6 起直寫繁體並衝刺至 **18 章（~5.4 萬字）** 啟動台灣線開連載（隨後於 W7 達 **35–45 章** 銜接 `ADR-020` 大陸開書硬閘）。基礎層治理與心智定版（`FANLI_MIND v1.0-LOCKED`、`ADR-019`、`ADR-020`、`MIND_LOAD_CONTRACT` v1.1、W50 熱點池 `HS-2026W50-001~003`）均已就位；`skills/feng-dao-perspective/` 仍待 Muse 淨本抽核升 v0.2（PENDING）；影視端 EP-01 維持暫緩組裝；**LOCKED M1 四集劇本本文一字未動；未發布任何內容、未簽約、未花錢**。
+**小說台灣線 A1 方案已拍板入法（2026-12-08，`ADR-021`），Ch.1–5 已轉繁入 `tw-master/` 並完成 Ch.6 繁體首寫草稿，正推進存稿至 18 章開連載**：Creator 拍板台灣線以自有站 `novel.rocki.org`（主）＋CxC（輔）全量公開先行、全程現金支出 `$0`、`SOURCE_OF_TRUTH` 升格 **v1.3** 確立 `docs/novel/tw-master/` 為繁體母本唯一真相源（`docs/novel/cn-mainland/` 為自動產出衍生版）。小說目前已完成 Ch.1–3 黃金三章 Rev1（PR #37/#38）、Ch.4–5 獨立冷讀與 Rev1 修訂（待冷讀複核）、**Ch.1–5 全文轉繁入 `docs/novel/tw-master/vol1/`**（原簡體稿歸檔 `docs/novel/archive/legacy-cn-drafts-20261207/` 標 `SUPERSEDED`），並完成 **Ch.6 繁體首寫草稿**（待冷讀），後續續寫繁體衝刺至 **18 章（~5.4 萬字）** 鎖版啟動台灣線開連載（隨後於 W7 達 **35–45 章** 銜接 `ADR-020` 大陸開書硬閘）。基礎層治理與心智定版（`FANLI_MIND v1.0-LOCKED`、`ADR-019`、`ADR-020`、`MIND_LOAD_CONTRACT` v1.1、W50 熱點池 `HS-2026W50-001~003`）均已就位；`skills/feng-dao-perspective/` 仍待 Muse 淨本抽核升 v0.2（PENDING）；影視端 EP-01 維持暫緩組裝；**LOCKED M1 四集劇本本文一字未動；未發布任何內容、未簽約、未花錢**。
 
 ## 小說台灣線（2026-12-08，ADR-021）
 
 - **拍板狀態**：**方案已拍板入法（`ADR-021`，2026-12-08 Creator 拍板）**，四項開關全照推薦：`TW-1＝A1`（`novel.rocki.org`＋CxC 全量公開，放棄起點／番茄盲投首發約、改以實測數據談簡體分區授權或護航自有退路）、`TW-2＝A`（首發僅開 CxC，Penana 視 W4 樣本需求後議）、`TW-3＝A`（開書閘一次性核准後，已鎖定卷一正稿授權 Muse 按週一／三／五 20:00 排程自動發布）、`TW-4＝A`（Ch.4–5 定稿後 Ch.1–5 批次轉繁入 `tw-master/`、原簡體歸檔 `archive/` 標 `SUPERSEDED`，Ch.6 起直寫繁體）。全程現金支出 **$0**；永久排除 KadoKado（§7.4 優先出版議約權）、排除鏡文學與 POPO。
 - **雙版本 SSOT 與基建**：`docs/novel/tw-master/` 為繁體母本唯一真相源、`docs/novel/cn-mainland/` 為由 `tools/novel_tw2cn.py`（OpenCC＋`glossary_tw2cn.yaml`＋`DELTA_REGISTRY.yaml`）自動產出並過 6 項機檢之衍生版（禁直接改寫大陸版）。待建置 `novel.rocki.org` 靜態站生成器＋零 Cookie 遙測 Worker（9.3h，$0）與雙版本轉換／Lint 流水線。
-- **目前進度與開連載門檻**：Ch.1–3 黃金三章已完成冷讀＋Rev1（已合入 `main`）；Ch.4–5 橋接初稿已入庫，**現階段待完成 Ch.4–5 獨立冷讀與 Rev1 定稿**，隨即執行 Ch.1–5 繁體轉正並自 Ch.6 起直寫繁體，以 **6–8 章／週** 推進存稿至 **18 章（~5.4 萬字）鎖版**始開連載（首發一次上 Ch.1–3，常態週更 3 章；存稿警戒線 綠 ≥15／黃 9–14／紅 ≤6 章，嚴禁跳過冷讀閘）。
+- **目前進度與開連載門檻**：**Ch.1–5 已依 TW-4 轉繁入 `docs/novel/tw-master/vol1/`**（原簡體稿移置 `docs/novel/archive/legacy-cn-drafts-20261207/` 標 `SUPERSEDED`）；其中 **Ch.4–5 Rev1 已依獨立冷讀三卡點修訂完成、待冷讀複核**；**Ch.6 繁體首寫草稿已寫入 `docs/novel/tw-master/vol1/CH06.md`（待冷讀，本輪皆為草稿未鎖版）**。後續以 **6–8 章／週** 推進 Ch.7–18 繁體起草與冷讀鎖版，滿 **18 章（~5.4 萬字）鎖版**始開連載（首發一次上 Ch.1–3，常態週更 3 章；存稿警戒線 綠 ≥15／黃 9–14／紅 ≤6 章，嚴禁跳過冷讀閘）。
 - **45 天驗證與大陸線銜接**：台灣線開書後跑滿 **45 天（Ch.1–21，Day 14 早篩＋Day 45 結算）** 檢核 K1–K8 完讀／追讀／轉換指標，同步於 W7 累計達 **35–45 章（10–12 萬字）** 總存稿，將實測數據與 `cn-mainland/` 脫敏正稿送 Creator 走 `ADR-020` 大陸開書與簽約硬閘。
 - **上線前必核銷之「未查證項」**：① CxC 站內《服務條款》與《開店服務條款》逐字原文（開舖上架硬閘前必由 Creator 親核）；② Penana《Terms of Service》`sublicensable` 條文原文（僅於 W4+ 啟用前核銷）；③ 起點／番茄對台灣繁體先發作品之簡體分區簽約現行政策（於 W6–W7 大陸硬閘前實查）。
 
@@ -57,7 +57,7 @@
 3. **【花錢硬閘】任何突破零現金支出之費用**：含日後付費算力、工具訂閱或第二季升格新角資產預算。
 4. **內部待辦（非 Creator 硬閘，由 Muse／agy 逕行收尾）**：
    - `skills/feng-dao-perspective/` 蒸餾包入庫（**PENDING**：待 Muse 完成《新五代史》卷 54 淨本 ctext 抽核升 v0.2 後另案補入 `skills/` 與 `skills/README.md`）。
-   - 小說台灣線推進（ADR-021）：完成 Ch.4–5 獨立冷讀＋Rev1 定稿 → Ch.1–5 批次轉繁入 `docs/novel/tw-master/vol1/`（原簡體歸檔 `docs/novel/archive/legacy-cn-drafts-20261207/` 標 `SUPERSEDED`）→ Ch.6 起直寫繁體推進至 18 章鎖版；同步建置 `novel-webgen/build.py`＋零 Cookie 遙測 Worker 與 `tools/novel_tw2cn.py`／`tools/novel_lint.py` 流水線。
+   - 小說台灣線推進（ADR-021）：Ch.4–5 Rev1、Ch.1–5 轉繁入 `docs/novel/tw-master/vol1/`（原簡體歸檔 `docs/novel/archive/legacy-cn-drafts-20261207/` 標 `SUPERSEDED`）與 Ch.6 繁體首寫草稿已完成（待冷讀複核與鎖版）→ 續以繁體起草 Ch.7–18 並過冷讀推至 18 章鎖版；同步建置 `novel-webgen/build.py`＋零 Cookie 遙測 Worker 與 `tools/novel_tw2cn.py`／`tools/novel_lint.py` 流水線。
    - Hotspot Pool W50 首班 `HS-2026W50-001~003` 已入庫（PR #41/#42），續按每週一 16:00 節奏滾動維護。
    - 仍保留為 TBD（不可擅補）之設定：2023 法律身分登記具體行政程序、范立平對外公開身份細節、2022–2026 前史逐年事件；舊分支清理授權（`docs/production/BRANCH_INVENTORY_20261201.md`）；冒煙遺留三項（`SMOKE_V3_REPORT.md` §6）。
 
