@@ -1,0 +1,34 @@
+pool_id: "HS-2026W51-003"
+captured_at: "2026-12-14T16:00:00+08:00"
+event_time: "2026-12-11T14:00:00-05:00"
+data_cutoff_at: "2026-12-14T16:00:00+08:00"
+domain_bucket: "A_COMPUTE_DIRECT"
+sensitivity: "AMBER"
+mainland_novel_safe: false
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "美國 BIS 12 月 11 日送交臨時最終規則：量子冷卻、低溫設計軟體、超穩光學腔與背面供電技術四類，12 月 15 日起全球任何目的地出口都要領照。"
+sources:
+  - {id: "SRC01", tier: "L1", publisher: "美國 BIS／Federal Register 公開檢閱文本（FR Doc. 2026-25447，RIN 0694-AK17）", url: "https://public-inspection.federalregister.gov/2026-25447.pdf", published_at: "2026-12-11", paywalled: false, snapshot_note: "規則原文已讀：全球領照、新 RS 管制理由 §742.6(a)(15)、例外僅 GOV 與 STA（A:5）、12-15 刊登生效、60 天徵求意見"}
+  - {id: "SRC02", tier: "L2", publisher: "KPMG Tax News Flash", url: "https://kpmg.com/us/en/taxnewsflash/news/2026/12/bis-quantum-semiconductor-export-controls.html", published_at: "2026-12-11", paywalled: false, snapshot_note: "四類受控物項與門檻摘要；在途貨 30 天儲備條款"}
+
+fact_claims:
+  - {id: "C01", claim: "BIS 臨時最終規則對四類物項實施全球領照：大型氦冷卻系統（4.5K 下 ≥1,500W）、Cryo-ECAD 軟體、超穩諧振腔及組件、背面供電（BSPD）軟體與技術；新增 4 個 ECCN、修訂 4 個。", sources: ["SRC01", "SRC02"]}
+  - {id: "C02", claim: "領照要求經新 Regional Stability 管制理由（EAR §742.6(a)(15)）實施，逐案審查；許可例外僅 GOV（美國政府授權）與 STA（Country Group A:5 目的地）。", sources: ["SRC01"]}
+  - {id: "C03", claim: "規則預定 2026-12-15 刊登 Federal Register 當日生效，意見徵求 60 天（regulations.gov BIS-2026-0265）；生效日在途貨有 30 天儲備條款。", sources: ["SRC01", "SRC02"]}
+
+interest_structure:
+  mover: "美國 BIS：把管制從成品晶片前移到量子與先進製程的工具鏈"
+  beneficiary: "A:5 盟友目的地（STA 例外）與美國本土工具供應商"
+  cost_bearer: "非 A:5 目的地的研究機構與晶片設計／製造者，須逐案領照"
+  switch_or_gate: "目的地分組（A:5 與否）＋逐案審查；工具本身成為閘門"
+  exit_option: "改用非受控替代工具、門檻以下規格，或遷往 A:5 目的地作業"
+
+mechanism_core: "管制點繼續前移：從貨物、到遠端存取、再到設計與製造工具本身；全球領照加盟友例外，把『在哪裡做』變成『能不能做』的前提。"
+
+hypotheses:
+  - {claim: "60 天意見期內將出現工具廠商與研究機構對 BSPD 軟體範圍的澄清請求，STA 覆蓋落差成為爭點。", falsification_signal: "意見期結束無實質意見且 BIS 不發布任何澄清或修訂", check_by: "2027-03-31"}
+
+red_team_counter: "規則以量子威脅為名，但 BSPD 是先進邏輯晶片的通用架構技術，實際受影響面可能遠超量子；逐案審查的放行尺度未明，本卡不預斷領照結果。"
+usage_log: []

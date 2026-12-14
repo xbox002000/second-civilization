@@ -1,0 +1,34 @@
+pool_id: "HS-2026W51-002"
+captured_at: "2026-12-14T16:00:00+08:00"
+event_time: "2026-12-12T00:00:00+08:00"
+data_cutoff_at: "2026-12-14T16:00:00+08:00"
+domain_bucket: "A_COMPUTE_DIRECT"
+sensitivity: "GREEN"
+mainland_novel_safe: true
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "華為輪值董事長徐直軍 12 月 12 日供應商大會稱：2026 年昇騰 AI 產品出貨逾 100 萬、超年初預期，未來五年拚十倍，但供應不足仍是主要瓶頸。"
+sources:
+  - {id: "SRC01", tier: "L2", publisher: "Bloomberg（The Edge Malaysia 轉載）", url: "https://theedgemalaysia.com/node/829462", published_at: "2026-12-12", paywalled: false, snapshot_note: "出貨逾百萬、五年十倍、供應為主要制約、集團規模拚逾 1 兆元人民幣"}
+  - {id: "SRC02", tier: "L2", publisher: "YSK（對照澎湃全文與 SCMP／China Daily／Global Times）", url: "https://www.ysk.hk/en/news/2332/huawei-official-rotating-chairman-xu-zhijun-says-ascend-shipments-topped-one-million-in-2026-shipments-grew-sharply-and-beat-the-start-of-year-forecast-and-ascend-could-grow-tenfol", published_at: "2026-12-13", paywalled: false, snapshot_note: "演講 12-11 發於華為心聲社區、12-12 澎湃刊全文；無型號拆分、無審計數字"}
+
+fact_claims:
+  - {id: "C01", claim: "徐直軍稱華為 2026 年昇騰 AI 運算產品出貨逾 100 萬，超過年初預期（公司自報、未經審計、無單位與型號拆分）。", sources: ["SRC01", "SRC02"]}
+  - {id: "C02", claim: "徐直軍稱昇騰未來五年可望成長十倍，近乎每年一代、算力翻倍。", sources: ["SRC01", "SRC02"]}
+  - {id: "C03", claim: "徐直軍稱供應不足仍將是主要制約，呼籲供應商備產能並發展本土替代；並承認中國半導體製造技術將落後全球領先者一段相當時間。", sources: ["SRC01"]}
+
+interest_structure:
+  mover: "華為以供應商大會公開出貨量與十倍目標，動員供應鏈擴產"
+  beneficiary: "本土供應鏈廠商（產能訂單）與需要本土算力的中國買方"
+  cost_bearer: "須先投資擴產的供應商；供應跟不上時買方承擔缺貨"
+  switch_or_gate: "產能而非需求：晶圓、記憶體與設備材料的供應上限"
+  exit_option: "買方可混用其他本土加速器或降規格部署；供應商可分散客戶避免單押"
+
+mechanism_core: "封鎖市場裡，龍頭公開出貨量是給供應鏈的擴產訊號而非財報：數字未經審計卻能調動產能投資，真正的閘門從需求轉移到供應上限。"
+
+hypotheses:
+  - {claim: "2027 年昇騰出貨成長將受供應而非訂單限制，供應商擴產公告將先於出貨數字出現。", falsification_signal: "華為年報或供應商申報顯示產能閒置、庫存積壓而非缺貨", check_by: "2027-06-30"}
+
+red_team_counter: "百萬數字為供應商大會演講自報，無單位定義（卡／伺服器／機櫃未拆）、無審計與客戶名單，動員供應商的場合有誇大誘因；本卡 FACT 僅錨定『徐直軍如此宣稱』，不認定實際出貨量。"
+usage_log: []

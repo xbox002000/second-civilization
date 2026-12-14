@@ -1,0 +1,35 @@
+pool_id: "HS-2026W51-001"
+captured_at: "2026-12-14T16:00:00+08:00"
+event_time: "2026-12-09T16:41:00-05:00"
+data_cutoff_at: "2026-12-14T16:00:00+08:00"
+domain_bucket: "A_COMPUTE_DIRECT"
+sensitivity: "AMBER"
+mainland_novel_safe: false
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "Nvidia 12 月 9 日遲交 10-Q 自承：美國給了 H200 對中許可、中國端限制銷售，許可量賣不完認列 4 億美元費用，11 月已停供 H200 且不申請後繼型號許可。"
+sources:
+  - {id: "SRC01", tier: "L1", publisher: "SEC EDGAR（Nvidia Form 10-Q，accession 0001045810-26-000101）", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm", published_at: "2026-12-09", paywalled: false, snapshot_note: "MD&A 原文已讀：許可、PRC 限制、$0.4B 費用、25% 關稅無法轉嫁、停供與不申請後繼許可"}
+  - {id: "SRC02", tier: "L2", publisher: "VLSI Korea Research", url: "https://www.vlsi.kr/en/nvidia-10q-h200-24b-factcheck-en/", published_at: "2026-12-10", paywalled: false, snapshot_note: "對照 10-Q 全文查核：中國 Hopper 營收 $2.4B、後繼許可句出現兩處、60 萬顆數字不在申報內"}
+
+fact_claims:
+  - {id: "C01", claim: "美國政府曾核發許可，允許 Nvidia 向特定中國客戶出貨少量 H200，但銷售受中國政府限制，許可量未能全數售出（10-Q 自述）。", sources: ["SRC01"]}
+  - {id: "C02", claim: "FY2027 前九個月 Nvidia 認列 4 億美元 H200 過剩庫存與採購義務費用；該季中國 Data Center Hopper 營收 24 億美元。", sources: ["SRC01", "SRC02"]}
+  - {id: "C03", claim: "許可要求 H200 先經美國檢驗，入美時課 25% 關稅，Nvidia 自述無法轉嫁客戶。", sources: ["SRC01"]}
+  - {id: "C04", claim: "Nvidia 2026 年 11 月宣布不再向中國市場出貨 H200，目前不申請後繼型號對中許可。", sources: ["SRC01", "SRC02"]}
+
+interest_structure:
+  mover: "兩端政府各設一道閘：美國以許可＋檢驗＋25% 關稅放行，中國端限制實際銷售"
+  beneficiary: "不受此雙閘夾擊的本土替代供應鏈與已轉向的中國買方"
+  cost_bearer: "為許可備貨的賣方（庫存與採購義務費用）與等貨的中國買方"
+  switch_or_gate: "不是單一許可，而是兩端閘門的交集；任一端收緊，許可即成廢紙"
+  exit_option: "賣方停供並放棄後繼許可申請；買方轉向本土算力或遠端租用（後者另受 W50-001 規則管制）"
+
+mechanism_core: "許可不等於市場：交易須同時過賣方政府的放行閘與買方政府的准入閘，雙閘交集為零時，先備貨者承擔庫存與義務費用，許可本身反而變成陷阱資產。"
+
+hypotheses:
+  - {claim: "後繼型號對中許可申請將長期缺席，中國買方採購重心加速轉向本土加速器。", falsification_signal: "Nvidia 或同業公開申請並取得後繼型號對中許可且實際出貨", check_by: "2027-06-30"}
+
+red_team_counter: "中國端限制的具體形式未在 10-Q 揭露，需求萎縮也可能含價格與本土替代因素；本卡 FACT 僅錨定申報自述，不推定限制手段。另 60 萬顆滯留數字不在申報內，不採納。"
+usage_log: []
