@@ -1,0 +1,35 @@
+pool_id: "HS-2026W52-001"
+captured_at: "2026-12-21T16:00:00+08:00"
+event_time: "2026-12-18T00:00:00-05:00"
+data_cutoff_at: "2026-12-21T16:00:00+08:00"
+domain_bucket: "A_COMPUTE_DIRECT"
+sensitivity: "AMBER"
+mainland_novel_safe: false
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "BIS 12 月 18 日生效最終規則：12 個目的地新增 47 家實體清單（含台灣 10 家、Megaspeed 印尼單位），遠端提供大量算力給受關注終端用戶明文列為轉運風險。"
+sources:
+  - {id: "SRC01", tier: "L1", publisher: "Federal Register（BIS 最終規則，FR Doc. 2026-26009，RIN 0694-AK61）", url: "https://www.federalregister.gov/d/2026-26009", published_at: "2026-12-18", paywalled: false, snapshot_note: "公開檢閱本已讀：47 家新增、3 條修訂、12-18 生效、12-22 正式刊登、在途貨物寬限至 2027-01-19"}
+  - {id: "SRC02", tier: "L2", publisher: "VLSI Korea Research", url: "https://www.vlsi.kr/en/us-47-entities-chip-diversion-taiwan-servers-en/", published_at: "2026-12-20", paywalled: false, snapshot_note: "對照規則原文：51 個目的地條目對 47 家實體、台灣組與遠端算力組理由拆分"}
+
+fact_claims:
+  - {id: "C01", claim: "BIS 最終規則 2026-12-18 生效，於巴西、中國、法國、印尼、日本、馬來西亞、巴基斯坦、新加坡、南韓、台灣、泰國、阿聯酋 12 個目的地新增 47 家實體清單，並修訂 3 條既有條目。", sources: ["SRC01"]}
+  - {id: "C02", claim: "新增實體對所有受 EAR 管轄品項均須申請許可，審查採推定拒絕（presumption of denial）。", sources: ["SRC01", "SRC02"]}
+  - {id: "C03", claim: "Megaspeed 印尼單位與 Aolani Cloud、ZData 在馬來西亞／新加坡的實體，列名理由含「向受關注的遠端終端用戶提供大量算力」的轉運風險。", sources: ["SRC01"]}
+  - {id: "C04", claim: "台灣目的地新增 10 家（含物流與伺服器相關實體），理由為涉及先進半導體與伺服器轉運至未授權終端用戶。", sources: ["SRC01", "SRC02"]}
+
+interest_structure:
+  mover: "BIS 以實體清單把執法點從晶片製造商下移到物流、雲端轉售與資料中心營運者"
+  beneficiary: "合規的大型雲廠與已完成客戶盡調的供應商（競爭者被清退）"
+  cost_bearer: "被列名者及其客戶；東南亞中小型雲端與轉運業者承擔盡調與斷供成本"
+  switch_or_gate: "不是貨物過境，而是「誰在遠端使用算力」：終端用戶身分成為許可閘門"
+  exit_option: "被列名者可向 ERC 申請移除；客戶可遷移至未列名供應商，但遷移本身受審查注視"
+
+mechanism_core: "管制從實體貨物延伸到服務存取：硬體留在第三地、客戶遠端登入使用，也被定義為轉運；執法對象因此從製造商擴散到整條中介鏈，名單本身即是市場清退工具。"
+
+hypotheses:
+  - {claim: "遠端算力列名將常態化，東南亞雲端業者把終端用戶盡調寫進合約並轉嫁成本。", falsification_signal: "後續規則或 BIS 指引明文排除遠端算力提供、或列名者獲移除且無新遠端算力案例", check_by: "2027-06-30"}
+
+red_team_counter: "規則陳述的是列名理由（風險判斷），非經審判認定的轉運事實；各實體實際出貨對象與數量未在規則中證明。本卡 FACT 僅錨定規則文本與列名理由，不認定任何一家確有違規出貨。"
+usage_log: []
