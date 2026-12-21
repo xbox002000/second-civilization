@@ -1,0 +1,35 @@
+pool_id: "HS-2026W52-003"
+captured_at: "2026-12-21T16:00:00+08:00"
+event_time: "2026-12-17T00:00:00-05:00"
+data_cutoff_at: "2026-12-21T16:00:00+08:00"
+domain_bucket: "B_ISOMORPHIC_MECHANISM"
+sensitivity: "GREEN"
+mainland_novel_safe: true
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "FTC 與 DOJ 12 月 17 日聯合政策聲明：授權技術＋挖走關鍵員工的「反向收購式」交易，通常構成 HSR 法下資產收購，達門檻須事前申報等待審查。"
+sources:
+  - {id: "SRC01", tier: "L1", publisher: "FTC 新聞稿（FTC／DOJ 聯合政策聲明）", url: "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-doj-issue-antitrust-policy-statement-reverse-acquihires", published_at: "2026-12-17", paywalled: false, snapshot_note: "原文已讀：兩要件測試、未具名超級智慧公司案例、30 天事前通知、早期終止逾 1,100 件"}
+  - {id: "SRC02", tier: "L2", publisher: "JD Supra（律所分析彙整）", url: "https://www.jdsupra.com:443/legalnews/ftc-and-doj-issue-joint-policy-9174603", published_at: "2026-12-18", paywalled: false, snapshot_note: "聲明取代不一致的先前幕僚指引；估值取公平市價與收購價孰高；非新法規"}
+
+fact_claims:
+  - {id: "C01", claim: "FTC／DOJ 2026-12-17 聯合聲明：同時含技術移轉（授權／讓與／棄權，含非專屬授權）與關鍵員工移轉的交易，通常屬 HSR 法「資產」收購。", sources: ["SRC01", "SRC02"]}
+  - {id: "C02", claim: "關鍵員工定義含創辦人、高階主管、持股 5% 以上員工，或從事該技術的多數技術人員。", sources: ["SRC02"]}
+  - {id: "C03", claim: "FTC 稱近期查獲一家大型科技公司以反向收購取得一家超級智慧公司技術授權與多名關鍵員工而未申報；幕僚建議提告禁制後，當事人改為申報（雙方未具名）。", sources: ["SRC01"]}
+  - {id: "C04", claim: "聲明屬政策指引而非新法規，不拘束法院；單獨非專屬授權或單獨挖角不在其範圍。", sources: ["SRC02"]}
+
+interest_structure:
+  mover: "反壟斷執法機關以解釋既有法條的方式，封堵「不買公司、只買人與授權」的繞道結構"
+  beneficiary: "被挖角公司的留守股東與員工（交易須攤開審查）；競爭對手獲得挑戰窗口"
+  cost_bearer: "以速度為武器的買方（30 天等待與揭露）與想快速套現的核心團隊"
+  switch_or_gate: "形式 vs 實質：交易文件叫授權還是收購不重要，技術＋人是否整包移轉才是閘門"
+  exit_option: "買方改走正式收購申報，或拆開授權與挖角並承擔被認定整體交易的風險"
+
+mechanism_core: "繞道結構的實質認定：把收購拆成授權＋挖角以避開審查的玩法，被監管者以「整體效果」原則重新併回同一交易；殼留在原地，事業實體已經搬家。"
+
+hypotheses:
+  - {claim: "大型 AI 人才＋授權交易將改走事前申報或正式收購，交易時程拉長、條款揭露增加。", falsification_signal: "法院判決否定此解釋，或後續同類大型交易公開完成且未申報、機關未採取行動", check_by: "2027-06-30"}
+
+red_team_counter: "政策聲明不拘束法院，機關仍須在個案證明違反既有法條；2026 年交易規模門檻（約 1.339 億美元）以下的案件不受影響。本卡 FACT 僅錨定聲明文本與 FTC 自述案例，不認定任何具名交易違法。"
+usage_log: []
