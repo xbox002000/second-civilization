@@ -103,3 +103,6 @@ usage_log: []                                # 例：["NOVEL:CH19-22", "VIDEO:EP
 | `HS-2026W51-001` | 2026-W51 | `A_COMPUTE_DIRECT` | L1（SEC 10-Q）＋L2 | `S3_EVERGREEN` | `AMBER` | `false` | `READY` | Nvidia 10-Q 自承 H200 許可賣不完、認列 $0.4B、停供且不申請後繼許可 | 雙閘交集：許可不等於市場，先備貨者承擔庫存費用 | `[]` |
 | `HS-2026W51-002` | 2026-W51 | `A_COMPUTE_DIRECT` | 2×L2（Bloomberg／澎湃全文對照） | `S3_EVERGREEN` | `GREEN` | `true` | `READY` | 華為稱 2026 昇騰出貨逾百萬、五年拚十倍，供應為主要瓶頸 | 公開出貨量是擴產動員訊號，閘門從需求轉到供應上限 | `[]` |
 | `HS-2026W51-003` | 2026-W51 | `A_COMPUTE_DIRECT` | L1（FR Doc. 2026-25447）＋L2 | `S3_EVERGREEN` | `AMBER` | `false` | `READY` | BIS 四類量子／BSPD 工具全球領照，12-15 生效 | 管制前移到工具鏈，目的地分組決定能不能做 | `[]` |
+| `HS-2026W52-001` | 2026-W52 | `A_COMPUTE_DIRECT` | L1（FR Doc. 2026-26009）＋L2 | `S3_EVERGREEN` | `AMBER` | `false` | `READY` | BIS 新增 47 家實體清單，遠端提供大量算力明文列為轉運風險 | 管制從貨物延伸到服務存取，名單即市場清退工具 | `[]` |
+| `HS-2026W52-002` | 2026-W52 | `A_COMPUTE_DIRECT` | 2×L2（中央社／BI Taiwan） | `S3_EVERGREEN` | `AMBER` | `false` | `READY` | 華碩主動暫停東南亞 D:1 AI 伺服器出貨並申請核准，產能轉歐美 | 寒蟬式合規：禁令落下前先停貨自保，成本前置為存貨與訂單重分配 | `[]` |
+| `HS-2026W52-003` | 2026-W52 | `B_ISOMORPHIC_MECHANISM` | L1（FTC／DOJ 聯合聲明）＋L2 | `S3_EVERGREEN` | `GREEN` | `true` | `READY` | FTC／DOJ 定調反向收購（授權＋挖角）通常須 HSR 事前申報 | 繞道結構的實質認定：殼留原地、事業實體已搬家 | `[]` |
