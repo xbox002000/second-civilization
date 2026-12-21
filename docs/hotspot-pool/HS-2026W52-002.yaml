@@ -1,0 +1,34 @@
+pool_id: "HS-2026W52-002"
+captured_at: "2026-12-21T16:00:00+08:00"
+event_time: "2026-12-20T19:30:00+08:00"
+data_cutoff_at: "2026-12-21T16:00:00+08:00"
+domain_bucket: "A_COMPUTE_DIRECT"
+sensitivity: "AMBER"
+mainland_novel_safe: false
+shelf_life_tier: "S3_EVERGREEN"
+status: "READY"
+
+surface_peg: "華碩董事長施崇棠 12 月 20 日證實：已主動暫停東南亞 D:1 國家組別 AI 伺服器專案出貨並申請核准，產能優先供應歐美雲端客戶；否認輝達對華碩停供。"
+sources:
+  - {id: "SRC01", tier: "L2", publisher: "中央社 CNA", url: "https://www.cna.com.tw/news/afe/202612200140.aspx", published_at: "2026-12-20", paywalled: false, snapshot_note: "全文已讀：主動暫停 D:1 專案、申請核准、產能轉歐美、否認輝達停供、存貨創高"}
+  - {id: "SRC02", tier: "L2", publisher: "Business Insider Taiwan", url: "https://www.businessinsider.tw/article/11254", published_at: "2026-12-20", paywalled: false, snapshot_note: "同場聯訪交叉：12-06 華碩／仁寶重大訊息否認在先，12-20 施崇棠親口證實主動暫停"}
+
+fact_claims:
+  - {id: "C01", claim: "施崇棠 2026-12-20 受訪證實，華碩已針對東南亞 D:1 國家組別專案主動暫停 AI 伺服器出貨，並進行申請核准。", sources: ["SRC01", "SRC02"]}
+  - {id: "C02", claim: "施崇棠否認輝達對華碩暫停出貨，稱伺服器營運與出貨遵循規範、正常進行。", sources: ["SRC01", "SRC02"]}
+  - {id: "C03", claim: "華碩將產能優先供應歐美雲端客戶；施崇棠稱 AI 伺服器訂單與客戶仍快速擴展，存貨因預先備貨創高。", sources: ["SRC01"]}
+
+interest_structure:
+  mover: "出口管制執法壓力（列名與調查）使供應商在收到禁令前先自我限縮"
+  beneficiary: "歐美雲端客戶（產能優先）與合規紀錄乾淨的供應商"
+  cost_bearer: "東南亞 D:1 專案買方（交付延宕）與先備貨的供應商（存貨成本）"
+  switch_or_gate: "許可核准與否；閘門不在訂單而在目的地國家組別與終端用戶盡調"
+  exit_option: "供應商把產能轉供歐美；買方改向本土或未受限供應鏈，規格與交期須重新談"
+
+mechanism_core: "寒蟬式合規：執法不確定性下，理性供應商在禁令落下前主動停貨自保，把管制成本前置為存貨與訂單重分配；「主動暫停」本身成為向監管者與大客戶的信號。"
+
+hypotheses:
+  - {claim: "台灣伺服器供應商將把目的地分級與終端用戶盡調寫入接單流程，東南亞專案交期系統性拉長。", falsification_signal: "華碩或同業公開恢復 D:1 專案出貨且稱核准流程無實質延宕", check_by: "2027-03-31"}
+
+red_team_counter: "暫停的具體國家、客戶與訂單規模未揭露，D:1 在東南亞涵蓋範圍有限，實際受影響金額可能很小；「主動」表述也含公關成分。本卡 FACT 僅錨定施崇棠公開說法，不推定受影響規模。"
+usage_log: []
